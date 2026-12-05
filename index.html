@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Hộp Quà Đêm Giáng Sinh · Dành Tặng Ninh Gia Khanh</title>
+  <title>Món Quà Đêm Sao · Gửi Tặng Ninh Gia Khanh</title>
   <!-- Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 -->
   <style>
     .xmas-game-root {
@@ -268,13 +268,13 @@
     .xmas-game-root .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .xmas-game-root .btn-secondary {
-      min-height: 42px;
-      padding: 9px 14px;
-      border-radius: var(--radius-md);
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-hairline);
       background: var(--bg-panel-elevated);
       color: var(--ink-light);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -298,21 +298,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .hud-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
       margin-bottom: 12px;
-      padding: 8px 12px;
-      background: rgba(10, 16, 29, 0.6);
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-hairline);
-      font-family: var(--font-mono);
-      font-size: 12px;
     }
 
     .unlock-banner {
@@ -350,211 +336,158 @@
       font-family: var(--font-mono);
     }
 
-    /* CHAPTER 1: 3-IN-1 DESIGNER & CAPRICORN CALIBRATION */
-    .swatch-grid {
-      display: grid;
-      gap: 10px;
-      max-width: 300px;
-      margin: 0 auto 12px;
-      aspect-ratio: 1 / 1;
-    }
-
-    .xmas-game-root .swatch-tile {
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      cursor: pointer;
-      transition: transform 0.14s ease;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 4px 12px rgba(0,0,0,0.28);
-    }
-    .xmas-game-root .swatch-tile:hover { transform: scale(1.03); }
-    .xmas-game-root .swatch-tile.wrong-shake { animation: shake 0.35s ease; }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
-    }
-
-    /* Sub-task 1B: Designer Pixel Alignment Poster */
-    .poster-canvas-box {
-      background: #0e1729;
-      border: 1px dashed rgba(228, 182, 102, 0.4);
-      border-radius: var(--radius-md);
-      padding: 22px 14px;
-      margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .poster-frame {
-      width: 240px;
-      max-width: 100%;
-      height: 120px;
-      margin: 0 auto;
-      background: #f6f1e7;
-      border-radius: 6px;
-      position: relative;
+    /* CHAPTER 1: JADE CHIME LANTERNS — G I A   K H A N H */
+    .chime-rack {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+      gap: 5px;
+      flex-wrap: wrap;
+      padding: 12px 10px;
+      background: rgba(10, 16, 29, 0.65);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
     }
 
-    .guide-center-line {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 1px;
-      background: rgba(190, 75, 86, 0.65);
-      opacity: 0;
-      transition: opacity 0.25s;
-    }
-    .guide-center-line.visible { opacity: 1; }
-
-    .movable-badge {
-      display: inline-block;
-      align-self: flex-start;
-      padding: 8px 14px;
-      background: #1a2333;
-      color: #e4b666;
+    .chime-slot {
+      width: 34px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px dashed rgba(228, 182, 102, 0.32);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(151, 166, 188, 0.38);
       font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      border-radius: 4px;
-      white-space: nowrap;
+      font-size: 17px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .chime-slot.lit {
+      border-style: solid;
+      border-color: var(--accent-gold);
+      background: linear-gradient(180deg, rgba(228, 182, 102, 0.28), rgba(228, 182, 102, 0.1));
+      color: #fff6dc;
+      box-shadow: 0 0 16px rgba(228, 182, 102, 0.35);
+      transform: translateY(-2px);
+    }
+    .chime-gap {
+      width: 10px;
     }
 
-    /* Sub-task 1C: Capricorn Constellation Canvas */
-    #capricornCanvas {
+    #lanternCanvas {
       display: block;
       width: 100%;
       height: auto;
-      background: radial-gradient(circle at 50% 40%, #162440, #0b1220);
+      background: radial-gradient(circle at 50% 85%, #1a2c4e 0%, #0b1322 75%);
       border: 1px solid var(--border-gold);
       border-radius: var(--radius-md);
-      margin-bottom: 12px;
       cursor: pointer;
       touch-action: manipulation;
     }
 
-    /* CHAPTER 2: SEOUL ARCADE CLAW */
-    .arcade-frame {
-      background: #10192b;
-      border: 2px solid #2b3c5c;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .arcade-marquee {
-      background: linear-gradient(90deg, #1d2c47, #273c5e, #1d2c47);
-      border-bottom: 1px solid var(--border-gold);
-      padding: 7px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent-gold);
-    }
-
-    #clawCanvas {
+    /* CHAPTER 2: FREEFORM CAPRICORN STAR-DRAGGING PUZZLE */
+    #capricornSkyCanvas {
       display: block;
       width: 100%;
       height: auto;
+      background: radial-gradient(circle at 50% 35%, #162544 0%, #09101d 80%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      cursor: crosshair;
       touch-action: none;
     }
 
-    .arcade-controls {
-      display: grid;
-      grid-template-columns: 1fr 1.6fr 1fr;
-      gap: 8px;
-      padding: 10px;
-      background: #152138;
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    /* CHAPTER 3: 35MM KODACHROME FILM MEMORY STRIP */
-    .memory-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 390px) {
-      .memory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    .xmas-game-root .mem-card {
-      aspect-ratio: 3 / 3.7;
-      perspective: 700px;
-      cursor: pointer;
-      background: transparent;
-      border: none;
-      padding: 0;
-    }
-
-    .mem-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
-    .mem-card.flipped .mem-inner, .mem-card.matched .mem-inner { transform: rotateY(180deg); }
-
-    .mem-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: var(--radius-sm);
+    .sky-workbench {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 6px;
-      text-align: center;
-    }
-
-    .mem-front {
-      background: linear-gradient(155deg, #1b2944, #10192b);
-      border: 1px solid rgba(228, 182, 102, 0.3);
-      color: var(--accent-gold);
-    }
-    .Sprocket {
-      width: 84%;
-      display: flex;
       justify-content: space-between;
-      opacity: 0.35;
-      margin: 3px 0;
-    }
-    .Sprocket span {
-      width: 5px;
-      height: 3px;
-      background: var(--accent-gold);
-      border-radius: 1px;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: rgba(10, 16, 29, 0.7);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
     }
 
-    .mem-back {
-      transform: rotateY(180deg);
-      background: var(--bg-paper);
-      color: var(--ink-paper);
-      border: 1px solid var(--bg-paper-edge);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.32);
+    .star-ref-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .mem-card.matched .mem-back {
-      border: 2px solid var(--accent-pine);
-      background: #edf6f1;
+
+    .star-ref-svg {
+      background: #0c1526;
+      border: 1px solid rgba(228, 182, 102, 0.38);
+      border-radius: 8px;
+      flex-shrink: 0;
     }
-    .mem-label {
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.2;
-      margin-top: 4px;
-      color: var(--ink-paper);
+
+    /* CHAPTER 3: HOLIDAY CUP MIXER & SHOOTING STAR WISH CATCH */
+    .choice-section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold);
+      margin: 12px 0 6px;
+    }
+
+    .choice-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .choice-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 440px) {
+      .choice-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .xmas-game-root .choice-pill-btn {
+      padding: 10px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .xmas-game-root .choice-pill-btn:hover {
+      border-color: rgba(228, 182, 102, 0.45);
+      background: rgba(228, 182, 102, 0.08);
+    }
+    .xmas-game-root .choice-pill-btn.selected {
+      border-color: var(--accent-gold);
+      background: rgba(228, 182, 102, 0.2);
+      color: #fff7df;
+      box-shadow: 0 0 14px rgba(228, 182, 102, 0.18);
+    }
+
+    #meteorCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: radial-gradient(circle at 50% 25%, #192b4d 0%, #0a1120 85%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      margin-top: 8px;
+      cursor: pointer;
+      touch-action: manipulation;
     }
 
     /* FINALE VAULT: BIRTHDAY UNLOCK CONSOLE (BỘ CÔNG CỤ ĐIỀN NGÀY SINH) */
@@ -684,7 +617,6 @@
       white-space: pre-line;
     }
 
-    /* Grab Voucher Ticket */
     .grab-voucher-card {
       background: #ffffff;
       border-radius: var(--radius-md);
@@ -722,6 +654,17 @@
       font-weight: 800;
       color: #12202f;
       margin: 0 0 6px;
+    }
+
+    .personal-combo-tag {
+      background: #eef8f2;
+      border-left: 3px solid #00b14f;
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.5px;
+      color: #1c3b2b;
+      margin: 8px 0 10px;
+      line-height: 1.45;
     }
 
     .voucher-code-row {
@@ -824,8 +767,8 @@
     <!-- TOP BAR -->
     <header class="topbar">
       <div class="brand-tag">
-        <span class="monogram-badge">N.G.K</span>
-        <span>SECRET SANTA</span>
+        <span class="monogram-badge">GIA KHANH</span>
+        <span>WINTER GIFT</span>
       </div>
 
       <div class="key-slots" aria-label="Tiến độ chìa khóa">
@@ -858,8 +801,9 @@
       <textarea id="inpBdayWish" rows="3"></textarea>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
         <button id="btnCopyLink" type="button" class="btn-primary" style="flex:1;">Sao chép Link gửi Khanh</button>
-        <button id="btnPreviewVault" type="button" class="btn-secondary">Xem thử Khóa Ngày Sinh</button>
-        <button id="btnPreviewFinale" type="button" class="btn-secondary">Xem thử Vé Grab</button>
+        <button id="btnPreviewCap" type="button" class="btn-secondary">Test Kéo Sao Ma Kết</button>
+        <button id="btnPreviewVault" type="button" class="btn-secondary">Test Khóa Ngày Sinh</button>
+        <button id="btnPreviewFinale" type="button" class="btn-secondary">Test Vé Grab</button>
       </div>
       <div id="copyFeedback" style="font-size:12px;color:#7ee2b8;margin-top:8px;" class="hidden"></div>
     </section>
@@ -868,17 +812,17 @@
     <main id="stageContainer" class="stage-card"></main>
 
     <footer class="footer-note">
-      BESPOKE EDITION FOR NINH GIA KHANH · WINTER HOLIDAY
+      MADE FOR NINH GIA KHANH · HOLIDAY SEASON
     </footer>
   </div>
 
   <script>
     /* =========================================================================
-     * CẤU HÌNH CÁ NHÂN HÓA DÀNH RIÊNG CHO NINH GIA KHANH (01/01/1999)
+     * CẤU HÌNH CÁ NHÂN HÓA DÀNH CHO NINH GIA KHANH (01/01/1999)
      * ========================================================================= */
     const DEFAULT_GIFT_CONFIG = {
       fullName: "Ninh Gia Khanh",
-      shortName: "Khanh",
+      shortName: "Gia Khanh",
       birthDay: 1,
       birthMonth: 1,
       birthYearFull: 1999,
@@ -886,12 +830,19 @@
       giftTitle: "Voucher Grab",
       claimCode: "GRAB-NGK-010199",
       voucherUrl: "",
-      claimInstruction: "Sao chép mã hoặc chụp màn hình vé Voucher Grab này gửi cho Secret Santa để nhận/kích hoạt ngay những chuyến xe êm ái & trà sữa ấm bụng mùa lễ hội nhé!",
+      claimInstruction: "Sao chép mã hoặc chụp màn hình chiếc vé này gửi cho Secret Santa để kích hoạt ngay nhé!",
       senderName: "Secret Santa cùng công ty",
       cardMessage:
-        "Merry Christmas Gia Khanh!\n\nChữ 'Gia Khanh' vốn có nghĩa là tiếng chuông ngọc an lành. Cảm ơn cô nàng Designer của team vì những visual luôn chỉn chu đến từng pixel (dù có những đêm thức trắng tới tận 1–3h sáng).\n\nGửi tặng Khanh chiếc Voucher Grab thật thiết thực cho mùa lễ hội — để những hôm về muộn có chuyến xe êm ru, hay những chiều chạy deadline luôn có đồ ngon ship tới tận bàn nhé!",
+        "Merry Christmas Gia Khanh!\n\nTrong tiếng Hán Việt, 'Gia Khanh' mang ý nghĩa là tiếng chuông ngọc báo điều an lành. Giữa những ngày cuối năm bận rộn, cảm ơn bạn vì sự chỉn chu, dịu dàng và nguồn năng lượng dễ chịu mang đến cho mọi người xung quanh.\n\nGửi tặng Khanh một chiếc Voucher Grab thật thiết thực để tự thưởng cho mình những món uống ngon lành hay những chuyến xe êm ái mùa lễ hội này nhé!",
       birthdayMessage:
-        "Khoan đã... Hệ thống vừa phát hiện mật mã mở hộp quà chính là ngày 01/01/1999!\n\nVì ngày 01/01 tới cả công ty đều nghỉ Tết Dương Lịch nên chẳng ai kịp chúc trực tiếp ở văn phòng, Secret Santa xin gửi tặng trước một ngọn nến Sinh Nhật Sớm! Chúc cô gái Ma Kết mở màn năm mới bước sang tuổi mới thật rực rỡ, tự do và mọi điều ước lúc giao thừa đều thành hiện thực!"
+        "Khoan đã... Mật mã vừa mở hộp quà chính là ngày 01/01 — ngày đầu tiên của năm mới!\n\nVì Tết Dương Lịch cả công ty đều nghỉ lễ nên sẽ chẳng ai kịp chúc trực tiếp ở văn phòng, Secret Santa xin gửi tặng trước một ngọn nến Sinh Nhật Sớm! Chúc cô gái Ma Kết bước sang tuổi mới thật rực rỡ, bình yên và trọn vẹn mọi điều ước!"
+    };
+
+    // Lưu lựa chọn trực tiếp của Gia Khanh ở Chương 3 để cá nhân hóa tấm thiệp cuối
+    const PLAYER_CHOICES = {
+      drink: "🍵 Matcha Latte êm ái",
+      treat: "🚗 Chuyến xe êm ru về nhà",
+      wish: "Bình yên & Thảnh thơi"
     };
 
     function loadGiftConfig() {
@@ -910,7 +861,7 @@
     let GIFT_CONFIG = loadGiftConfig();
 
     /* =========================================================================
-     * WEB AUDIO API — MUSIC BOX SYNTHESIZER (Xmas + Happy Birthday chimes!)
+     * WEB AUDIO API — CELESTIAL MUSIC BOX SYNTHESIZER
      * ========================================================================= */
     const SoundFX = (() => {
       let ctx = null;
@@ -926,7 +877,7 @@
         return ctx;
       }
 
-      function chime(freq, duration = 0.35, delay = 0, gainVal = 0.10, type = "sine") {
+      function chime(freq, duration = 0.38, delay = 0, gainVal = 0.10, type = "sine") {
         const c = ensure();
         if (!c) return;
         const now = c.currentTime + delay;
@@ -943,16 +894,20 @@
         osc.stop(now + duration + 0.02);
       }
 
+      const GIA_KHANH_SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+
       return {
         toggle() { muted = !muted; return !muted; },
         tick() { chime(523.25, 0.09, 0, 0.05, "triangle"); },
         click() { chime(659.25, 0.15, 0, 0.07, "triangle"); },
-        star(idx) {
-          const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
-          chime(scale[idx % scale.length], 0.35, 0, 0.10);
+        noteAt(idx) {
+          chime(GIA_KHANH_SCALE[idx % GIA_KHANH_SCALE.length], 0.42, 0, 0.11);
+        },
+        nameSymphony() {
+          GIA_KHANH_SCALE.forEach((f, i) => chime(f, 0.45, i * 0.085, 0.10));
         },
         ok() { chime(587.33, 0.22, 0, 0.09); chime(880.0, 0.32, 0.08, 0.10); },
-        miss() { chime(246.94, 0.2, 0, 0.07, "triangle"); chime(220.0, 0.25, 0.1, 0.07, "triangle"); },
+        miss() { chime(246.94, 0.18, 0, 0.06, "triangle"); },
         keyUnlock() { [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => chime(n, 0.38, i * 0.09, 0.11)); },
         merryXmasMelody() {
           const notes = [
@@ -980,7 +935,7 @@
     });
 
     /* =========================================================================
-     * STARFIELD & SNOWFALL CANVAS
+     * BACKGROUND STARFIELD & WINTER SNOW
      * ========================================================================= */
     (function initStarfield() {
       const canvas = document.getElementById("starfield");
@@ -992,15 +947,15 @@
       window.addEventListener("resize", resize);
       resize();
 
-      for (let i = 0; i < 90; i++) {
+      for (let i = 0; i < 85; i++) {
         stars.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.5+0.4, phase: Math.random()*6.28, speed: 0.012+Math.random()*0.02 });
       }
-      for (let i = 0; i < 36; i++) {
+      for (let i = 0; i < 34; i++) {
         snow.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*2.1+0.8, vy: 0.35+Math.random()*0.65, vx: (Math.random()-0.5)*0.35 });
       }
 
       window.triggerStarCelebration = () => {
-        for (let i = 0; i < 40; i++) {
+        for (let i = 0; i < 42; i++) {
           snow.push({ x: Math.random()*w, y: -10-Math.random()*140, r: Math.random()*2.8+1.2, vy: 0.9+Math.random()*1.25, vx: (Math.random()-0.5)*0.9, gold: i%2===0 });
         }
       };
@@ -1074,6 +1029,11 @@
           }
         });
 
+        document.getElementById("btnPreviewCap").addEventListener("click", () => {
+          syncCfg();
+          mountStage(renderChapter2Capricorn);
+        });
+
         document.getElementById("btnPreviewVault").addEventListener("click", () => {
           syncCfg();
           setKeyEarned(1); setKeyEarned(2); setKeyEarned(3);
@@ -1112,606 +1072,899 @@
     }
 
     /* =========================================================================
-     * STAGE 0: WELCOME INVITATION FOR NINH GIA KHANH
+     * STAGE 0: WARM HOLIDAY INVITATION FOR GIA KHANH
      * ========================================================================= */
     function renderIntro() {
       stageEl.innerHTML = `
-        <div class="eyebrow">✦ SECRET SANTA · KIỆN HÀNG MẬT #NGK</div>
-        <h1>Hộp Quà Lúc Nửa Đêm Của Gia Khanh</h1>
+        <div class="eyebrow">✦ SECRET SANTA · MÓN QUÀ MÙA LỄ HỘI</div>
+        <h1>Hành Trình Đêm Sao Của Gia Khanh</h1>
         <p class="lead">
-          Chào <strong>${escapeHtml(GIFT_CONFIG.fullName)}</strong>! Một món quà Giáng Sinh thiết thực đã được niêm phong riêng cho bạn sau <strong>03 thử thách nho nhỏ</strong> mang đậm dấu ấn cá nhân. Thu thập đủ 3 chìa khóa và xác thực mật mã chính chủ ở cuối hành trình để khui quà nhé!
+          Chào <strong>${escapeHtml(GIFT_CONFIG.fullName)}</strong>! Giữa những ngày cuối tháng 12 se lạnh, một món quà Giáng Sinh nhỏ xinh đã được cất giữ sau <strong>03 trạm dừng chân</strong> mang tên và dấu ấn cung hoàng đạo của riêng bạn. Cùng khám phá để mở hộp quà cuối đường nhé!
         </p>
 
         <div class="quest-preview">
           <div class="quest-chip">
-            <div style="font-size:20px;">🎨</div>
-            <strong>Chương 01</strong>
-            <span>Mắt Nghề & Sao Đêm</span>
+            <div style="font-size:20px;">🎐</div>
+            <strong>Trạm 01</strong>
+            <span>Đèn Chữ Gia Khanh</span>
           </div>
           <div class="quest-chip">
-            <div style="font-size:20px;">🕹️</div>
-            <strong>Chương 02</strong>
-            <span>Tiệm Gắp Thú Seoul</span>
+            <div style="font-size:20px;">♑</div>
+            <strong>Trạm 02</strong>
+            <span>Nối Sao Ma Kết</span>
           </div>
           <div class="quest-chip">
-            <div style="font-size:20px;">🎞️</div>
-            <strong>Chương 03</strong>
-            <span>Cuộn Film N.G.K</span>
+            <div style="font-size:20px;">🌠</div>
+            <strong>Trạm 03</strong>
+            <span>Sao Băng & Gu Riêng</span>
           </div>
         </div>
 
         <button id="btnStartQuest" type="button" class="btn-primary">
-          <span>Bắt đầu hành trình săn quà</span>
+          <span>Bắt đầu mở hành trình</span>
           <span>→</span>
         </button>
       `;
 
       document.getElementById("btnStartQuest").addEventListener("click", () => {
         SoundFX.click();
-        mountStage(renderChapter1);
+        mountStage(renderChapter1Lanterns);
       });
     }
 
     /* =========================================================================
-     * CHAPTER 1: DESIGNER'S EYE & CAPRICORN NIGHT SKY (3 Mini-Subtasks)
+     * CHAPTER 1: JADE CHIME LANTERNS — THẮP SÁNG TÊN "G I A   K H A N H"
      * ========================================================================= */
-    function renderChapter1() {
+    function renderChapter1Lanterns() {
+      const targetLetters = ["G", "I", "A", "K", "H", "A", "N", "H"];
+      const litSlots = new Array(targetLetters.length).fill(false);
+
       stageEl.innerHTML = `
-        <div class="eyebrow">🔑 CHƯƠNG 01 / 03 · 01:39 AM & BẦU TRỜI ĐÊM SAO</div>
-        <h2 id="c1Title">Bài test 1/3: Sắc Độ Cú Đêm</h2>
-        <p id="c1Lead" class="lead">
-          Khởi động nhẹ cho đôi mắt Designer của <strong>Gia Khanh</strong>: Tìm ô màu lệch sắc độ trên bảng màu mùa đông Seoul!
+        <div class="eyebrow">🎐 TRẠM 01 / 03 · KHÚC NHẠC MANG TÊN BẠN</div>
+        <h2>Thắp Sáng Đèn Trời "GIA KHANH"</h2>
+        <p class="lead">
+          Trong tiếng Hán Việt, <strong>"Gia Khanh"</strong> có nghĩa là tiếng chuông ngọc báo điềm lành. Hãy chạm vào những chiếc đèn trời mang chữ cái để thắp sáng trọn vẹn <strong>8 ký tự tên bạn</strong> trên bầu trời đêm nhé!
         </p>
 
-        <div class="hud-row">
-          <span id="c1SubLabel">Bước 1/3 · Độ nhạy sắc độ</span>
-          <span id="c1Status" style="color:var(--accent-gold);">Navy Đêm Sao</span>
-        </div>
-
         <div id="c1Toast" class="status-toast">
-          <span>🎨</span>
-          <span id="c1ToastText">Chạm vào 01 ô có độ sáng khác biệt so với phần còn lại.</span>
+          <span>🏮</span>
+          <span id="c1ToastText">Chạm vào các đèn lồng mang chữ G · I · A · K · H · A · N · H đang bay lên (né bông tuyết lạc nhé!).</span>
         </div>
 
-        <div id="c1Body"></div>
+        <div class="chime-rack" aria-label="Thanh chữ cái GIA KHANH">
+          <span class="chime-slot" data-slot="0">G</span>
+          <span class="chime-slot" data-slot="1">I</span>
+          <span class="chime-slot" data-slot="2">A</span>
+          <span class="chime-gap"></span>
+          <span class="chime-slot" data-slot="3">K</span>
+          <span class="chime-slot" data-slot="4">H</span>
+          <span class="chime-slot" data-slot="5">A</span>
+          <span class="chime-slot" data-slot="6">N</span>
+          <span class="chime-slot" data-slot="7">H</span>
+        </div>
+
+        <canvas id="lanternCanvas" width="500" height="245"></canvas>
         <div id="c1UnlockArea"></div>
       `;
 
-      const bodyEl = document.getElementById("c1Body");
-      const toastText = document.getElementById("c1ToastText");
-      const titleEl = document.getElementById("c1Title");
-      const leadEl = document.getElementById("c1Lead");
-      const subEl = document.getElementById("c1SubLabel");
-      const statEl = document.getElementById("c1Status");
-
-      function startSubtask1A() {
-        const rounds = [
-          { grid: 3, base: [216, 34, 26], deltaL: 8.5, label: "Navy Cardigan" },
-          { grid: 4, base: [215, 16, 36], deltaL: 5.5, label: "Xám Khói Seoul" }
-        ];
-        let rIdx = 0;
-
-        function drawSwatch() {
-          const r = rounds[rIdx];
-          statEl.textContent = r.label;
-          bodyEl.innerHTML = `<div id="swatchGrid" class="swatch-grid" style="grid-template-columns:repeat(${r.grid},minmax(0,1fr));"></div>`;
-          const grid = document.getElementById("swatchGrid");
-          const total = r.grid * r.grid;
-          const odd = Math.floor(Math.random() * total);
-          const [h, s, l] = r.base;
-
-          for (let i = 0; i < total; i++) {
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = "swatch-tile";
-            b.style.backgroundColor = i === odd ? `hsl(${h}deg ${s}% ${l + r.deltaL}%)` : `hsl(${h}deg ${s}% ${l}%)`;
-            b.addEventListener("click", () => {
-              if (i === odd) {
-                SoundFX.ok();
-                rIdx++;
-                if (rIdx >= rounds.length) {
-                  startSubtask1B();
-                } else {
-                  toastText.textContent = "Quá nhạy! Thêm 1 bảng lưới 4×4 tông Xám Khói nữa nhé.";
-                  drawSwatch();
-                }
-              } else {
-                SoundFX.miss();
-                b.classList.remove("wrong-shake"); void b.offsetWidth; b.classList.add("wrong-shake");
-                toastText.textContent = "Nhìn kỹ ô sáng hơn một nhịp nhỏ nhé!";
-              }
-            });
-            grid.appendChild(b);
-          }
-        }
-        drawSwatch();
-      }
-
-      function startSubtask1B() {
-        titleEl.textContent = "Bài test 2/3: Căn Giữa Chuẩn Từng Pixel";
-        leadEl.innerHTML = "Bệnh nghề nghiệp của dân Design: nhìn chữ lệch tâm là ngứa mắt! Hãy kéo thanh trượt đưa nhãn <strong>N.G.K · STUDIO</strong> về đúng chính giữa khung poster.";
-        subEl.textContent = "Bước 2/3 · Căn tâm bằng mắt";
-        statEl.textContent = "Sai số ≤ 6px";
-        toastText.textContent = "Kéo thanh trượt sao cho nhãn nằm cân đối chính giữa tờ poster kem rồi bấm Chốt!";
-
-        bodyEl.innerHTML = `
-          <div class="poster-canvas-box">
-            <div id="posterFrame" class="poster-frame">
-              <div id="centerLine" class="guide-center-line"></div>
-              <div id="movableBadge" class="movable-badge">N.G.K · STUDIO</div>
-            </div>
-            <div style="margin-top:16px;">
-              <input id="alignSlider" type="range" min="0" max="100" value="18" style="width:100%;accent-color:var(--accent-gold);cursor:pointer;" />
-            </div>
-          </div>
-          <button id="btnLockAlign" type="button" class="btn-primary">Chốt vị trí căn giữa ✓</button>
-        `;
-
-        const slider = document.getElementById("alignSlider");
-        const badge = document.getElementById("movableBadge");
-        const frame = document.getElementById("posterFrame");
-        const line = document.getElementById("centerLine");
-
-        function updatePos() {
-          const maxLeft = frame.clientWidth - badge.offsetWidth;
-          const px = (parseFloat(slider.value) / 100) * maxLeft;
-          badge.style.transform = `translateX(${px.toFixed(1)}px)`;
-        }
-        slider.addEventListener("input", updatePos);
-        setTimeout(updatePos, 30);
-
-        document.getElementById("btnLockAlign").addEventListener("click", () => {
-          const maxLeft = frame.clientWidth - badge.offsetWidth;
-          const actualPx = (parseFloat(slider.value) / 100) * maxLeft;
-          const targetPx = maxLeft / 2;
-          const diff = Math.abs(actualPx - targetPx);
-          line.classList.add("visible");
-
-          if (diff <= 6.5) {
-            SoundFX.ok();
-            toastText.textContent = `Chuẩn thần sầu! Lệch chỉ ${diff.toFixed(1)}px — đúng chuẩn mắt nghề của Gia Khanh!`;
-            setTimeout(startSubtask1C, 800);
-          } else {
-            SoundFX.miss();
-            toastText.textContent = `Đang lệch tâm ${diff.toFixed(0)}px (vạch đỏ vừa hiện gợi ý đó!), chỉnh lại xíu nữa nha!`;
-          }
-        });
-      }
-
-      function startSubtask1C() {
-        titleEl.textContent = "Bài test 3/3: Thắp Sáng Chòm Sao Ma Kết";
-        leadEl.innerHTML = "Trên bầu trời đêm đầy sao (giống hệt bức ảnh bìa quen thuộc của ai đó!), hãy chạm lần lượt các ngôi sao từ <strong>1 → 6</strong> để nối thành chòm sao <strong>Ma Kết ♑</strong>!";
-        subEl.textContent = "Bước 3/3 · Cung Ma Kết ♑";
-        statEl.textContent = "Sao: 0 / 6";
-        toastText.textContent = "Chạm vào ngôi sao số 1 phát sáng màu vàng để bắt đầu nối chòm sao Ma Kết!";
-
-        bodyEl.innerHTML = `<canvas id="capricornCanvas" width="480" height="230"></canvas>`;
-        const cvs = document.getElementById("capricornCanvas");
-        const c = cvs.getContext("2d");
-
-        const pts = [
-          { x: 86,  y: 72 },
-          { x: 175, y: 98 },
-          { x: 265, y: 172 },
-          { x: 358, y: 138 },
-          { x: 402, y: 68 },
-          { x: 242, y: 84 }
-        ];
-        let currentIdx = 0;
-        let done = false;
-
-        function drawSky() {
-          c.clearRect(0, 0, 480, 230);
-          c.fillStyle = "rgba(255,255,255,0.22)";
-          [[40,40],[130,38],[220,34],[320,42],[440,120],[60,180],[150,195],[420,190]].forEach(([bx,by]) => {
-            c.beginPath(); c.arc(bx, by, 1.3, 0, 6.28); c.fill();
-          });
-
-          c.save();
-          c.setLineDash([4, 5]);
-          c.strokeStyle = "rgba(228, 182, 102, 0.22)";
-          c.lineWidth = 1.5;
-          c.beginPath();
-          pts.forEach((p, idx) => idx === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y));
-          if (done) c.lineTo(pts[0].x, pts[0].y);
-          c.stroke();
-          c.restore();
-
-          if (currentIdx > 1) {
-            c.strokeStyle = "#e4b666";
-            c.lineWidth = 2.6;
-            c.beginPath();
-            for (let i = 0; i < currentIdx; i++) {
-              i === 0 ? c.moveTo(pts[i].x, pts[i].y) : c.lineTo(pts[i].x, pts[i].y);
-            }
-            if (done) c.lineTo(pts[0].x, pts[0].y);
-            c.stroke();
-          }
-
-          pts.forEach((p, idx) => {
-            const active = idx < currentIdx;
-            const isNext = idx === currentIdx && !done;
-
-            if (isNext || active) {
-              c.fillStyle = active ? "rgba(228,182,102,0.28)" : "rgba(228,182,102,0.35)";
-              c.beginPath();
-              c.arc(p.x, p.y, isNext ? 16 : 12, 0, 6.28);
-              c.fill();
-            }
-
-            c.fillStyle = active ? "#e4b666" : (isNext ? "#fff6dc" : "#788ba8");
-            c.beginPath();
-            c.arc(p.x, p.y, active ? 6 : (isNext ? 7 : 5), 0, 6.28);
-            c.fill();
-
-            c.font = "700 12px monospace";
-            c.fillStyle = active || isNext ? "#e4b666" : "#97a6bc";
-            c.textAlign = "center";
-            c.fillText(String(idx + 1), p.x, p.y - 14);
-          });
-
-          if (done) {
-            c.font = "700 13px monospace";
-            c.fillStyle = "#e4b666";
-            c.textAlign = "center";
-            c.fillText("♑ CAPRICORNUS · CHÒM SAO CỦA GIA KHANH", 240, 214);
-          }
-        }
-
-        cvs.addEventListener("click", (ev) => {
-          if (done) return;
-          const rect = cvs.getBoundingClientRect();
-          const sx = (ev.clientX - rect.left) * (480 / rect.width);
-          const sy = (ev.clientY - rect.top) * (230 / rect.height);
-          const target = pts[currentIdx];
-          if (Math.hypot(sx - target.x, sy - target.y) <= 34) {
-            SoundFX.star(currentIdx);
-            currentIdx++;
-            statEl.textContent = `Sao: ${currentIdx} / ${pts.length}`;
-            if (currentIdx >= pts.length) {
-              done = true;
-              drawSky();
-              setKeyEarned(1);
-              SoundFX.keyUnlock();
-              toastText.textContent = "✨ Chòm sao Ma Kết đã tỏa sáng rực rỡ trên bầu trời đêm của Khanh!";
-              document.getElementById("c1UnlockArea").innerHTML = `
-                <div class="unlock-banner">
-                  <div style="font-weight:700;margin-bottom:6px;color:#9ef0cb;">✓ Mở khóa Chìa khóa #1: Cô Gái Ma Kết Tinh Tế</div>
-                  <div style="font-size:13px;color:var(--ink-muted);margin-bottom:12px;">
-                    Chuẩn xác, cầu toàn, trầm tĩnh bên ngoài nhưng ấm áp bên trong — đúng chuẩn một Ma Kết chính hiệu!
-                  </div>
-                  <button id="btnToChap2" type="button" class="btn-primary">Qua Chương 02: Quán Cafe Seoul →</button>
-                </div>
-              `;
-              document.getElementById("btnToChap2").addEventListener("click", () => {
-                SoundFX.click();
-                mountStage(renderChapter2);
-              });
-            } else {
-              toastText.textContent = `Đã nối sao #${currentIdx}! Chạm tiếp vào ngôi sao số ${currentIdx + 1} nhé.`;
-              drawSky();
-            }
-          }
-        });
-
-        drawSky();
-      }
-
-      startSubtask1A();
-    }
-
-    /* =========================================================================
-     * CHAPTER 2: SEOUL CAFE MINI CLAW ('18 — 이 곳은 금연구역입니다)
-     * ========================================================================= */
-    function renderChapter2() {
-      stageEl.innerHTML = `
-        <div class="eyebrow">🕹️ CHƯƠNG 02 / 03 · SEOUL RETRO CAFE</div>
-        <h2>Máy Gắp "Vía Đỉnh" Mùa Đông</h2>
-        <p class="lead">
-          Chiếc máy thùng nhỏ ở góc quán cafe gợi nhớ mùa đông xứ Hàn... Hãy điều khiển <strong>◀ / ▶</strong> và bấm <strong>Thả Gắp</strong> thu thập đủ <strong>02 kỷ vật may mắn</strong> (nhớ né cục <em>File_Final_v9</em> màu đỏ nha!).
-        </p>
-
-        <div id="s2Toast" class="status-toast">
-          <span>✨</span>
-          <span id="s2ToastText">Canh đúng lúc bóng đi ngang dưới kẹp gắp rồi bấm Thả Gắp nhé!</span>
-        </div>
-
-        <div class="arcade-frame">
-          <div class="arcade-marquee">
-            <span>SEOUL '18 · 금연구역</span>
-            <span id="s2Score">Vía tốt: 0 / 2</span>
-          </div>
-          <canvas id="clawCanvas" width="500" height="270"></canvas>
-          <div class="arcade-controls">
-            <button id="btnClawLeft" type="button" class="btn-secondary">◀ Trái</button>
-            <button id="btnClawDrop" type="button" class="btn-primary">▼ THẢ GẮP</button>
-            <button id="btnClawRight" type="button" class="btn-secondary">Phải ▶</button>
-          </div>
-        </div>
-
-        <div id="s2UnlockArea"></div>
-      `;
-
-      const canvas = document.getElementById("clawCanvas");
+      const canvas = document.getElementById("lanternCanvas");
       const ctx = canvas.getContext("2d");
-      const scoreEl = document.getElementById("s2Score");
-      const toastText = document.getElementById("s2ToastText");
+      const toastText = document.getElementById("c1ToastText");
+      const slotEls = stageEl.querySelectorAll(".chime-slot");
 
-      let running = true, collected = 0, completed = false, moveLeft = false, moveRight = false;
-      const claw = { x: 250, y: 34, baseY: 34, state: "idle", heldItem: null };
+      let running = true;
+      let finished = false;
+      let spawnTick = 0;
+      const lanterns = [];
+      const sparks = [];
+      const decoys = ["❄", "M", "S", "L", "O"];
 
-      const prizes = [
-        { id: "puppy", label: "Cún Golden", good: true, x: 88, y: 218, vx: 1.05, r: 24, color: "#e5b96e",
-          msg: "Gắp trúng 'Cún Golden'! Tự nhiên nhớ câu nói bất hủ: 'Để mặt mộc xinh vậy còn chê à!' :)" },
-        { id: "deadline", label: "Final_v9", good: false, x: 215, y: 218, vx: -1.35, r: 23, color: "#91353f",
-          msg: "Á! Gắp nhầm cục 'Sửa giúp chị xíu xiu File_Final_v9' rồi! Thả lẹ kẻo mất vía!" },
-        { id: "charm", label: "Charm Xám", good: true, x: 338, y: 218, vx: 1.15, r: 24, color: "#8a9bb5",
-          msg: "Trúng bé Bag Charm thú bông xám! Treo lên túi đen đi làm mỗi ngày là chuẩn bài." },
-        { id: "clover", label: "Vía Nam Thần", good: true, x: 446, y: 218, vx: -0.98, r: 24, color: "#3b8268",
-          msg: "Bách tổng & Byeon Woo-seok gửi 1000 điểm vía tốt: Cuối năm hết chán, mọi việc êm ru!" }
-      ];
+      function spawnLantern(initialY) {
+        const missing = [];
+        targetLetters.forEach((ch, idx) => {
+          if (!litSlots[idx]) missing.push(ch);
+        });
+        if (missing.length === 0) return;
 
-      const btnL = document.getElementById("btnClawLeft");
-      const btnR = document.getElementById("btnClawRight");
-      const btnD = document.getElementById("btnClawDrop");
+        const isGood = Math.random() < 0.72;
+        const label = isGood
+          ? missing[Math.floor(Math.random() * missing.length)]
+          : decoys[Math.floor(Math.random() * decoys.length)];
 
-      function triggerDrop() {
-        if (claw.state !== "idle" || completed) return;
-        SoundFX.click();
-        claw.state = "down";
-      }
-
-      ["mousedown", "touchstart"].forEach(ev => {
-        btnL.addEventListener(ev, e => { e.preventDefault(); if (claw.state === "idle" && !completed) moveLeft = true; });
-        btnR.addEventListener(ev, e => { e.preventDefault(); if (claw.state === "idle" && !completed) moveRight = true; });
-      });
-      ["mouseup", "mouseleave", "touchend", "touchcancel"].forEach(ev => {
-        btnL.addEventListener(ev, () => moveLeft = false);
-        btnR.addEventListener(ev, () => moveRight = false);
-      });
-      btnL.addEventListener("click", () => { if (claw.state === "idle" && !completed) claw.x = Math.max(48, claw.x - 28); });
-      btnR.addEventListener("click", () => { if (claw.state === "idle" && !completed) claw.x = Math.min(452, claw.x + 28); });
-      btnD.addEventListener("click", triggerDrop);
-
-      function onKeyDown(e) {
-        if (completed) return;
-        if (e.key === "ArrowLeft") moveLeft = true;
-        if (e.key === "ArrowRight") moveRight = true;
-        if (e.key === " " || e.key === "Enter" || e.key === "ArrowDown") { e.preventDefault(); triggerDrop(); }
-      }
-      function onKeyUp(e) {
-        if (e.key === "ArrowLeft") moveLeft = false;
-        if (e.key === "ArrowRight") moveRight = false;
-      }
-      window.addEventListener("keydown", onKeyDown);
-      window.addEventListener("keyup", onKeyUp);
-
-      function finishChap2() {
-        completed = true;
-        btnD.disabled = true;
-        setKeyEarned(2);
-        SoundFX.keyUnlock();
-        document.getElementById("s2UnlockArea").innerHTML = `
-          <div class="unlock-banner">
-            <div style="font-weight:700;margin-bottom:6px;color:#9ef0cb;">✓ Mở khóa Chìa khóa #2: Trọn Bộ Vía Bình An</div>
-            <div style="font-size:13px;color:var(--ink-muted);margin-bottom:12px;">
-              Đã né sạch deadline gấp và nạp đầy năng lượng tích cực cho kỳ nghỉ cuối năm!
-            </div>
-            <button id="btnToChap3" type="button" class="btn-primary">Qua Chương Cuối: Cuộn Film N.G.K →</button>
-          </div>
-        `;
-        document.getElementById("btnToChap3").addEventListener("click", () => {
-          SoundFX.click();
-          mountStage(renderChapter3);
+        lanterns.push({
+          x: 48 + Math.random() * 404,
+          y: initialY !== undefined ? initialY : 272,
+          vy: -(0.78 + Math.random() * 0.45),
+          swayPhase: Math.random() * 6.28,
+          swayAmp: 0.35 + Math.random() * 0.4,
+          r: 23,
+          label,
+          warm: isGood
         });
       }
 
-      function loop() {
-        if (!running) return;
-        if (claw.state === "idle") {
-          if (moveLeft) claw.x = Math.max(46, claw.x - 3.6);
-          if (moveRight) claw.x = Math.min(454, claw.x + 3.6);
-        } else if (claw.state === "down") {
-          claw.y += 5.2;
-          for (const p of prizes) {
-            if (!p.caught && Math.hypot(claw.x - p.x, (claw.y + 20) - p.y) < p.r + 14) {
-              claw.heldItem = p; claw.state = "up"; break;
-            }
-          }
-          if (claw.y >= 205) claw.state = "up";
-        } else if (claw.state === "up") {
-          claw.y -= 4.8;
-          if (claw.heldItem) { claw.heldItem.x = claw.x; claw.heldItem.y = claw.y + 24; }
-          if (claw.y <= claw.baseY) {
-            claw.y = claw.baseY; claw.state = "idle";
-            if (claw.heldItem) {
-              const item = claw.heldItem; claw.heldItem = null;
-              if (item.good) {
-                item.caught = true; collected++; SoundFX.ok();
-                scoreEl.textContent = `Vía tốt: ${collected} / 2`;
-                toastText.textContent = item.msg;
-                if (collected >= 2 && !completed) finishChap2();
+      // Pre-populate 5 lanterns at different heights immediately
+      for (let i = 0; i < 5; i++) {
+        spawnLantern(70 + i * 42);
+      }
+
+      function onTapCanvas(ev) {
+        if (finished) return;
+        const rect = canvas.getBoundingClientRect();
+        const sx = (ev.clientX - rect.left) * (500 / rect.width);
+        const sy = (ev.clientY - rect.top) * (245 / rect.height);
+
+        for (let i = lanterns.length - 1; i >= 0; i--) {
+          const L = lanterns[i];
+          if (Math.hypot(sx - L.x, sy - L.y) <= L.r + 12) {
+            // Check if L.label matches any unlit slot in GIA KHANH
+            const matchIdx = targetLetters.findIndex((ch, idx) => ch === L.label && !litSlots[idx]);
+            lanterns.splice(i, 1);
+
+            if (matchIdx !== -1) {
+              litSlots[matchIdx] = true;
+              slotEls[matchIdx].classList.add("lit");
+              SoundFX.noteAt(matchIdx);
+
+              for (let k = 0; k < 12; k++) {
+                const ang = (k / 12) * Math.PI * 2;
+                sparks.push({ x: L.x, y: L.y, vx: Math.cos(ang)*2.2, vy: Math.sin(ang)*2.2, life: 1, color: "#ffd884" });
+              }
+
+              const doneCount = litSlots.filter(Boolean).length;
+              if (doneCount === targetLetters.length) {
+                finished = true;
+                setKeyEarned(1);
+                setTimeout(() => SoundFX.nameSymphony(), 180);
+                toastText.textContent = "✨ Trọn vẹn 8 tiếng chuông ngọc 'GIA KHANH' đã ngân vang giữa đêm đông!";
+                document.getElementById("c1UnlockArea").innerHTML = `
+                  <div class="unlock-banner">
+                    <div style="font-weight:700;margin-bottom:6px;color:#9ef0cb;">✓ Mở khóa Chìa khóa #1: Khúc Nhạc Gia Khanh</div>
+                    <div style="font-size:13px;color:var(--ink-muted);margin-bottom:12px;">
+                      Mỗi chữ cái trong tên bạn đã hóa thành một nốt nhạc ấm áp mở đường lên bầu trời sao!
+                    </div>
+                    <button id="btnToChap2" type="button" class="btn-primary">Qua Trạm 02: Tự Kéo Chòm Sao Ma Kết →</button>
+                  </div>
+                `;
+                document.getElementById("btnToChap2").addEventListener("click", () => {
+                  SoundFX.click();
+                  mountStage(renderChapter2Capricorn);
+                });
               } else {
-                SoundFX.miss(); item.y = 218; toastText.textContent = item.msg;
+                toastText.textContent = `Đã thắp sáng chữ '${L.label}' (${doneCount}/8)! Tiếp tục chạm các chữ cái còn thiếu nhé.`;
               }
             } else {
               SoundFX.miss();
-              toastText.textContent = "Suýt trúng rồi, canh đón đầu hướng quả bóng trôi nhé!";
+              for (let k = 0; k < 8; k++) {
+                const ang = (k / 8) * Math.PI * 2;
+                sparks.push({ x: L.x, y: L.y, vx: Math.cos(ang)*1.5, vy: Math.sin(ang)*1.5, life: 0.8, color: "#93b4d8" });
+              }
+              toastText.textContent = `Chiếc đèn '${L.label}' không nằm trong các ô còn trống của tên GIA KHANH — bắt chiếc khác nha!`;
             }
+            break;
           }
         }
+      }
 
-        for (const p of prizes) {
-          if (p.caught || p === claw.heldItem) continue;
-          p.x += p.vx;
-          if (p.x < 42 || p.x > 458) p.vx *= -1;
+      canvas.addEventListener("pointerdown", onTapCanvas);
+
+      function tick() {
+        if (!running) return;
+        spawnTick++;
+        if (!finished && spawnTick % 38 === 0 && lanterns.length < 7) {
+          spawnLantern();
         }
 
-        ctx.clearRect(0, 0, 500, 270);
-        const grad = ctx.createLinearGradient(0, 0, 0, 270);
-        grad.addColorStop(0, "#0d1627"); grad.addColorStop(1, "#16243d");
-        ctx.fillStyle = grad; ctx.fillRect(0, 0, 500, 270);
+        ctx.clearRect(0, 0, 500, 245);
 
-        ctx.fillStyle = "#1d2e4c"; ctx.fillRect(0, 246, 500, 24);
-        ctx.strokeStyle = "#3a4f75"; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(24, 14); ctx.lineTo(476, 14); ctx.stroke();
+        // Subtle distant pine silhouette at bottom
+        ctx.fillStyle = "rgba(8, 13, 24, 0.72)";
+        for (let px = 10; px < 500; px += 38) {
+          const h = 18 + (px % 3) * 7;
+          ctx.beginPath();
+          ctx.moveTo(px, 245);
+          ctx.lineTo(px + 14, 245 - h);
+          ctx.lineTo(px + 28, 245);
+          ctx.fill();
+        }
 
-        for (const p of prizes) {
-          if (p.caught) continue;
-          ctx.save(); ctx.translate(p.x, p.y);
-          ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI*2); ctx.fill();
-          ctx.lineWidth = 2; ctx.strokeStyle = p.good ? "rgba(255,255,255,0.55)" : "#ff8a8a"; ctx.stroke();
+        for (let i = lanterns.length - 1; i >= 0; i--) {
+          const L = lanterns[i];
+          L.y += L.vy;
+          L.swayPhase += 0.035;
+          L.x += Math.sin(L.swayPhase) * L.swayAmp;
 
-          if (p.id === "puppy") {
-            ctx.fillStyle = "#162033";
-            ctx.beginPath(); ctx.ellipse(-9,-3,4,7,0.3,0,6.28); ctx.ellipse(9,-3,4,7,-0.3,0,6.28); ctx.fill();
-            ctx.fillStyle = "#fff7e6"; ctx.beginPath(); ctx.arc(0,-1,8.5,0,6.28); ctx.fill();
-            ctx.fillStyle = "#162033"; ctx.beginPath(); ctx.arc(-3.2,-2.5,1.4,0,6.28); ctx.arc(3.2,-2.5,1.4,0,6.28); ctx.arc(0,1.2,2,0,6.28); ctx.fill();
-          } else if (p.id === "deadline") {
-            ctx.fillStyle = "#ffd6d6";
-            ctx.beginPath(); ctx.moveTo(2,-10); ctx.lineTo(-6,1); ctx.lineTo(0,1); ctx.lineTo(-3,10); ctx.lineTo(6,-2); ctx.lineTo(0,-2); ctx.closePath(); ctx.fill();
-          } else if (p.id === "charm") {
-            ctx.fillStyle = "#f4f7fb";
-            ctx.beginPath(); ctx.arc(-6,-7,4,0,6.28); ctx.arc(6,-7,4,0,6.28); ctx.arc(0,0,8,0,6.28); ctx.fill();
-            ctx.fillStyle = "#162033"; ctx.beginPath(); ctx.arc(-3,-1,1.3,0,6.28); ctx.arc(3,-1,1.3,0,6.28); ctx.fill();
-          } else {
-            ctx.fillStyle = "#e8fff3";
-            [[-4,-4],[4,-4],[-4,4],[4,4]].forEach(([cx,cy]) => { ctx.beginPath(); ctx.arc(cx,cy,4.3,0,6.28); ctx.fill(); });
+          if (L.y < -30) {
+            lanterns.splice(i, 1);
+            continue;
           }
 
-          ctx.font = "600 11px monospace"; ctx.textAlign = "center"; ctx.fillStyle = "#eff3f9";
-          ctx.fillText(p.label, 0, p.r + 13);
+          ctx.save();
+          ctx.translate(L.x, L.y);
+
+          // Soft warm lantern aura
+          const glow = ctx.createRadialGradient(0, 0, 4, 0, 0, L.r + 12);
+          glow.addColorStop(0, "rgba(244, 194, 108, 0.42)");
+          glow.addColorStop(1, "rgba(244, 194, 108, 0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(0, 0, L.r + 12, 0, 6.28); ctx.fill();
+
+          // Lantern body (all look cozy warm-gold so player reads the letter itself!)
+          ctx.fillStyle = "#f2c166";
+          ctx.strokeStyle = "#fff3d1";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(-18, -21, 36, 40, [12, 12, 7, 7]);
+          ctx.fill();
+          ctx.stroke();
+
+          // Lantern cap & bottomflame
+          ctx.fillStyle = "#8c4a27";
+          ctx.fillRect(-10, 19, 20, 3);
+          ctx.fillStyle = "#fff9e6";
+          ctx.beginPath(); ctx.arc(0, 13, 4, 0, 6.28); ctx.fill();
+
+          // Letter inside lantern
+          ctx.font = "800 17px monospace";
+          ctx.fillStyle = "#182235";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(L.label, 0, -2);
+
           ctx.restore();
         }
 
-        ctx.fillStyle = "#e4b666"; ctx.fillRect(claw.x - 14, 8, 28, 12);
-        ctx.strokeStyle = "#97a6bc"; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(claw.x, 20); ctx.lineTo(claw.x, claw.y); ctx.stroke();
-
-        ctx.strokeStyle = "#e4b666"; ctx.lineWidth = 3;
-        const sp = claw.heldItem ? 13 : (claw.state === "down" ? 20 : 16);
-        ctx.beginPath();
-        ctx.moveTo(claw.x, claw.y); ctx.quadraticCurveTo(claw.x - sp, claw.y + 10, claw.x - sp + 5, claw.y + 24);
-        ctx.moveTo(claw.x, claw.y); ctx.quadraticCurveTo(claw.x + sp, claw.y + 10, claw.x + sp - 5, claw.y + 24);
-        ctx.stroke();
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.life -= 0.045;
+          if (sp.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = sp.life;
+          ctx.fillStyle = sp.color;
+          ctx.beginPath(); ctx.arc(sp.x, sp.y, 2.6, 0, 6.28); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
       }
 
-      const loopTimer = setInterval(loop, 1000 / 60);
+      const timer = setInterval(tick, 1000 / 60);
       return () => {
         running = false;
-        clearInterval(loopTimer);
-        window.removeEventListener("keydown", onKeyDown);
-        window.removeEventListener("keyup", onKeyUp);
+        clearInterval(timer);
       };
     }
 
     /* =========================================================================
-     * CHAPTER 3: 35MM FILM STRIP SNAPSHOTS OF NINH GIA KHANH
+     * CHAPTER 2: FREEFORM CAPRICORN STAR-DRAGGING PUZZLE (TỰ KÉO CHÒM SAO MA KẾT)
+     * - 20 unnumbered stars across the night sky (Capricorn + ambient constellations)
+     * - NO pre-drawn lines or numbers on the sky
+     * - Corner star-atlas reference shows Capricorn's winged V-wedge silhouette
+     * - Drag from star to star (or tap star -> tap star) in any order!
      * ========================================================================= */
-    function renderChapter3() {
-      const pairs = [
-        { key: "night", icon: "🌌", title: "Cú Đêm 2h Sáng", note: "Khung giờ vàng từ 1–3h sáng: vừa căn từng pixel thiết kế vừa ngắm bầu trời sao!" },
-        { key: "bap",   icon: "🌽", title: "#Khanh Bắp",     note: "Một mảnh ký ức thời áo trắng 12A5 THPT Ngô Quyền (Biên Hòa)!" },
-        { key: "seoul", icon: "❄️", title: "Seoul Tuổi 18",  note: "Tự lập ở Hàn Quốc từ năm 18–19 tuổi, lướt chữ Hàn vèo vèo không cần dịch!" },
-        { key: "cun",   icon: "🐶", title: "Chị 'Cún'",      note: "Ở công ty ít nói kín tiếng, về nhà là 'Cún' hài hước ngầm siêu duyên dáng!" },
-        { key: "idol",  icon: "🎬", title: "Đổi Vía Idol",   note: "Từ Kim Seon-ho, Jung Hae-in tới Byeon Woo-seok — hội nam thần độ deadline!" },
-        { key: "ngk",   icon: "✒️", title: "Gia Khanh",      note: "Gia Khanh = tiếng chuông ngọc lành, cô nàng Designer chỉn chu của cả team!" }
+    function renderChapter2Capricorn() {
+      // Stars 0..5 = True Capricornus (Ma Kết). Stars 6..19 = Neighboring sky stars!
+      const skyStars = [
+        // True Capricornus (6 vertices of the Sea-Goat winged V-triangle)
+        { id: 0, x: 145, y: 96,  r: 4.8, cap: true },
+        { id: 1, x: 202, y: 134, r: 4.4, cap: true },
+        { id: 2, x: 258, y: 212, r: 4.7, cap: true },
+        { id: 3, x: 336, y: 174, r: 4.4, cap: true },
+        { id: 4, x: 378, y: 88,  r: 4.9, cap: true },
+        { id: 5, x: 266, y: 114, r: 4.4, cap: true },
+
+        // Surrounding Constellations & Field Stars (14 unnumbered decoys, all >= 60px apart)
+        { id: 6,  x: 52,  y: 54,  r: 4.4, cap: false },
+        { id: 7,  x: 96,  y: 44,  r: 3.6, cap: false },
+        { id: 8,  x: 58,  y: 128, r: 4.1, cap: false },
+        { id: 9,  x: 74,  y: 204, r: 3.7, cap: false },
+        { id: 10, x: 132, y: 246, r: 4.4, cap: false },
+        { id: 11, x: 188, y: 258, r: 3.6, cap: false },
+        { id: 12, x: 212, y: 44,  r: 4.3, cap: false },
+        { id: 13, x: 314, y: 42,  r: 3.9, cap: false },
+        { id: 14, x: 438, y: 48,  r: 4.5, cap: false },
+        { id: 15, x: 448, y: 118, r: 3.7, cap: false },
+        { id: 16, x: 424, y: 196, r: 4.4, cap: false },
+        { id: 17, x: 458, y: 254, r: 3.6, cap: false },
+        { id: 18, x: 352, y: 252, r: 4.0, cap: false },
+        { id: 19, x: 134, y: 168, r: 3.8, cap: false }
       ];
 
-      const deck = [...pairs, ...pairs]
-        .map((item, idx) => ({ ...item, uid: idx, sort: Math.random() }))
-        .sort((a, b) => a.sort - b.sort);
+      function edgeKey(a, b) {
+        return a < b ? `${a}-${b}` : `${b}-${a}`;
+      }
 
-      let firstCard = null, busy = false, matchedCount = 0;
+      // The 6 canonical edges forming the closed Capricornus wedge
+      const REQUIRED_EDGES = new Set([
+        edgeKey(0, 1),
+        edgeKey(1, 2),
+        edgeKey(2, 3),
+        edgeKey(3, 4),
+        edgeKey(4, 5),
+        edgeKey(5, 0)
+      ]);
+
+      const userEdges = []; // Array of { a, b, key }
+      let completed = false;
+      let dragFromStar = null;
+      let pointerPos = null;
+      let selectedTapStar = null;
 
       stageEl.innerHTML = `
-        <div class="eyebrow">🎞️ CHƯƠNG 03 / 03 · CUỘN FILM 35MM MẬT MÃ N.G.K</div>
-        <h2>Ghép 6 Khung Hình Của Ninh Gia Khanh</h2>
+        <div class="eyebrow">♑ TRẠM 02 / 03 · BẦU TRỜI ĐÊM CUNG MA KẾT</div>
+        <h2>Tự Tay Nối Chòm Sao Ma Kết</h2>
         <p class="lead">
-          Thử thách cuối cùng! Lật mở cuộn film màu cổ điển và ghép đúng <strong>06 cặp dấu ấn cá nhân</strong> của bạn để tiến tới két sắt chứa quà.
+          Giữa bầu trời đầy những vì sao khác nhau, hãy quan sát <strong>hình dáng chòm sao Ma Kết (♑)</strong> ở góc bản đồ bên dưới, tìm cụm 6 ngôi sao tương ứng trên bầu trời và <strong>nhấn giữ kéo dây nối từ sao này sang sao kia</strong> nhé!
         </p>
 
-        <div id="s3Toast" class="status-toast">
-          <span>🎞️</span>
-          <span id="s3ToastText">Chạm vào 2 khung film bất kỳ để rửa ảnh nhé!</span>
+        <div id="c2Toast" class="status-toast">
+          <span>✨</span>
+          <span id="c2ToastText">Nhấn giữ vào một ngôi sao và kéo sang ngôi sao tiếp theo để vẽ từng cạnh của chòm Ma Kết (0/6 cạnh).</span>
         </div>
 
-        <div id="memGrid" class="memory-grid"></div>
-        <div id="s3UnlockArea"></div>
-      `;
+        <canvas id="capricornSkyCanvas" width="500" height="285"></canvas>
 
-      const grid = document.getElementById("memGrid");
-      const toastText = document.getElementById("s3ToastText");
-
-      deck.forEach((cardData, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "mem-card";
-        btn.setAttribute("aria-label", `Khung film ${i + 1}`);
-        btn.innerHTML = `
-          <div class="mem-inner">
-            <div class="mem-face mem-front">
-              <div class="Sprocket"><span></span><span></span><span></span><span></span></div>
-              <span style="font-size:15px;margin:4px 0;">✦</span>
-              <span style="font-family:var(--font-mono);font-size:10px;opacity:0.8;">FILM 35MM</span>
-              <div class="Sprocket"><span></span><span></span><span></span><span></span></div>
-            </div>
-            <div class="mem-face mem-back">
-              <span style="font-size:22px;line-height:1;">${cardData.icon}</span>
-              <span class="mem-label">${cardData.title}</span>
+        <div class="sky-workbench">
+          <div class="star-ref-card">
+            <!-- Scaled 1:1 miniature silhouette of stars 0..5 so player can visually spot it in the sky -->
+            <svg class="star-ref-svg" width="108" height="68" viewBox="115 65 295 170" aria-label="Hình mẫu chòm sao Ma Kết">
+              <polygon points="145,96 202,134 258,212 336,174 378,88 266,114" fill="rgba(228,182,102,0.10)" stroke="#e4b666" stroke-width="5" stroke-linejoin="round"/>
+              <circle cx="145" cy="96" r="8" fill="#fff6dc"/>
+              <circle cx="202" cy="134" r="7" fill="#e4b666"/>
+              <circle cx="258" cy="212" r="8" fill="#fff6dc"/>
+              <circle cx="336" cy="174" r="7" fill="#e4b666"/>
+              <circle cx="378" cy="88" r="8" fill="#fff6dc"/>
+              <circle cx="266" cy="114" r="7" fill="#e4b666"/>
+            </svg>
+            <div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent-gold);font-weight:700;">HÌNH MẪU MA KẾT ♑</div>
+              <div id="c2ProgressText" style="font-size:12px;color:var(--ink-muted);margin-top:2px;">Khớp đúng: 0 / 6 cạnh</div>
             </div>
           </div>
-        `;
 
-        btn.addEventListener("click", () => {
-          if (busy || btn.classList.contains("flipped") || btn.classList.contains("matched")) return;
-          SoundFX.click();
-          btn.classList.add("flipped");
+          <div style="display:flex;gap:6px;">
+            <button id="btnUndoEdge" type="button" class="btn-secondary">↶ Hoàn tác</button>
+            <button id="btnClearEdges" type="button" class="btn-secondary">✕ Vẽ lại</button>
+          </div>
+        </div>
 
-          if (!firstCard) { firstCard = { el: btn, data: cardData }; return; }
-          const prev = firstCard;
-          firstCard = null;
+        <div id="c2UnlockArea"></div>
+      `;
 
-          if (prev.data.key === cardData.key) {
-            prev.el.classList.add("matched");
-            btn.classList.add("matched");
-            matchedCount++;
-            SoundFX.ok();
-            toastText.textContent = `✓ ${cardData.title}: ${cardData.note}`;
+      const cvs = document.getElementById("capricornSkyCanvas");
+      const ctx = cvs.getContext("2d");
+      const toastText = document.getElementById("c2ToastText");
+      const progText = document.getElementById("c2ProgressText");
 
-            if (matchedCount === pairs.length) {
-              setKeyEarned(3);
-              SoundFX.keyUnlock();
-              document.getElementById("s3UnlockArea").innerHTML = `
-                <div class="unlock-banner">
-                  <div style="font-weight:700;margin-bottom:6px;color:#9ef0cb;">🎉 Hoàn thành xuất sắc cả 3 Chương (3/3 Chìa khóa)!</div>
-                  <div style="font-size:13px;color:var(--ink-muted);margin-bottom:12px;">
-                    Hộp quà của Ninh Gia Khanh đã hiện ra — tiến tới bước điền ngày sinh chính chủ để mở khóa phần thưởng ngay!
-                  </div>
-                  <button id="btnGoVault" type="button" class="btn-primary">Tiến tới Mở Khóa Hộp Quà 🔐</button>
-                </div>
-              `;
-              document.getElementById("btnGoVault").addEventListener("click", () => {
-                SoundFX.click();
-                mountStage(renderBirthdayVault);
-              });
-            }
+      // Faint non-interactive Milky Way dust
+      const dust = [];
+      for (let i = 0; i < 45; i++) {
+        dust.push({ x: (i * 97) % 490 + 5, y: (i * 61) % 275 + 5, r: (i % 3) * 0.4 + 0.7 });
+      }
+
+      // Faint decorative constellation lines on far corners just to make the sky feel like a real starfield
+      const ambientFaintLines = [
+        [6, 7], [6, 8], [14, 15], [16, 17]
+      ];
+
+      function toSkyCoords(ev) {
+        const rect = cvs.getBoundingClientRect();
+        return {
+          x: (ev.clientX - rect.left) * (500 / rect.width),
+          y: (ev.clientY - rect.top) * (285 / rect.height)
+        };
+      }
+
+      function findStarNear(x, y, maxDist = 24) {
+        let best = null;
+        let bestD = maxDist;
+        for (const s of skyStars) {
+          const d = Math.hypot(x - s.x, y - s.y);
+          if (d <= bestD) { bestD = d; best = s; }
+        }
+        return best;
+      }
+
+      function distToSegment(px, py, x1, y1, x2, y2) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const l2 = dx * dx + dy * dy;
+        if (l2 === 0) return Math.hypot(px - x1, py - y1);
+        let t = ((px - x1) * dx + (py - y1) * dy) / l2;
+        t = Math.max(0, Math.min(1, t));
+        return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+      }
+
+      function evaluateConstellation() {
+        let validCount = 0;
+        let wrongCount = 0;
+        for (const e of userEdges) {
+          if (REQUIRED_EDGES.has(e.key)) validCount++;
+          else wrongCount++;
+        }
+
+        progText.textContent = wrongCount > 0
+          ? `Khớp: ${validCount}/6 · Dư ${wrongCount} nét lệch`
+          : `Khớp đúng: ${validCount} / 6 cạnh`;
+
+        if (validCount === REQUIRED_EDGES.size && wrongCount === 0 && !completed) {
+          completed = true;
+          dragFromStar = null;
+          pointerPos = null;
+          selectedTapStar = null;
+          setKeyEarned(2);
+          SoundFX.keyUnlock();
+          toastText.textContent = "✨ Tuyệt đẹp! Chòm sao Ma Kết (♑ Capricornus) đã hiện lên rực rỡ dưới bàn tay của Gia Khanh!";
+          document.getElementById("c2UnlockArea").innerHTML = `
+            <div class="unlock-banner">
+              <div style="font-weight:700;margin-bottom:6px;color:#9ef0cb;">✓ Mở khóa Chìa khóa #2: Chòm Sao Ma Kết Tỏa Sáng</div>
+              <div style="font-size:13px;color:var(--ink-muted);margin-bottom:12px;">
+                Giữa muôn vàn vì sao trên bầu trời đêm, bạn đã tự tay kết nối trọn vẹn chòm sao hộ mệnh của riêng mình!
+              </div>
+              <button id="btnToChap3" type="button" class="btn-primary">Qua Trạm Cuối: Sao Băng & Gu Riêng Của Khanh →</button>
+            </div>
+          `;
+          document.getElementById("btnToChap3").addEventListener("click", () => {
+            SoundFX.click();
+            mountStage(renderChapter3Wishes);
+          });
+        } else if (validCount === REQUIRED_EDGES.size && wrongCount > 0) {
+          toastText.textContent = `Đã nối đủ 6/6 cạnh Ma Kết nhưng đang dư ${wrongCount} nét lệch (nét đứt màu cam) — chạm vào nét đứt để gỡ là hoàn tất!`;
+        }
+        renderSky();
+      }
+
+      function addEdge(sA, sB) {
+        if (!sA || !sB || sA.id === sB.id || completed) return;
+        const k = edgeKey(sA.id, sB.id);
+        const existingIdx = userEdges.findIndex(e => e.key === k);
+        if (existingIdx !== -1) return;
+
+        userEdges.push({ a: sA.id, b: sB.id, key: k });
+        if (REQUIRED_EDGES.has(k)) {
+          SoundFX.noteAt(userEdges.length);
+          toastText.textContent = "Chuẩn một cạnh của Ma Kết rồi! Tiếp tục kéo nối các đỉnh sao còn lại nhé.";
+        } else {
+          SoundFX.miss();
+          toastText.textContent = "Nét vừa kéo nối sang sao khác (hiện nét đứt) — bạn có thể chạm vào nét đứt hoặc bấm 'Hoàn tác' để gỡ.";
+        }
+        evaluateConstellation();
+      }
+
+      cvs.addEventListener("pointerdown", (ev) => {
+        if (completed) return;
+        const pt = toSkyCoords(ev);
+        const hitStar = findStarNear(pt.x, pt.y, 25);
+
+        if (hitStar) {
+          try { cvs.setPointerCapture(ev.pointerId); } catch (_) {}
+          if (selectedTapStar && selectedTapStar.id !== hitStar.id) {
+            addEdge(selectedTapStar, hitStar);
+            selectedTapStar = null;
           } else {
-            busy = true;
-            setTimeout(() => {
-              prev.el.classList.remove("flipped");
-              btn.classList.remove("flipped");
-              busy = false;
-            }, 660);
+            selectedTapStar = hitStar;
           }
-        });
+          dragFromStar = hitStar;
+          pointerPos = pt;
+          SoundFX.tick();
+          renderSky();
+          return;
+        }
 
-        grid.appendChild(btn);
+        // Check if player tapped on an existing line to remove it (prioritize wrong lines!)
+        for (let i = userEdges.length - 1; i >= 0; i--) {
+          const e = userEdges[i];
+          const sA = skyStars[e.a], sB = skyStars[e.b];
+          if (distToSegment(pt.x, pt.y, sA.x, sA.y, sB.x, sB.y) <= 12) {
+            userEdges.splice(i, 1);
+            SoundFX.tick();
+            toastText.textContent = "Đã gỡ 1 nét nối.";
+            evaluateConstellation();
+            return;
+          }
+        }
+
+        selectedTapStar = null;
+        renderSky();
       });
+
+      cvs.addEventListener("pointermove", (ev) => {
+        if (!dragFromStar || completed) return;
+        const pt = toSkyCoords(ev);
+        pointerPos = pt;
+
+        // Smooth continuous chaining when dragging directly onto another star's core (<= 17px)
+        const overStar = findStarNear(pt.x, pt.y, 17);
+        if (overStar && overStar.id !== dragFromStar.id) {
+          addEdge(dragFromStar, overStar);
+          if (!completed) {
+            dragFromStar = overStar;
+            selectedTapStar = null;
+          }
+        }
+        renderSky();
+      });
+
+      function endDrag(ev) {
+        if (!dragFromStar || completed) return;
+        const pt = toSkyCoords(ev);
+        const endStar = findStarNear(pt.x, pt.y, 26);
+        if (endStar && endStar.id !== dragFromStar.id) {
+          addEdge(dragFromStar, endStar);
+          selectedTapStar = null;
+        }
+        dragFromStar = null;
+        pointerPos = null;
+        renderSky();
+      }
+
+      cvs.addEventListener("pointerup", endDrag);
+      cvs.addEventListener("pointercancel", () => { dragFromStar = null; pointerPos = null; renderSky(); });
+
+      document.getElementById("btnUndoEdge").addEventListener("click", () => {
+        if (completed || userEdges.length === 0) return;
+        userEdges.pop();
+        SoundFX.tick();
+        evaluateConstellation();
+      });
+
+      document.getElementById("btnClearEdges").addEventListener("click", () => {
+        if (completed || userEdges.length === 0) return;
+        userEdges.length = 0;
+        selectedTapStar = null;
+        SoundFX.tick();
+        toastText.textContent = "Đã làm mới bầu trời sao — hãy đối chiếu hình mẫu góc dưới và kéo nối lại nhé!";
+        evaluateConstellation();
+      });
+
+      function renderSky() {
+        ctx.clearRect(0, 0, 500, 285);
+
+        // Distant Milky Way dust
+        ctx.fillStyle = "rgba(220, 232, 255, 0.2)";
+        for (const d of dust) {
+          ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.28); ctx.fill();
+        }
+
+        // Very subtle ambient neighbor lines (faded out when Capricorn completes)
+        if (!completed) {
+          ctx.strokeStyle = "rgba(148, 169, 201, 0.11)";
+          ctx.lineWidth = 1;
+          for (const [a, b] of ambientFaintLines) {
+            ctx.beginPath();
+            ctx.moveTo(skyStars[a].x, skyStars[a].y);
+            ctx.lineTo(skyStars[b].x, skyStars[b].y);
+            ctx.stroke();
+          }
+        }
+
+        // Completed golden Capricorn fill
+        if (completed) {
+          ctx.fillStyle = "rgba(228, 182, 102, 0.10)";
+          ctx.beginPath();
+          [0, 1, 2, 3, 4, 5].forEach((id, idx) => {
+            const s = skyStars[id];
+            idx === 0 ? ctx.moveTo(s.x, s.y) : ctx.lineTo(s.x, s.y);
+          });
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Player-drawn constellation edges
+        for (const e of userEdges) {
+          const sA = skyStars[e.a], sB = skyStars[e.b];
+          const isCapEdge = REQUIRED_EDGES.has(e.key);
+          ctx.save();
+          if (isCapEdge) {
+            ctx.strokeStyle = "#e4b666";
+            ctx.lineWidth = completed ? 3 : 2.5;
+            ctx.shadowColor = "rgba(228, 182, 102, 0.55)";
+            ctx.shadowBlur = 8;
+          } else {
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = "#e88b7d";
+            ctx.lineWidth = 2;
+          }
+          ctx.beginPath();
+          ctx.moveTo(sA.x, sA.y);
+          ctx.lineTo(sB.x, sB.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Active rubber-band drag line following finger/mouse
+        if (dragFromStar && pointerPos && !completed) {
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = "rgba(255, 243, 209, 0.85)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(dragFromStar.x, dragFromStar.y);
+          ctx.lineTo(pointerPos.x, pointerPos.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw all 20 stars (unnumbered!)
+        for (const s of skyStars) {
+          const dimmedDecoy = completed && !s.cap;
+          const isSelected = (dragFromStar && dragFromStar.id === s.id) || (selectedTapStar && selectedTapStar.id === s.id);
+          const connected = userEdges.some(e => e.a === s.id || e.b === s.id);
+
+          ctx.save();
+          ctx.globalAlpha = dimmedDecoy ? 0.25 : 1;
+
+          // Star halo
+          if (isSelected || (completed && s.cap) || connected) {
+            ctx.fillStyle = isSelected ? "rgba(255, 243, 209, 0.34)" : "rgba(228, 182, 102, 0.24)";
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, isSelected ? 15 : 11, 0, 6.28);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = s.cap ? "rgba(235, 242, 255, 0.14)" : "rgba(185, 205, 235, 0.09)";
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r + 4, 0, 6.28);
+            ctx.fill();
+          }
+
+          // Subtle 4-ray star glint on brighter stars
+          if (s.r >= 4.3 && !dimmedDecoy) {
+            ctx.strokeStyle = completed && s.cap ? "rgba(228,182,102,0.65)" : "rgba(240,246,255,0.38)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(s.x - 8, s.y); ctx.lineTo(s.x + 8, s.y);
+            ctx.moveTo(s.x, s.y - 8); ctx.lineTo(s.x, s.y + 8);
+            ctx.stroke();
+          }
+
+          // Star core
+          ctx.fillStyle = (completed && s.cap) ? "#ffd97d" : "#eef4ff";
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, 6.28);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (completed) {
+          ctx.font = "700 13px monospace";
+          ctx.fillStyle = "#e4b666";
+          ctx.textAlign = "center";
+          ctx.fillText("♑ CAPRICORNUS · CHÒM SAO CỦA GIA KHANH", 250, 268);
+        }
+      }
+
+      renderSky();
     }
 
     /* =========================================================================
-     * FINALE STEP 1 (AFTER GAME): BIRTHDAY UNLOCK CONSOLE (BỘ CÔNG CỤ ĐIỀN NGÀY SINH)
+     * CHAPTER 3: GU RIÊNG CỦA KHANH & HỨNG SAO BĂNG ĐIỀU ƯỚC NĂM MỚI
+     * ========================================================================= */
+    function renderChapter3Wishes() {
+      const drinks = [
+        { label: "🧋 Trà sữa ấm ngọt dịu" },
+        { label: "☕ Cà phê thơm tỉnh táo" },
+        { label: "🍵 Matcha Latte êm ái" },
+        { label: "🍑 Trà trái cây thanh mát" }
+      ];
+      const treats = [
+        { label: "🚗 Chuyến xe êm ru về nhà" },
+        { label: "🍜 Bữa ngon ship tận nơi" },
+        { label: "✨ Dạo phố mùa lễ hội" }
+      ];
+      const meteorWishes = [
+        "Bình yên & Thảnh thơi",
+        "Rực rỡ & Bứt phá",
+        "Vạn sự Hanh thông",
+        "Ngập tràn Niềm vui"
+      ];
+
+      let pickedDrink = PLAYER_CHOICES.drink;
+      let pickedTreat = PLAYER_CHOICES.treat;
+      let caughtWish = null;
+      let running = true;
+
+      stageEl.innerHTML = `
+        <div class="eyebrow">🌠 TRẠM 03 / 03 · DẤU ẤN CỦA RIÊNG GIA KHANH</div>
+        <h2>Pha Gu Mùa Lễ Hội & Hứng Sao Băng</h2>
+        <p class="lead">
+          Trước khi đến két sắt chứa quà, hãy tự chọn <strong>món uống & trải nghiệm đúng ý Khanh nhất lúc này</strong>, rồi chạm <strong>bắt 01 ngôi sao băng</strong> mang điều ước bạn muốn dành cho năm mới nhé!
+        </p>
+
+        <div class="choice-section-label">1. Hôm nay Gia Khanh thích nhâm nhi gì nhất?</div>
+        <div id="drinkGrid" class="choice-grid-4"></div>
+
+        <div class="choice-section-label">2. Tự thưởng cho bản thân điều gì dịp cuối năm?</div>
+        <div id="treatGrid" class="choice-grid-3"></div>
+
+        <div class="choice-section-label">3. Chạm vào 01 Ngôi Sao Băng trên bầu trời để giữ lấy điều ước:</div>
+        <canvas id="meteorCanvas" width="500" height="190"></canvas>
+
+        <div id="c3UnlockArea"></div>
+      `;
+
+      const drinkGrid = document.getElementById("drinkGrid");
+      const treatGrid = document.getElementById("treatGrid");
+
+      function renderDrinkBtns() {
+        drinkGrid.innerHTML = "";
+        drinks.forEach(d => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-pill-btn" + (pickedDrink === d.label ? " selected" : "");
+          btn.textContent = d.label;
+          btn.addEventListener("click", () => {
+            SoundFX.tick();
+            pickedDrink = d.label;
+            PLAYER_CHOICES.drink = d.label;
+            renderDrinkBtns();
+          });
+          drinkGrid.appendChild(btn);
+        });
+      }
+
+      function renderTreatBtns() {
+        treatGrid.innerHTML = "";
+        treats.forEach(t => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-pill-btn" + (pickedTreat === t.label ? " selected" : "");
+          btn.textContent = t.label;
+          btn.addEventListener("click", () => {
+            SoundFX.tick();
+            pickedTreat = t.label;
+            PLAYER_CHOICES.treat = t.label;
+            renderTreatBtns();
+          });
+          treatGrid.appendChild(btn);
+        });
+      }
+
+      renderDrinkBtns();
+      renderTreatBtns();
+
+      // Shooting Star Catcher Canvas
+      const cvs = document.getElementById("meteorCanvas");
+      const ctx = cvs.getContext("2d");
+      const meteors = [];
+      const bursts = [];
+
+      function spawnMeteor(idx, startX) {
+        const text = meteorWishes[idx % meteorWishes.length];
+        meteors.push({
+          idx,
+          text,
+          x: startX !== undefined ? startX : 530 + Math.random() * 80,
+          y: 34 + (idx % 4) * 38,
+          vx: -(1.45 + (idx % 3) * 0.25),
+          vy: 0.16,
+          r: 18
+        });
+      }
+
+      for (let i = 0; i < 4; i++) {
+        spawnMeteor(i, 140 + i * 115);
+      }
+
+      cvs.addEventListener("pointerdown", (ev) => {
+        if (caughtWish) return;
+        const rect = cvs.getBoundingClientRect();
+        const sx = (ev.clientX - rect.left) * (500 / rect.width);
+        const sy = (ev.clientY - rect.top) * (190 / rect.height);
+
+        for (const m of meteors) {
+          // Generous hit box around the shooting star head + label pill
+          if (sx >= m.x - 18 && sx <= m.x + 150 && Math.abs(sy - m.y) <= 22) {
+            caughtWish = m.text;
+            PLAYER_CHOICES.drink = pickedDrink;
+            PLAYER_CHOICES.treat = pickedTreat;
+            PLAYER_CHOICES.wish = caughtWish;
+
+            for (let k = 0; k < 18; k++) {
+              const ang = (k / 18) * 6.28;
+              bursts.push({ x: m.x, y: m.y, vx: Math.cos(ang)*2.6, vy: Math.sin(ang)*2.6, life: 1 });
+            }
+
+            setKeyEarned(3);
+            SoundFX.keyUnlock();
+
+            document.getElementById("c3UnlockArea").innerHTML = `
+              <div class="unlock-banner">
+                <div style="font-weight:700;margin-bottom:6px;color:#9ef0cb;">🎉 Đã bắt trọn Sao Băng "${escapeHtml(caughtWish)}" (Đủ 3/3 Chìa khóa)!</div>
+                <div style="font-size:13px;color:var(--ink-muted);margin-bottom:12px;">
+                  Hộp quà cá nhân hóa theo đúng lựa chọn của Gia Khanh đã sẵn sàng — sang bước điền ngày sinh để mở khóa ngay nhé!
+                </div>
+                <button id="btnGoVault" type="button" class="btn-primary">Tiến tới Mở Khóa Hộp Quà 🔐</button>
+              </div>
+            `;
+            document.getElementById("btnGoVault").addEventListener("click", () => {
+              SoundFX.click();
+              mountStage(renderBirthdayVault);
+            });
+            break;
+          }
+        }
+      });
+
+      function loopMeteors() {
+        if (!running) return;
+        ctx.clearRect(0, 0, 500, 190);
+
+        // Background stars
+        ctx.fillStyle = "rgba(255,255,255,0.25)";
+        [[40,25],[160,18],[290,28],[430,22],[85,165],[240,172],[410,168]].forEach(([bx,by]) => {
+          ctx.beginPath(); ctx.arc(bx, by, 1.3, 0, 6.28); ctx.fill();
+        });
+
+        if (!caughtWish) {
+          for (const m of meteors) {
+            m.x += m.vx;
+            m.y += m.vy;
+            if (m.x < -160) {
+              m.x = 530 + Math.random() * 50;
+              m.y = 32 + (m.idx % 4) * 38;
+            }
+
+            ctx.save();
+            // Glowing meteor tail
+            const tail = ctx.createLinearGradient(m.x, m.y, m.x + 125, m.y - 14);
+            tail.addColorStop(0, "rgba(255, 224, 138, 0.9)");
+            tail.addColorStop(1, "rgba(255, 224, 138, 0)");
+            ctx.strokeStyle = tail;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(m.x, m.y);
+            ctx.lineTo(m.x + 125, m.y - 14);
+            ctx.stroke();
+
+            // Label pill trailing star (auto-sized to text width)
+            ctx.font = "600 11.5px sans-serif";
+            const labelStr = "✦ " + m.text;
+            const pillW = Math.ceil(ctx.measureText(labelStr).width) + 22;
+            ctx.fillStyle = "rgba(16, 27, 48, 0.88)";
+            ctx.strokeStyle = "rgba(228, 182, 102, 0.55)";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.roundRect(m.x + 12, m.y - 13, pillW, 24, 12);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#fff6dc";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillText(labelStr, m.x + 23, m.y - 1);
+
+            // Bright star head
+            ctx.fillStyle = "#ffe599";
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, 5.5, 0, 6.28);
+            ctx.fill();
+            ctx.restore();
+          }
+        } else {
+          ctx.font = "700 14px sans-serif";
+          ctx.fillStyle = "#ffd97d";
+          ctx.textAlign = "center";
+          ctx.fillText(`🌠 Đã giữ ngôi sao ước nguyện: "${caughtWish}"`, 250, 98);
+        }
+
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx; b.y += b.vy; b.life -= 0.04;
+          if (b.life <= 0) { bursts.splice(i, 1); continue; }
+          ctx.globalAlpha = b.life;
+          ctx.fillStyle = "#ffd97d";
+          ctx.beginPath(); ctx.arc(b.x, b.y, 2.8, 0, 6.28); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      const mTimer = setInterval(loopMeteors, 1000 / 60);
+      return () => {
+        running = false;
+        clearInterval(mTimer);
+      };
+    }
+
+    /* =========================================================================
+     * FINALE STEP 1 (AFTER GAME): BỘ CÔNG CỤ ĐIỀN NGÀY SINH MỞ KHÓA HỘP QUÀ
      * ========================================================================= */
     function renderBirthdayVault() {
       setKeyEarned(1); setKeyEarned(2); setKeyEarned(3);
@@ -1721,7 +1974,7 @@
         <div class="eyebrow">✦ ĐÃ THU THẬP ĐỦ 3/3 CHÌA KHÓA · BƯỚC MỞ QUÀ CUỐI CÙNG</div>
         <h2>Điền Ngày Sinh Để Mở Hộp Quà</h2>
         <p class="lead">
-          Chúc mừng <strong>${escapeHtml(GIFT_CONFIG.fullName)}</strong> đã vượt qua toàn bộ thử thách! Để mở niêm phong hộp quà chính chủ, hãy <strong>nhập trực tiếp</strong> (hoặc bấm nút <strong>▲ / ▼</strong>) đúng <strong>Ngày · Tháng · Năm sinh</strong> của bạn bên dưới nhé:
+          Chúc mừng <strong>${escapeHtml(GIFT_CONFIG.fullName)}</strong> đã hoàn thành cả 3 trạm! Hộp quà được khóa bằng chính ngày chào đời của chủ nhân — hãy <strong>nhập trực tiếp</strong> (hoặc bấm <strong>▲ / ▼</strong>) đúng <strong>Ngày · Tháng · Năm sinh</strong> của bạn để mở ra nhé:
         </p>
 
         <div class="vault-box-wrap">
@@ -1733,7 +1986,6 @@
               <rect x="53" y="36" width="14" height="66" fill="#BE4B56"/>
               <path d="M60 36C60 36 40 16 30 24C20 32 38 38 60 36Z" fill="#BE4B56" stroke="#E4B666" stroke-width="2.2"/>
               <path d="M60 36C60 36 80 16 90 24C100 32 82 38 60 36Z" fill="#BE4B56" stroke="#E4B666" stroke-width="2.2"/>
-              <!-- Brass Padlock on Gift -->
               <rect x="47" y="66" width="26" height="22" rx="4" fill="#E4B666" stroke="#151D2B" stroke-width="2"/>
               <path d="M53 66V60C53 56 67 56 67 60V66" stroke="#E4B666" stroke-width="3" fill="none"/>
               <circle cx="60" cy="77" r="2.5" fill="#151D2B"/>
@@ -1837,7 +2089,7 @@
           inpM.value = pad2(GIFT_CONFIG.birthMonth);
           inpY.value = String(GIFT_CONFIG.birthYearFull);
           vaultMsg.style.color = "#9ef0cb";
-          vaultMsg.textContent = "✓ Xác thực chính chủ 01/01/1999! Đang tháo dải ruy-băng mở quà...";
+          vaultMsg.textContent = "✓ Xác thực chính chủ 01/01/1999! Đang mở hộp quà của Gia Khanh...";
           SoundFX.merryXmasMelody();
           if (typeof window.triggerStarCelebration === "function") window.triggerStarCelebration();
           setTimeout(() => mountStage(() => renderFinaleUnlocked(false)), 650);
@@ -1856,7 +2108,7 @@
     }
 
     /* =========================================================================
-     * FINALE STEP 2: UNLOCKED REWARD — VOUCHER GRAB + 2-SIDED CARD (01/01 SURPRISE)
+     * FINALE STEP 2: VOUCHER GRAB (CUSTOMIZED WITH HER CHOICES) + 01/01 CARD
      * ========================================================================= */
     function renderFinaleUnlocked(showBirthdaySide = false) {
       setKeyEarned(1); setKeyEarned(2); setKeyEarned(3);
@@ -1885,6 +2137,12 @@
               </div>
               <div class="grab-voucher-body">
                 <div class="voucher-title">${escapeHtml(GIFT_CONFIG.giftTitle)}</div>
+
+                <div class="personal-combo-tag">
+                  <strong>Gợi ý tận hưởng đúng gu Khanh vừa chọn:</strong><br/>
+                  ${escapeHtml(PLAYER_CHOICES.drink)} · ${escapeHtml(PLAYER_CHOICES.treat)}
+                </div>
+
                 <div style="font-size:13px;color:var(--ink-paper-muted);line-height:1.5;">
                   ${escapeHtml(GIFT_CONFIG.claimInstruction)}
                 </div>
@@ -1962,7 +2220,7 @@
                 </g>
               </svg>
               <div id="candleHint" style="font-family:var(--font-mono);font-size:12px;color:var(--accent-gold);margin-top:8px;">
-                [ Ước 1 điều cho tuổi mới rồi chạm vào ngọn nến để thổi nhé! ]
+                [ Chạm vào ngọn nến để gửi điều ước "${escapeHtml(PLAYER_CHOICES.wish)}" lên bầu trời 01/01 nhé! ]
               </div>
             </div>
 
@@ -1984,7 +2242,7 @@
           if (typeof window.triggerStarCelebration === "function") window.triggerStarCelebration();
           const flame = document.getElementById("candleFlame");
           if (flame) flame.style.display = "none";
-          document.getElementById("candleHint").innerHTML = "✨ <strong>Phùùù!</strong> Điều ước tuổi mới 01/01 của Gia Khanh đã được gửi lên bầu trời sao!";
+          document.getElementById("candleHint").innerHTML = `✨ <strong>Phùùù!</strong> Ngôi sao băng <strong>"${escapeHtml(PLAYER_CHOICES.wish)}"</strong> và điều ước tuổi mới 01/01 của Gia Khanh đã bay lên bầu trời đêm!`;
         };
 
         document.getElementById("cakeSvg").addEventListener("click", blowAction);
