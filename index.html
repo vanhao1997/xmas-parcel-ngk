@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Hộp Quà Đêm Giáng Sinh · Dành Tặng Ninh Gia Khanh</title>
+  <!-- Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 -->
+  <style>
+    .xmas-game-root {
+      --bg-night: #0a101d;
+      --bg-panel: rgba(18, 28, 48, 0.88);
+      --bg-panel-elevated: #192742;
+      --bg-paper: #f6f1e7;
+      --bg-paper-warm: #efe6d5;
+      --bg-paper-edge: #dfd3bd;
+      --ink-light: #eff3f9;
+      --ink-muted: #97a6bc;
+      --ink-subtle: #64748b;
+      --ink-paper: #1a2333;
+      --ink-paper-muted: #4f5d73;
+      --accent-gold: #e4b666;
+      --accent-gold-soft: rgba(228, 182, 102, 0.16);
+      --accent-pine: #33735c;
+      --accent-grab: #00b14f;
+      --accent-grab-dark: #00883d;
+      --accent-berry: #be4b56;
+      --border-hairline: rgba(239, 243, 249, 0.12);
+      --border-gold: rgba(228, 182, 102, 0.44);
+      --shadow-soft: 0 22px 54px rgba(3, 7, 15, 0.62);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-night);
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      position: relative;
+    }
+
+    .xmas-game-root *, .xmas-game-root *::before, .xmas-game-root *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0a101d;
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .string-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 34px;
+      pointer-events: none;
+      z-index: 2;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 10px;
+      overflow: hidden;
+    }
+
+    .bulb {
+      width: 8px;
+      height: 12px;
+      border-radius: 50% 50% 55% 55%;
+      background: var(--accent-gold);
+      box-shadow: 0 0 12px var(--accent-gold), 0 0 22px rgba(228, 182, 102, 0.45);
+      position: relative;
+      top: 6px;
+      animation: glowPulse 2.8s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(2n) { top: 10px; animation-delay: 0.7s; background: #f5d89c; }
+    .bulb:nth-child(3n) { top: 7px; animation-delay: 1.4s; background: #e8998d; box-shadow: 0 0 12px rgba(232, 153, 141, 0.8); }
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 2px;
+      width: 4px;
+      height: 5px;
+      background: #2b384e;
+      border-radius: 1px;
+    }
+
+    @keyframes glowPulse {
+      0% { opacity: 0.55; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 590px;
+      margin: 0 auto;
+      padding: 42px 16px 34px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: var(--accent-gold);
+      min-width: 0;
+    }
+
+    .monogram-badge {
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border-gold);
+      background: var(--accent-gold-soft);
+      font-weight: 700;
+    }
+
+    .key-slots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .key-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-subtle);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .key-pill.earned {
+      background: var(--accent-gold-soft);
+      border-color: var(--border-gold);
+      color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .xmas-game-root .icon-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-light);
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .xmas-game-root .icon-btn:hover { border-color: var(--border-gold); }
+
+    /* Stage Card */
+    .stage-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(14px);
+      animation: cardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .xmas-game-root h1, .xmas-game-root h2 {
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .xmas-game-root h1 { font-size: 25px; }
+    .xmas-game-root h2 { font-size: 20px; }
+
+    .lead {
+      margin: 0 0 16px;
+      color: var(--ink-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      user-select: text;
+    }
+
+    .xmas-game-root .btn-primary {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--accent-gold);
+      color: #151d2b;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.2s ease;
+      box-shadow: 0 6px 20px rgba(228, 182, 102, 0.25);
+    }
+    .xmas-game-root .btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .xmas-game-root .btn-primary:active:not(:disabled) { transform: translateY(1px); }
+    .xmas-game-root .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .xmas-game-root .btn-secondary {
+      min-height: 42px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-panel-elevated);
+      color: var(--ink-light);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .xmas-game-root .btn-secondary:hover:not(:disabled) { border-color: var(--border-gold); background: #223252; }
+
+    .status-toast {
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(228, 182, 102, 0.11);
+      border: 1px solid rgba(228, 182, 102, 0.28);
+      color: var(--ink-light);
+      font-size: 13px;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: rgba(10, 16, 29, 0.6);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .unlock-banner {
+      margin-top: 14px;
+      padding: 15px;
+      border-radius: var(--radius-md);
+      background: rgba(51, 115, 92, 0.22);
+      border: 1px solid rgba(98, 190, 155, 0.45);
+      animation: cardEnter 0.35s ease;
+    }
+
+    /* INTRO ROADMAP */
+    .quest-preview {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0 20px;
+    }
+    .quest-chip {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .quest-chip strong {
+      display: block;
+      font-size: 13px;
+      margin-top: 6px;
+      color: var(--ink-light);
+    }
+    .quest-chip span {
+      font-size: 11px;
+      color: var(--ink-subtle);
+      font-family: var(--font-mono);
+    }
+
+    /* CHAPTER 1: 3-IN-1 DESIGNER & CAPRICORN CALIBRATION */
+    .swatch-grid {
+      display: grid;
+      gap: 10px;
+      max-width: 300px;
+      margin: 0 auto 12px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .xmas-game-root .swatch-tile {
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 4px 12px rgba(0,0,0,0.28);
+    }
+    .xmas-game-root .swatch-tile:hover { transform: scale(1.03); }
+    .xmas-game-root .swatch-tile.wrong-shake { animation: shake 0.35s ease; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Sub-task 1B: Designer Pixel Alignment Poster */
+    .poster-canvas-box {
+      background: #0e1729;
+      border: 1px dashed rgba(228, 182, 102, 0.4);
+      border-radius: var(--radius-md);
+      padding: 22px 14px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poster-frame {
+      width: 240px;
+      max-width: 100%;
+      height: 120px;
+      margin: 0 auto;
+      background: #f6f1e7;
+      border-radius: 6px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+    }
+
+    .guide-center-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba(190, 75, 86, 0.65);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .guide-center-line.visible { opacity: 1; }
+
+    .movable-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 8px 14px;
+      background: #1a2333;
+      color: #e4b666;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Sub-task 1C: Capricorn Constellation Canvas */
+    #capricornCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: radial-gradient(circle at 50% 40%, #162440, #0b1220);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* CHAPTER 2: SEOUL ARCADE CLAW */
+    .arcade-frame {
+      background: #10192b;
+      border: 2px solid #2b3c5c;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .arcade-marquee {
+      background: linear-gradient(90deg, #1d2c47, #273c5e, #1d2c47);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-gold);
+    }
+
+    #clawCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+    }
+
+    .arcade-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 8px;
+      padding: 10px;
+      background: #152138;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* CHAPTER 3: 35MM KODACHROME FILM MEMORY STRIP */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 390px) {
+      .memory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .xmas-game-root .mem-card {
+      aspect-ratio: 3 / 3.7;
+      perspective: 700px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .mem-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .mem-card.flipped .mem-inner, .mem-card.matched .mem-inner { transform: rotateY(180deg); }
+
+    .mem-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .mem-front {
+      background: linear-gradient(155deg, #1b2944, #10192b);
+      border: 1px solid rgba(228, 182, 102, 0.3);
+      color: var(--accent-gold);
+    }
+    .Sprocket {
+      width: 84%;
+      display: flex;
+      justify-content: space-between;
+      opacity: 0.35;
+      margin: 3px 0;
+    }
+    .Sprocket span {
+      width: 5px;
+      height: 3px;
+      background: var(--accent-gold);
+      border-radius: 1px;
+    }
+
+    .mem-back {
+      transform: rotateY(180deg);
+      background: var(--bg-paper);
+      color: var(--ink-paper);
+      border: 1px solid var(--bg-paper-edge);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.32);
+    }
+    .mem-card.matched .mem-back {
+      border: 2px solid var(--accent-pine);
+      background: #edf6f1;
+    }
+    .mem-label {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: 4px;
+      color: var(--ink-paper);
+    }
+
+    /* FINALE VAULT: BIRTHDAY UNLOCK CONSOLE (BỘ CÔNG CỤ ĐIỀN NGÀY SINH) */
+    .vault-box-wrap {
+      background: radial-gradient(circle at 50% 22%, rgba(228, 182, 102, 0.16), rgba(10, 16, 29, 0.65));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .vault-gift-icon {
+      display: inline-block;
+      animation: gentleFloat 2.6s ease-in-out infinite;
+      margin-bottom: 6px;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-1.2deg); }
+    }
+
+    .dob-console-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.35fr;
+      gap: 10px;
+      max-width: 380px;
+      margin: 14px auto 10px;
+    }
+
+    .dob-unit {
+      background: #0d1627;
+      border: 1.5px solid rgba(228, 182, 102, 0.38);
+      border-radius: var(--radius-md);
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.65);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .dob-unit:focus-within {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 2px rgba(228, 182, 102, 0.22), inset 0 0 14px rgba(0, 0, 0, 0.65);
+    }
+
+    .dob-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .xmas-game-root .dob-step-btn {
+      width: 100%;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+      background: #172540;
+      color: var(--accent-gold);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .xmas-game-root .dob-step-btn:hover { background: #213458; border-color: var(--border-gold); }
+
+    .xmas-game-root .dob-input {
+      width: 100%;
+      border: none;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 6px;
+      color: var(--ink-light);
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 2px;
+      outline: none;
+      letter-spacing: 0.05em;
+      user-select: text;
+    }
+    .xmas-game-root .dob-input::placeholder {
+      color: rgba(151, 166, 188, 0.35);
+      font-weight: 600;
+    }
+
+    /* FINALE UNLOCKED: VOUCHER GRAB + TWO-SIDED CARD */
+    .letter-card {
+      background: var(--bg-paper);
+      color: var(--ink-paper);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      border: 1px solid var(--bg-paper-edge);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+      user-select: text;
+      animation: cardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-card.birthday-side {
+      background: linear-gradient(180deg, #16233b 0%, #101a2e 100%);
+      color: var(--ink-light);
+      border: 1px solid var(--border-gold);
+    }
+
+    .wax-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-berry);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .letter-body {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-paper-muted);
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    /* Grab Voucher Ticket */
+    .grab-voucher-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #cdeadd;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 22px rgba(0, 136, 61, 0.09);
+    }
+
+    .grab-voucher-header {
+      background: linear-gradient(95deg, #00b14f 0%, #00883d 100%);
+      color: #ffffff;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grab-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .grab-voucher-body {
+      padding: 14px;
+    }
+
+    .voucher-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #12202f;
+      margin: 0 0 6px;
+    }
+
+    .voucher-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f2f8f5;
+      border: 1px dashed #7ccca0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .voucher-code {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: #007032;
+      letter-spacing: 0.06em;
+    }
+
+    .xmas-game-root .btn-copy-code {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #00b14f;
+      background: #00b14f;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .xmas-game-root .btn-copy-code:hover { background: #009944; }
+
+    .candle-stage {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .flame-anim {
+      transform-origin: 60px 36px;
+      animation: flicker 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes flicker {
+      0% { transform: scale(0.94) rotate(-2deg); opacity: 0.9; }
+      100% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+    }
+
+    /* Sender ?setup=1 Panel */
+    .setup-panel {
+      background: #16233a;
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .setup-panel label {
+      display: block;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--accent-gold);
+      margin: 10px 0 4px;
+    }
+    .setup-panel input, .setup-panel textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: #0d1526;
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="xmas-game-root">
+  <canvas id="starfield"></canvas>
+
+  <div class="string-lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand-tag">
+        <span class="monogram-badge">N.G.K</span>
+        <span>SECRET SANTA</span>
+      </div>
+
+      <div class="key-slots" aria-label="Tiến độ chìa khóa">
+        <span id="keyPill1" class="key-pill">🔑 1</span>
+        <span id="keyPill2" class="key-pill">🔑 2</span>
+        <span id="keyPill3" class="key-pill">🔑 3</span>
+      </div>
+
+      <button id="soundToggle" class="icon-btn" type="button" title="Bật / Tắt âm thanh Music Box" aria-label="Bật hoặc tắt âm thanh">
+        <span id="soundIcon">🔊</span>
+      </button>
+    </header>
+
+    <!-- SENDER ?setup=1 PANEL -->
+    <section id="setupPanel" class="setup-panel hidden">
+      <div class="eyebrow">⚙️ Cài đặt dành cho Người Tặng (Khanh mở link sạch sẽ không thấy)</div>
+      <label for="inpGiftName">Tên món quà hiển thị trên vé</label>
+      <input id="inpGiftName" type="text" />
+      <label for="inpVoucherCode">Mã Voucher Grab / Mã đổi quà</label>
+      <input id="inpVoucherCode" type="text" />
+      <label for="inpVoucherLink">Link GrabGifts trực tiếp (tùy chọn, để trống nếu gửi mã/trao tay)</label>
+      <input id="inpVoucherLink" type="url" placeholder="https://gifts.grab.com/..." />
+      <label for="inpClaimNote">Hướng dẫn sử dụng / nhận quà</label>
+      <input id="inpClaimNote" type="text" />
+      <label for="inpSender">Ký tên người tặng</label>
+      <input id="inpSender" type="text" />
+      <label for="inpWish">Mặt trước thiệp (Lời chúc Giáng Sinh)</label>
+      <textarea id="inpWish" rows="3"></textarea>
+      <label for="inpBdayWish">Mặt sau thiệp (Lời chúc Sinh Nhật sớm 01/01)</label>
+      <textarea id="inpBdayWish" rows="3"></textarea>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+        <button id="btnCopyLink" type="button" class="btn-primary" style="flex:1;">Sao chép Link gửi Khanh</button>
+        <button id="btnPreviewVault" type="button" class="btn-secondary">Xem thử Khóa Ngày Sinh</button>
+        <button id="btnPreviewFinale" type="button" class="btn-secondary">Xem thử Vé Grab</button>
+      </div>
+      <div id="copyFeedback" style="font-size:12px;color:#7ee2b8;margin-top:8px;" class="hidden"></div>
+    </section>
+
+    <!-- MAIN STAGE -->
+    <main id="stageContainer" class="stage-card"></main>
+
+    <footer class="footer-note">
+      BESPOKE EDITION FOR NINH GIA KHANH · WINTER HOLIDAY
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+     * CẤU HÌNH CÁ NHÂN HÓA DÀNH RIÊNG CHO NINH GIA KHANH (01/01/1999)
+     * ========================================================================= */
+    const DEFAULT_GIFT_CONFIG = {
+      fullName: "Ninh Gia Khanh",
+      shortName: "Khanh",
+      birthDay: 1,
+      birthMonth: 1,
+      birthYearFull: 1999,
+      birthYearShort: 99,
+      giftTitle: "Voucher Grab",
+      claimCode: "GRAB-NGK-010199",
+      voucherUrl: "",
+      claimInstruction: "Sao chép mã hoặc chụp màn hình vé Voucher Grab này gửi cho Secret Santa để nhận/kích hoạt ngay những chuyến xe êm ái & trà sữa ấm bụng mùa lễ hội nhé!",
+      senderName: "Secret Santa cùng công ty",
+      cardMessage:
+        "Merry Christmas Gia Khanh!\n\nChữ 'Gia Khanh' vốn có nghĩa là tiếng chuông ngọc an lành. Cảm ơn cô nàng Designer của team vì những visual luôn chỉn chu đến từng pixel (dù có những đêm thức trắng tới tận 1–3h sáng).\n\nGửi tặng Khanh chiếc Voucher Grab thật thiết thực cho mùa lễ hội — để những hôm về muộn có chuyến xe êm ru, hay những chiều chạy deadline luôn có đồ ngon ship tới tận bàn nhé!",
+      birthdayMessage:
+        "Khoan đã... Hệ thống vừa phát hiện mật mã mở hộp quà chính là ngày 01/01/1999!\n\nVì ngày 01/01 tới cả công ty đều nghỉ Tết Dương Lịch nên chẳng ai kịp chúc trực tiếp ở văn phòng, Secret Santa xin gửi tặng trước một ngọn nến Sinh Nhật Sớm! Chúc cô gái Ma Kết mở màn năm mới bước sang tuổi mới thật rực rỡ, tự do và mọi điều ước lúc giao thừa đều thành hiện thực!"
+    };
+
+    function loadGiftConfig() {
+      const cfg = { ...DEFAULT_GIFT_CONFIG };
+      try {
+        const hash = window.location.hash || "";
+        const m = hash.match(/cfg=([^&]+)/);
+        if (m && m[1]) {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+          Object.assign(cfg, decoded);
+        }
+      } catch (_) {}
+      return cfg;
+    }
+
+    let GIFT_CONFIG = loadGiftConfig();
+
+    /* =========================================================================
+     * WEB AUDIO API — MUSIC BOX SYNTHESIZER (Xmas + Happy Birthday chimes!)
+     * ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensure() {
+        if (muted) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === "suspended") ctx.resume();
+        return ctx;
+      }
+
+      function chime(freq, duration = 0.35, delay = 0, gainVal = 0.10, type = "sine") {
+        const c = ensure();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        toggle() { muted = !muted; return !muted; },
+        tick() { chime(523.25, 0.09, 0, 0.05, "triangle"); },
+        click() { chime(659.25, 0.15, 0, 0.07, "triangle"); },
+        star(idx) {
+          const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+          chime(scale[idx % scale.length], 0.35, 0, 0.10);
+        },
+        ok() { chime(587.33, 0.22, 0, 0.09); chime(880.0, 0.32, 0.08, 0.10); },
+        miss() { chime(246.94, 0.2, 0, 0.07, "triangle"); chime(220.0, 0.25, 0.1, 0.07, "triangle"); },
+        keyUnlock() { [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => chime(n, 0.38, i * 0.09, 0.11)); },
+        merryXmasMelody() {
+          const notes = [
+            [392.0,0,0.3],[523.25,0.3,0.3],[523.25,0.6,0.18],[587.33,0.78,0.18],[523.25,0.96,0.18],[493.88,1.14,0.18],
+            [440.0,1.32,0.32],[440.0,1.66,0.32],[440.0,2.0,0.28],[587.33,2.3,0.3],[587.33,2.62,0.18],[659.25,2.8,0.18],
+            [587.33,2.98,0.18],[523.25,3.16,0.18],[493.88,3.34,0.32],[392.0,3.68,0.32],[659.25,4.02,0.32],[659.25,4.36,0.18],
+            [698.46,4.54,0.18],[659.25,4.72,0.18],[587.33,4.90,0.18],[523.25,5.08,0.55]
+          ];
+          notes.forEach(([f, t, d]) => chime(f, d + 0.14, t, 0.10));
+        },
+        happyBirthdayMelody() {
+          const notes = [
+            [392.0,0.00,0.22],[392.0,0.24,0.18],[440.0,0.44,0.36],[392.0,0.82,0.36],[523.25,1.20,0.36],[493.88,1.58,0.60],
+            [392.0,2.25,0.22],[392.0,2.49,0.18],[440.0,2.69,0.36],[392.0,3.07,0.36],[587.33,3.45,0.36],[523.25,3.83,0.65]
+          ];
+          notes.forEach(([f, t, d]) => chime(f, d + 0.14, t, 0.10));
+        }
+      };
+    })();
+
+    document.getElementById("soundToggle").addEventListener("click", () => {
+      const active = SoundFX.toggle();
+      document.getElementById("soundIcon").textContent = active ? "🔊" : "🔇";
+      if (active) SoundFX.click();
+    });
+
+    /* =========================================================================
+     * STARFIELD & SNOWFALL CANVAS
+     * ========================================================================= */
+    (function initStarfield() {
+      const canvas = document.getElementById("starfield");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0;
+      const stars = [], snow = [];
+
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      window.addEventListener("resize", resize);
+      resize();
+
+      for (let i = 0; i < 90; i++) {
+        stars.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.5+0.4, phase: Math.random()*6.28, speed: 0.012+Math.random()*0.02 });
+      }
+      for (let i = 0; i < 36; i++) {
+        snow.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*2.1+0.8, vy: 0.35+Math.random()*0.65, vx: (Math.random()-0.5)*0.35 });
+      }
+
+      window.triggerStarCelebration = () => {
+        for (let i = 0; i < 40; i++) {
+          snow.push({ x: Math.random()*w, y: -10-Math.random()*140, r: Math.random()*2.8+1.2, vy: 0.9+Math.random()*1.25, vx: (Math.random()-0.5)*0.9, gold: i%2===0 });
+        }
+      };
+
+      function render() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.phase += s.speed;
+          const alpha = 0.24 + 0.66 * (0.5 + 0.5 * Math.sin(s.phase));
+          ctx.fillStyle = `rgba(235, 242, 255, ${alpha.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill();
+        }
+        for (const f of snow) {
+          f.y += f.vy; f.x += f.vx;
+          if (f.y > h + 8) { f.y = -8; f.x = Math.random()*w; }
+          if (f.x < -8) f.x = w + 8;
+          if (f.x > w + 8) f.x = -8;
+          ctx.fillStyle = f.gold ? "rgba(228, 182, 102, 0.8)" : "rgba(240, 245, 255, 0.42)";
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill();
+        }
+        requestAnimationFrame(render);
+      }
+      render();
+    })();
+
+    /* =========================================================================
+     * SENDER ?setup=1 STUDIO
+     * ========================================================================= */
+    (function checkSetupMode() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("setup") === "1") {
+        const panel = document.getElementById("setupPanel");
+        panel.classList.remove("hidden");
+        const gName = document.getElementById("inpGiftName");
+        const vCode = document.getElementById("inpVoucherCode");
+        const vLink = document.getElementById("inpVoucherLink");
+        const cNote = document.getElementById("inpClaimNote");
+        const sName = document.getElementById("inpSender");
+        const wish = document.getElementById("inpWish");
+        const bday = document.getElementById("inpBdayWish");
+
+        gName.value = GIFT_CONFIG.giftTitle;
+        vCode.value = GIFT_CONFIG.claimCode;
+        vLink.value = GIFT_CONFIG.voucherUrl || "";
+        cNote.value = GIFT_CONFIG.claimInstruction;
+        sName.value = GIFT_CONFIG.senderName;
+        wish.value = GIFT_CONFIG.cardMessage;
+        bday.value = GIFT_CONFIG.birthdayMessage;
+
+        function syncCfg() {
+          GIFT_CONFIG.giftTitle = gName.value.trim() || DEFAULT_GIFT_CONFIG.giftTitle;
+          GIFT_CONFIG.claimCode = vCode.value.trim() || DEFAULT_GIFT_CONFIG.claimCode;
+          GIFT_CONFIG.voucherUrl = vLink.value.trim();
+          GIFT_CONFIG.claimInstruction = cNote.value.trim() || DEFAULT_GIFT_CONFIG.claimInstruction;
+          GIFT_CONFIG.senderName = sName.value.trim() || DEFAULT_GIFT_CONFIG.senderName;
+          GIFT_CONFIG.cardMessage = wish.value.trim() || DEFAULT_GIFT_CONFIG.cardMessage;
+          GIFT_CONFIG.birthdayMessage = bday.value.trim() || DEFAULT_GIFT_CONFIG.birthdayMessage;
+        }
+
+        document.getElementById("btnCopyLink").addEventListener("click", async () => {
+          syncCfg();
+          const encoded = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(GIFT_CONFIG)))));
+          const cleanUrl = window.location.origin + window.location.pathname + "#cfg=" + encoded;
+          try {
+            await navigator.clipboard.writeText(cleanUrl);
+            const fb = document.getElementById("copyFeedback");
+            fb.textContent = "Đã sao chép link sạch gửi cho Ninh Gia Khanh!";
+            fb.classList.remove("hidden");
+          } catch (_) {
+            prompt("Sao chép link dưới đây gửi cho Khanh:", cleanUrl);
+          }
+        });
+
+        document.getElementById("btnPreviewVault").addEventListener("click", () => {
+          syncCfg();
+          setKeyEarned(1); setKeyEarned(2); setKeyEarned(3);
+          mountStage(renderBirthdayVault);
+        });
+
+        document.getElementById("btnPreviewFinale").addEventListener("click", () => {
+          syncCfg();
+          mountStage(() => renderFinaleUnlocked(false));
+        });
+      }
+    })();
+
+    /* =========================================================================
+     * STAGE ROUTER
+     * ========================================================================= */
+    const stageEl = document.getElementById("stageContainer");
+    let activeCleanup = null;
+
+    function setKeyEarned(num) {
+      document.getElementById(`keyPill${num}`)?.classList.add("earned");
+    }
+
+    function mountStage(renderFn) {
+      if (typeof activeCleanup === "function") { activeCleanup(); activeCleanup = null; }
+      stageEl.style.animation = "none";
+      void stageEl.offsetWidth;
+      stageEl.style.animation = "";
+      activeCleanup = renderFn() || null;
+    }
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    /* =========================================================================
+     * STAGE 0: WELCOME INVITATION FOR NINH GIA KHANH
+     * ========================================================================= */
+    function renderIntro() {
+      stageEl.innerHTML = `
+        <div class="eyebrow">✦ SECRET SANTA · KIỆN HÀNG MẬT #NGK</div>
+        <h1>Hộp Quà Lúc Nửa Đêm Của Gia Khanh</h1>
+        <p class="lead">
+          Chào <strong>${escapeHtml(GIFT_CONFIG.fullName)}</strong>! Một món quà Giáng Sinh thiết thực đã được niêm phong riêng cho bạn sau <strong>03 thử thách nho nhỏ</strong> mang đậm dấu ấn cá nhân. Thu thập đủ 3 chìa khóa và xác thực mật mã chính chủ ở cuối hành trình để khui quà nhé!
+        </p>
+
+        <div class="quest-preview">
+          <div class="quest-chip">
+            <div style="font-size:20px;">🎨</div>
+            <strong>Chương 01</strong>
+            <span>Mắt Nghề & Sao Đêm</span>
+          </div>
+          <div class="quest-chip">
+            <div style="font-size:20px;">🕹️</div>
+            <strong>Chương 02</strong>
+            <span>Tiệm Gắp Thú Seoul</span>
+          </div>
+          <div class="quest-chip">
+            <div style="font-size:20px;">🎞️</div>
+            <strong>Chương 03</strong>
+            <span>Cuộn Film N.G.K</span>
+          </div>
+        </div>
+
+        <button id="btnStartQuest" type="button" class="btn-primary">
+          <span>Bắt đầu hành trình săn quà</span>
+          <span>→</span>
+        </button>
+      `;
+
+      document.getElementById("btnStartQuest").addEventListener("click", () => {
+        SoundFX.click();
+        mountStage(renderChapter1);
+      });
+    }
+
+    /* =========================================================================
+     * CHAPTER 1: DESIGNER'S EYE & CAPRICORN NIGHT SKY (3 Mini-Subtasks)
+     * ========================================================================= */
+    function renderChapter1() {
+      stageEl.innerHTML = `
+        <div class="eyebrow">🔑 CHƯƠNG 01 / 03 · 01:39 AM & BẦU TRỜI ĐÊM SAO</div>
+        <h2 id="c1Title">Bài test 1/3: Sắc Độ Cú Đêm</h2>
+        <p id="c1Lead" class="lead">
+          Khởi động nhẹ cho đôi mắt Designer của <strong>Gia Khanh</strong>: Tìm ô màu lệch sắc độ trên bảng màu mùa đông Seoul!
+        </p>
+
+        <div class="hud-row">
+          <span id="c1SubLabel">Bước 1/3 · Độ nhạy sắc độ</span>
+          <span id="c1Status" style="color:var(--accent-gold);">Navy Đêm Sao</span>
+        </div>
+
+        <div id="c1Toast" class="status-toast">
+          <span>🎨</span>
+          <span id="c1ToastText">Chạm vào 01 ô có độ sáng khác biệt so với phần còn lại.</span>
+        </div>
+
+        <div id="c1Body"></div>
+        <div id="c1UnlockArea"></div>
+      `;
+
+      const bodyEl = document.getElementById("c1Body");
+      const toastText = document.getElementById("c1ToastText");
+      const titleEl = document.getElementById("c1Title");
+      const leadEl = document.getElementById("c1Lead");
+      const subEl = document.getElementById("c1SubLabel");
+      const statEl = document.getElementById("c1Status");
+
+      function startSubtask1A() {
+        const rounds = [
+          { grid: 3, base: [216, 34, 26], deltaL: 8.5, label: "Navy Cardigan" },
+          { grid: 4, base: [215, 16, 36], deltaL: 5.5, label: "Xám Khói Seoul" }
+        ];
+        let rIdx = 0;
+
+        function drawSwatch() {
+          const r = rounds[rIdx];
+          statEl.textContent = r.label;
+          bodyEl.innerHTML = `<div id="swatchGrid" class="swatch-grid" style="grid-template-columns:repeat(${r.grid},minmax(0,1fr));"></div>`;
+          const grid = document.getElementById("swatchGrid");
+          const total = r.grid * r.grid;
+          const odd = Math.floor(Math.random() * total);
+          const [h, s, l] = r.base;
+
+          for (let i = 0; i < total; i++) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "swatch-tile";
+            b.style.backgroundColor = i === odd ? `hsl(${h}deg ${s}% ${l + r.deltaL}%)` : `hsl(${h}deg ${s}% ${l}%)`;
+            b.addEventListener("click", () => {
+              if (i === odd) {
+                SoundFX.ok();
+                rIdx++;
+                if (rIdx >= rounds.length) {
+                  startSubtask1B();
+                } else {
+                  toastText.textContent = "Quá nhạy! Thêm 1 bảng lưới 4×4 tông Xám Khói nữa nhé.";
+                  drawSwatch();
+                }
+              } else {
+                SoundFX.miss();
+                b.classList.remove("wrong-shake"); void b.offsetWidth; b.classList.add("wrong-shake");
+                toastText.textContent = "Nhìn kỹ ô sáng hơn một nhịp nhỏ nhé!";
+              }
+            });
+            grid.appendChild(b);
+          }
+        }
+        drawSwatch();
+      }
+
+      function startSubtask1B() {
+        titleEl.textContent = "Bài test 2/3: Căn Giữa Chuẩn Từng Pixel";
+        leadEl.innerHTML = "Bệnh nghề nghiệp của dân Design: nhìn chữ lệch tâm là ngứa mắt! Hãy kéo thanh trượt đưa nhãn <strong>N.G.K · STUDIO</strong> về đúng chính giữa khung poster.";
+        subEl.textContent = "Bước 2/3 · Căn tâm bằng mắt";
+        statEl.textContent = "Sai số ≤ 6px";
+        toastText.textContent = "Kéo thanh trượt sao cho nhãn nằm cân đối chính giữa tờ poster kem rồi bấm Chốt!";
+
+        bodyEl.innerHTML = `
+          <div class="poster-canvas-box">
+            <div id="posterFrame" class="poster-frame">
+              <div id="centerLine" class="guide-center-line"></div>
+              <div id="movableBadge" class="movable-badge">N.G.K · STUDIO</div>
+            </div>
+            <div style="margin-top:16px;">
+              <input id="alignSlider" type="range" min="0" max="100" value="18" style="width:100%;accent-color:var(--accent-gold);cursor:pointer;" />
+            </div>
+          </div>
+          <button id="btnLockAlign" type="button" class="btn-primary">Chốt vị trí căn giữa ✓</button>
+        `;
+
+        const slider = document.getElementById("alignSlider");
+        const badge = document.getElementById("movableBadge");
+        const frame = document.getElementById("posterFrame");
+        const line = document.getElementById("centerLine");
+
+        function updatePos() {
+          const maxLeft = frame.clientWidth - badge.offsetWidth;
+          const px = (parseFloat(slider.value) / 100) * maxLeft;
+          badge.style.transform = `translateX(${px.toFixed(1)}px)`;
+        }
+        slider.addEventListener("input", updatePos);
+        setTimeout(updatePos, 30);
+
+        document.getElementById("btnLockAlign").addEventListener("click", () => {
+          const maxLeft = frame.clientWidth - badge.offsetWidth;
+          const actualPx = (parseFloat(slider.value) / 100) * maxLeft;
+          const targetPx = maxLeft / 2;
+          const diff = Math.abs(actualPx - targetPx);
+          line.classList.add("visible");
+
+          if (diff <= 6.5) {
+            SoundFX.ok();
+            toastText.textContent = `Chuẩn thần sầu! Lệch chỉ ${diff.toFixed(1)}px — đúng chuẩn mắt nghề của Gia Khanh!`;
+            setTimeout(startSubtask1C, 800);
+          } else {
+            SoundFX.miss();
+            toastText.textContent = `Đang lệch tâm ${diff.toFixed(0)}px (vạch đỏ vừa hiện gợi ý đó!), chỉnh lại xíu nữa nha!`;
+          }
+        });
+      }
+
+      function startSubtask1C() {
+        titleEl.textContent = "Bài test 3/3: Thắp Sáng Chòm Sao Ma Kết";
+        leadEl.innerHTML = "Trên bầu trời đêm đầy sao (giống hệt bức ảnh bìa quen thuộc của ai đó!), hãy chạm lần lượt các ngôi sao từ <strong>1 → 6</strong> để nối thành chòm sao <strong>Ma Kết ♑</strong>!";
+        subEl.textContent = "Bước 3/3 · Cung Ma Kết ♑";
+        statEl.textContent = "Sao: 0 / 6";
+        toastText.textContent = "Chạm vào ngôi sao số 1 phát sáng màu vàng để bắt đầu nối chòm sao Ma Kết!";
+
+        bodyEl.innerHTML = `<canvas id="capricornCanvas" width="480" height="230"></canvas>`;
+        const cvs = document.getElementById("capricornCanvas");
+        const c = cvs.getContext("2d");
+
+        const pts = [
+          { x: 86,  y: 72 },
+          { x: 175, y: 98 },
+          { x: 265, y: 172 },
+          { x: 358, y: 138 },
+          { x: 402, y: 68 },
+          { x: 242, y: 84 }
+        ];
+        let currentIdx = 0;
+        let done = false;
+
+        function drawSky() {
+          c.clearRect(0, 0, 480, 230);
+          c.fillStyle = "rgba(255,255,255,0.22)";
+          [[40,40],[130,38],[220,34],[320,42],[440,120],[60,180],[150,195],[420,190]].forEach(([bx,by]) => {
+            c.beginPath(); c.arc(bx, by, 1.3, 0, 6.28); c.fill();
+          });
+
+          c.save();
+          c.setLineDash([4, 5]);
+          c.strokeStyle = "rgba(228, 182, 102, 0.22)";
+          c.lineWidth = 1.5;
+          c.beginPath();
+          pts.forEach((p, idx) => idx === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y));
+          if (done) c.lineTo(pts[0].x, pts[0].y);
+          c.stroke();
+          c.restore();
+
+          if (currentIdx > 1) {
+            c.strokeStyle = "#e4b666";
+            c.lineWidth = 2.6;
+            c.beginPath();
+            for (let i = 0; i < currentIdx; i++) {
+              i === 0 ? c.moveTo(pts[i].x, pts[i].y) : c.lineTo(pts[i].x, pts[i].y);
+            }
+            if (done) c.lineTo(pts[0].x, pts[0].y);
+            c.stroke();
+          }
+
+          pts.forEach((p, idx) => {
+            const active = idx < currentIdx;
+            const isNext = idx === currentIdx && !done;
+
+            if (isNext || active) {
+              c.fillStyle = active ? "rgba(228,182,102,0.28)" : "rgba(228,182,102,0.35)";
+              c.beginPath();
+              c.arc(p.x, p.y, isNext ? 16 : 12, 0, 6.28);
+              c.fill();
+            }
+
+            c.fillStyle = active ? "#e4b666" : (isNext ? "#fff6dc" : "#788ba8");
+            c.beginPath();
+            c.arc(p.x, p.y, active ? 6 : (isNext ? 7 : 5), 0, 6.28);
+            c.fill();
+
+            c.font = "700 12px monospace";
+            c.fillStyle = active || isNext ? "#e4b666" : "#97a6bc";
+            c.textAlign = "center";
+            c.fillText(String(idx + 1), p.x, p.y - 14);
+          });
+
+          if (done) {
+            c.font = "700 13px monospace";
+            c.fillStyle = "#e4b666";
+            c.textAlign = "center";
+            c.fillText("♑ CAPRICORNUS · CHÒM SAO CỦA GIA KHANH", 240, 214);
+          }
+        }
+
+        cvs.addEventListener("click", (ev) => {
+          if (done) return;
+          const rect = cvs.getBoundingClientRect();
+          const sx = (ev.clientX - rect.left) * (480 / rect.width);
+          const sy = (ev.clientY - rect.top) * (230 / rect.height);
+          const target = pts[currentIdx];
+          if (Math.hypot(sx - target.x, sy - target.y) <= 34) {
+            SoundFX.star(currentIdx);
+            currentIdx++;
+            statEl.textContent = `Sao: ${currentIdx} / ${pts.length}`;
+            if (currentIdx >= pts.length) {
+              done = true;
+              drawSky();
+              setKeyEarned(1);
+              SoundFX.keyUnlock();
+              toastText.textContent = "✨ Chòm sao Ma Kết đã tỏa sáng rực rỡ trên bầu trời đêm của Khanh!";
+              document.getElementById("c1UnlockArea").innerHTML = `
+                <div class="unlock-banner">
+                  <div style="font-weight:700;margin-bottom:6px;color:#9ef0cb;">✓ Mở khóa Chìa khóa #1: Cô Gái Ma Kết Tinh Tế</div>
+                  <div style="font-size:13px;color:var(--ink-muted);margin-bottom:12px;">
+                    Chuẩn xác, cầu toàn, trầm tĩnh bên ngoài nhưng ấm áp bên trong — đúng chuẩn một Ma Kết chính hiệu!
+                  </div>
+                  <button id="btnToChap2" type="button" class="btn-primary">Qua Chương 02: Quán Cafe Seoul →</button>
+                </div>
+              `;
+              document.getElementById("btnToChap2").addEventListener("click", () => {
+                SoundFX.click();
+                mountStage(renderChapter2);
+              });
+            } else {
+              toastText.textContent = `Đã nối sao #${currentIdx}! Chạm tiếp vào ngôi sao số ${currentIdx + 1} nhé.`;
+              drawSky();
+            }
+          }
+        });
+
+        drawSky();
+      }
+
+      startSubtask1A();
+    }
+
+    /* =========================================================================
+     * CHAPTER 2: SEOUL CAFE MINI CLAW ('18 — 이 곳은 금연구역입니다)
+     * ========================================================================= */
+    function renderChapter2() {
+      stageEl.innerHTML = `
+        <div class="eyebrow">🕹️ CHƯƠNG 02 / 03 · SEOUL RETRO CAFE</div>
+        <h2>Máy Gắp "Vía Đỉnh" Mùa Đông</h2>
+        <p class="lead">
+          Chiếc máy thùng nhỏ ở góc quán cafe gợi nhớ mùa đông xứ Hàn... Hãy điều khiển <strong>◀ / ▶</strong> và bấm <strong>Thả Gắp</strong> thu thập đủ <strong>02 kỷ vật may mắn</strong> (nhớ né cục <em>File_Final_v9</em> màu đỏ nha!).
+        </p>
+
+        <div id="s2Toast" class="status-toast">
+          <span>✨</span>
+          <span id="s2ToastText">Canh đúng lúc bóng đi ngang dưới kẹp gắp rồi bấm Thả Gắp nhé!</span>
+        </div>
+
+        <div class="arcade-frame">
+          <div class="arcade-marquee">
+            <span>SEOUL '18 · 금연구역</span>
+            <span id="s2Score">Vía tốt: 0 / 2</span>
+          </div>
+          <canvas id="clawCanvas" width="500" height="270"></canvas>
+          <div class="arcade-controls">
+            <button id="btnClawLeft" type="button" class="btn-secondary">◀ Trái</button>
+            <button id="btnClawDrop" type="button" class="btn-primary">▼ THẢ GẮP</button>
+            <button id="btnClawRight" type="button" class="btn-secondary">Phải ▶</button>
+          </div>
+        </div>
+
+        <div id="s2UnlockArea"></div>
+      `;
+
+      const canvas = document.getElementById("clawCanvas");
+      const ctx = canvas.getContext("2d");
+      const scoreEl = document.getElementById("s2Score");
+      const toastText = document.getElementById("s2ToastText");
+
+      let running = true, collected = 0, completed = false, moveLeft = false, moveRight = false;
+      const claw = { x: 250, y: 34, baseY: 34, state: "idle", heldItem: null };
+
+      const prizes = [
+        { id: "puppy", label: "Cún Golden", good: true, x: 88, y: 218, vx: 1.05, r: 24, color: "#e5b96e",
+          msg: "Gắp trúng 'Cún Golden'! Tự nhiên nhớ câu nói bất hủ: 'Để mặt mộc xinh vậy còn chê à!' :)" },
+        { id: "deadline", label: "Final_v9", good: false, x: 215, y: 218, vx: -1.35, r: 23, color: "#91353f",
+          msg: "Á! Gắp nhầm cục 'Sửa giúp chị xíu xiu File_Final_v9' rồi! Thả lẹ kẻo mất vía!" },
+        { id: "charm", label: "Charm Xám", good: true, x: 338, y: 218, vx: 1.15, r: 24, color: "#8a9bb5",
+          msg: "Trúng bé Bag Charm thú bông xám! Treo lên túi đen đi làm mỗi ngày là chuẩn bài." },
+        { id: "clover", label: "Vía Nam Thần", good: true, x: 446, y: 218, vx: -0.98, r: 24, color: "#3b8268",
+          msg: "Bách tổng & Byeon Woo-seok gửi 1000 điểm vía tốt: Cuối năm hết chán, mọi việc êm ru!" }
+      ];
+
+      const btnL = document.getElementById("btnClawLeft");
+      const btnR = document.getElementById("btnClawRight");
+      const btnD = document.getElementById("btnClawDrop");
+
+      function triggerDrop() {
+        if (claw.state !== "idle" || completed) return;
+        SoundFX.click();
+        claw.state = "down";
+      }
+
+      ["mousedown", "touchstart"].forEach(ev => {
+        btnL.addEventListener(ev, e => { e.preventDefault(); if (claw.state === "idle" && !completed) moveLeft = true; });
+        btnR.addEventListener(ev, e => { e.preventDefault(); if (claw.state === "idle" && !completed) moveRight = true; });
+      });
+      ["mouseup", "mouseleave", "touchend", "touchcancel"].forEach(ev => {
+        btnL.addEventListener(ev, () => moveLeft = false);
+        btnR.addEventListener(ev, () => moveRight = false);
+      });
+      btnL.addEventListener("click", () => { if (claw.state === "idle" && !completed) claw.x = Math.max(48, claw.x - 28); });
+      btnR.addEventListener("click", () => { if (claw.state === "idle" && !completed) claw.x = Math.min(452, claw.x + 28); });
+      btnD.addEventListener("click", triggerDrop);
+
+      function onKeyDown(e) {
+        if (completed) return;
+        if (e.key === "ArrowLeft") moveLeft = true;
+        if (e.key === "ArrowRight") moveRight = true;
+        if (e.key === " " || e.key === "Enter" || e.key === "ArrowDown") { e.preventDefault(); triggerDrop(); }
+      }
+      function onKeyUp(e) {
+        if (e.key === "ArrowLeft") moveLeft = false;
+        if (e.key === "ArrowRight") moveRight = false;
+      }
+      window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("keyup", onKeyUp);
+
+      function finishChap2() {
+        completed = true;
+        btnD.disabled = true;
+        setKeyEarned(2);
+        SoundFX.keyUnlock();
+        document.getElementById("s2UnlockArea").innerHTML = `
+          <div class="unlock-banner">
+            <div style="font-weight:700;margin-bottom:6px;color:#9ef0cb;">✓ Mở khóa Chìa khóa #2: Trọn Bộ Vía Bình An</div>
+            <div style="font-size:13px;color:var(--ink-muted);margin-bottom:12px;">
+              Đã né sạch deadline gấp và nạp đầy năng lượng tích cực cho kỳ nghỉ cuối năm!
+            </div>
+            <button id="btnToChap3" type="button" class="btn-primary">Qua Chương Cuối: Cuộn Film N.G.K →</button>
+          </div>
+        `;
+        document.getElementById("btnToChap3").addEventListener("click", () => {
+          SoundFX.click();
+          mountStage(renderChapter3);
+        });
+      }
+
+      function loop() {
+        if (!running) return;
+        if (claw.state === "idle") {
+          if (moveLeft) claw.x = Math.max(46, claw.x - 3.6);
+          if (moveRight) claw.x = Math.min(454, claw.x + 3.6);
+        } else if (claw.state === "down") {
+          claw.y += 5.2;
+          for (const p of prizes) {
+            if (!p.caught && Math.hypot(claw.x - p.x, (claw.y + 20) - p.y) < p.r + 14) {
+              claw.heldItem = p; claw.state = "up"; break;
+            }
+          }
+          if (claw.y >= 205) claw.state = "up";
+        } else if (claw.state === "up") {
+          claw.y -= 4.8;
+          if (claw.heldItem) { claw.heldItem.x = claw.x; claw.heldItem.y = claw.y + 24; }
+          if (claw.y <= claw.baseY) {
+            claw.y = claw.baseY; claw.state = "idle";
+            if (claw.heldItem) {
+              const item = claw.heldItem; claw.heldItem = null;
+              if (item.good) {
+                item.caught = true; collected++; SoundFX.ok();
+                scoreEl.textContent = `Vía tốt: ${collected} / 2`;
+                toastText.textContent = item.msg;
+                if (collected >= 2 && !completed) finishChap2();
+              } else {
+                SoundFX.miss(); item.y = 218; toastText.textContent = item.msg;
+              }
+            } else {
+              SoundFX.miss();
+              toastText.textContent = "Suýt trúng rồi, canh đón đầu hướng quả bóng trôi nhé!";
+            }
+          }
+        }
+
+        for (const p of prizes) {
+          if (p.caught || p === claw.heldItem) continue;
+          p.x += p.vx;
+          if (p.x < 42 || p.x > 458) p.vx *= -1;
+        }
+
+        ctx.clearRect(0, 0, 500, 270);
+        const grad = ctx.createLinearGradient(0, 0, 0, 270);
+        grad.addColorStop(0, "#0d1627"); grad.addColorStop(1, "#16243d");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, 500, 270);
+
+        ctx.fillStyle = "#1d2e4c"; ctx.fillRect(0, 246, 500, 24);
+        ctx.strokeStyle = "#3a4f75"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(24, 14); ctx.lineTo(476, 14); ctx.stroke();
+
+        for (const p of prizes) {
+          if (p.caught) continue;
+          ctx.save(); ctx.translate(p.x, p.y);
+          ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI*2); ctx.fill();
+          ctx.lineWidth = 2; ctx.strokeStyle = p.good ? "rgba(255,255,255,0.55)" : "#ff8a8a"; ctx.stroke();
+
+          if (p.id === "puppy") {
+            ctx.fillStyle = "#162033";
+            ctx.beginPath(); ctx.ellipse(-9,-3,4,7,0.3,0,6.28); ctx.ellipse(9,-3,4,7,-0.3,0,6.28); ctx.fill();
+            ctx.fillStyle = "#fff7e6"; ctx.beginPath(); ctx.arc(0,-1,8.5,0,6.28); ctx.fill();
+            ctx.fillStyle = "#162033"; ctx.beginPath(); ctx.arc(-3.2,-2.5,1.4,0,6.28); ctx.arc(3.2,-2.5,1.4,0,6.28); ctx.arc(0,1.2,2,0,6.28); ctx.fill();
+          } else if (p.id === "deadline") {
+            ctx.fillStyle = "#ffd6d6";
+            ctx.beginPath(); ctx.moveTo(2,-10); ctx.lineTo(-6,1); ctx.lineTo(0,1); ctx.lineTo(-3,10); ctx.lineTo(6,-2); ctx.lineTo(0,-2); ctx.closePath(); ctx.fill();
+          } else if (p.id === "charm") {
+            ctx.fillStyle = "#f4f7fb";
+            ctx.beginPath(); ctx.arc(-6,-7,4,0,6.28); ctx.arc(6,-7,4,0,6.28); ctx.arc(0,0,8,0,6.28); ctx.fill();
+            ctx.fillStyle = "#162033"; ctx.beginPath(); ctx.arc(-3,-1,1.3,0,6.28); ctx.arc(3,-1,1.3,0,6.28); ctx.fill();
+          } else {
+            ctx.fillStyle = "#e8fff3";
+            [[-4,-4],[4,-4],[-4,4],[4,4]].forEach(([cx,cy]) => { ctx.beginPath(); ctx.arc(cx,cy,4.3,0,6.28); ctx.fill(); });
+          }
+
+          ctx.font = "600 11px monospace"; ctx.textAlign = "center"; ctx.fillStyle = "#eff3f9";
+          ctx.fillText(p.label, 0, p.r + 13);
+          ctx.restore();
+        }
+
+        ctx.fillStyle = "#e4b666"; ctx.fillRect(claw.x - 14, 8, 28, 12);
+        ctx.strokeStyle = "#97a6bc"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(claw.x, 20); ctx.lineTo(claw.x, claw.y); ctx.stroke();
+
+        ctx.strokeStyle = "#e4b666"; ctx.lineWidth = 3;
+        const sp = claw.heldItem ? 13 : (claw.state === "down" ? 20 : 16);
+        ctx.beginPath();
+        ctx.moveTo(claw.x, claw.y); ctx.quadraticCurveTo(claw.x - sp, claw.y + 10, claw.x - sp + 5, claw.y + 24);
+        ctx.moveTo(claw.x, claw.y); ctx.quadraticCurveTo(claw.x + sp, claw.y + 10, claw.x + sp - 5, claw.y + 24);
+        ctx.stroke();
+      }
+
+      const loopTimer = setInterval(loop, 1000 / 60);
+      return () => {
+        running = false;
+        clearInterval(loopTimer);
+        window.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("keyup", onKeyUp);
+      };
+    }
+
+    /* =========================================================================
+     * CHAPTER 3: 35MM FILM STRIP SNAPSHOTS OF NINH GIA KHANH
+     * ========================================================================= */
+    function renderChapter3() {
+      const pairs = [
+        { key: "night", icon: "🌌", title: "Cú Đêm 2h Sáng", note: "Khung giờ vàng từ 1–3h sáng: vừa căn từng pixel thiết kế vừa ngắm bầu trời sao!" },
+        { key: "bap",   icon: "🌽", title: "#Khanh Bắp",     note: "Một mảnh ký ức thời áo trắng 12A5 THPT Ngô Quyền (Biên Hòa)!" },
+        { key: "seoul", icon: "❄️", title: "Seoul Tuổi 18",  note: "Tự lập ở Hàn Quốc từ năm 18–19 tuổi, lướt chữ Hàn vèo vèo không cần dịch!" },
+        { key: "cun",   icon: "🐶", title: "Chị 'Cún'",      note: "Ở công ty ít nói kín tiếng, về nhà là 'Cún' hài hước ngầm siêu duyên dáng!" },
+        { key: "idol",  icon: "🎬", title: "Đổi Vía Idol",   note: "Từ Kim Seon-ho, Jung Hae-in tới Byeon Woo-seok — hội nam thần độ deadline!" },
+        { key: "ngk",   icon: "✒️", title: "Gia Khanh",      note: "Gia Khanh = tiếng chuông ngọc lành, cô nàng Designer chỉn chu của cả team!" }
+      ];
+
+      const deck = [...pairs, ...pairs]
+        .map((item, idx) => ({ ...item, uid: idx, sort: Math.random() }))
+        .sort((a, b) => a.sort - b.sort);
+
+      let firstCard = null, busy = false, matchedCount = 0;
+
+      stageEl.innerHTML = `
+        <div class="eyebrow">🎞️ CHƯƠNG 03 / 03 · CUỘN FILM 35MM MẬT MÃ N.G.K</div>
+        <h2>Ghép 6 Khung Hình Của Ninh Gia Khanh</h2>
+        <p class="lead">
+          Thử thách cuối cùng! Lật mở cuộn film màu cổ điển và ghép đúng <strong>06 cặp dấu ấn cá nhân</strong> của bạn để tiến tới két sắt chứa quà.
+        </p>
+
+        <div id="s3Toast" class="status-toast">
+          <span>🎞️</span>
+          <span id="s3ToastText">Chạm vào 2 khung film bất kỳ để rửa ảnh nhé!</span>
+        </div>
+
+        <div id="memGrid" class="memory-grid"></div>
+        <div id="s3UnlockArea"></div>
+      `;
+
+      const grid = document.getElementById("memGrid");
+      const toastText = document.getElementById("s3ToastText");
+
+      deck.forEach((cardData, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mem-card";
+        btn.setAttribute("aria-label", `Khung film ${i + 1}`);
+        btn.innerHTML = `
+          <div class="mem-inner">
+            <div class="mem-face mem-front">
+              <div class="Sprocket"><span></span><span></span><span></span><span></span></div>
+              <span style="font-size:15px;margin:4px 0;">✦</span>
+              <span style="font-family:var(--font-mono);font-size:10px;opacity:0.8;">FILM 35MM</span>
+              <div class="Sprocket"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="mem-face mem-back">
+              <span style="font-size:22px;line-height:1;">${cardData.icon}</span>
+              <span class="mem-label">${cardData.title}</span>
+            </div>
+          </div>
+        `;
+
+        btn.addEventListener("click", () => {
+          if (busy || btn.classList.contains("flipped") || btn.classList.contains("matched")) return;
+          SoundFX.click();
+          btn.classList.add("flipped");
+
+          if (!firstCard) { firstCard = { el: btn, data: cardData }; return; }
+          const prev = firstCard;
+          firstCard = null;
+
+          if (prev.data.key === cardData.key) {
+            prev.el.classList.add("matched");
+            btn.classList.add("matched");
+            matchedCount++;
+            SoundFX.ok();
+            toastText.textContent = `✓ ${cardData.title}: ${cardData.note}`;
+
+            if (matchedCount === pairs.length) {
+              setKeyEarned(3);
+              SoundFX.keyUnlock();
+              document.getElementById("s3UnlockArea").innerHTML = `
+                <div class="unlock-banner">
+                  <div style="font-weight:700;margin-bottom:6px;color:#9ef0cb;">🎉 Hoàn thành xuất sắc cả 3 Chương (3/3 Chìa khóa)!</div>
+                  <div style="font-size:13px;color:var(--ink-muted);margin-bottom:12px;">
+                    Hộp quà của Ninh Gia Khanh đã hiện ra — tiến tới bước điền ngày sinh chính chủ để mở khóa phần thưởng ngay!
+                  </div>
+                  <button id="btnGoVault" type="button" class="btn-primary">Tiến tới Mở Khóa Hộp Quà 🔐</button>
+                </div>
+              `;
+              document.getElementById("btnGoVault").addEventListener("click", () => {
+                SoundFX.click();
+                mountStage(renderBirthdayVault);
+              });
+            }
+          } else {
+            busy = true;
+            setTimeout(() => {
+              prev.el.classList.remove("flipped");
+              btn.classList.remove("flipped");
+              busy = false;
+            }, 660);
+          }
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    /* =========================================================================
+     * FINALE STEP 1 (AFTER GAME): BIRTHDAY UNLOCK CONSOLE (BỘ CÔNG CỤ ĐIỀN NGÀY SINH)
+     * ========================================================================= */
+    function renderBirthdayVault() {
+      setKeyEarned(1); setKeyEarned(2); setKeyEarned(3);
+      let tries = 0;
+
+      stageEl.innerHTML = `
+        <div class="eyebrow">✦ ĐÃ THU THẬP ĐỦ 3/3 CHÌA KHÓA · BƯỚC MỞ QUÀ CUỐI CÙNG</div>
+        <h2>Điền Ngày Sinh Để Mở Hộp Quà</h2>
+        <p class="lead">
+          Chúc mừng <strong>${escapeHtml(GIFT_CONFIG.fullName)}</strong> đã vượt qua toàn bộ thử thách! Để mở niêm phong hộp quà chính chủ, hãy <strong>nhập trực tiếp</strong> (hoặc bấm nút <strong>▲ / ▼</strong>) đúng <strong>Ngày · Tháng · Năm sinh</strong> của bạn bên dưới nhé:
+        </p>
+
+        <div class="vault-box-wrap">
+          <div class="vault-gift-icon" aria-hidden="true">
+            <svg width="96" height="96" viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="64" r="50" fill="rgba(228,182,102,0.14)" />
+              <rect x="24" y="52" width="72" height="50" rx="7" fill="#1E2F4D" stroke="#E4B666" stroke-width="3"/>
+              <rect x="18" y="36" width="84" height="18" rx="5" fill="#294069" stroke="#E4B666" stroke-width="3"/>
+              <rect x="53" y="36" width="14" height="66" fill="#BE4B56"/>
+              <path d="M60 36C60 36 40 16 30 24C20 32 38 38 60 36Z" fill="#BE4B56" stroke="#E4B666" stroke-width="2.2"/>
+              <path d="M60 36C60 36 80 16 90 24C100 32 82 38 60 36Z" fill="#BE4B56" stroke="#E4B666" stroke-width="2.2"/>
+              <!-- Brass Padlock on Gift -->
+              <rect x="47" y="66" width="26" height="22" rx="4" fill="#E4B666" stroke="#151D2B" stroke-width="2"/>
+              <path d="M53 66V60C53 56 67 56 67 60V66" stroke="#E4B666" stroke-width="3" fill="none"/>
+              <circle cx="60" cy="77" r="2.5" fill="#151D2B"/>
+            </svg>
+          </div>
+
+          <div style="font-family:var(--font-mono);font-size:12px;color:var(--accent-gold);">
+            🔐 BỘ CÔNG CỤ XÁC THỰC NGÀY SINH (DD / MM / YYYY)
+          </div>
+
+          <div class="dob-console-grid">
+            <div class="dob-unit">
+              <span class="dob-label">NGÀY</span>
+              <button type="button" class="dob-step-btn" data-field="d" data-step="1" aria-label="Tăng ngày">▲</button>
+              <input id="dobDay" class="dob-input" type="text" inputmode="numeric" maxlength="2" placeholder="DD" autocomplete="off" aria-label="Ngày sinh" />
+              <button type="button" class="dob-step-btn" data-field="d" data-step="-1" aria-label="Giảm ngày">▼</button>
+            </div>
+
+            <div class="dob-unit">
+              <span class="dob-label">THÁNG</span>
+              <button type="button" class="dob-step-btn" data-field="m" data-step="1" aria-label="Tăng tháng">▲</button>
+              <input id="dobMonth" class="dob-input" type="text" inputmode="numeric" maxlength="2" placeholder="MM" autocomplete="off" aria-label="Tháng sinh" />
+              <button type="button" class="dob-step-btn" data-field="m" data-step="-1" aria-label="Giảm tháng">▼</button>
+            </div>
+
+            <div class="dob-unit">
+              <span class="dob-label">NĂM SINH</span>
+              <button type="button" class="dob-step-btn" data-field="y" data-step="1" aria-label="Tăng năm sinh">▲</button>
+              <input id="dobYear" class="dob-input" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" autocomplete="off" aria-label="Năm sinh" />
+              <button type="button" class="dob-step-btn" data-field="y" data-step="-1" aria-label="Giảm năm sinh">▼</button>
+            </div>
+          </div>
+
+          <div id="vaultMsg" style="font-size:12px;color:var(--ink-muted);min-height:18px;margin-top:6px;">
+            Điền ngày, tháng, năm sinh của Ninh Gia Khanh rồi bấm nút mở hộp quà bên dưới nhé!
+          </div>
+        </div>
+
+        <button id="btnUnlockGift" type="button" class="btn-primary">
+          <span>🎁 Mở Khóa & Khui Quà Ngay</span>
+        </button>
+      `;
+
+      const inpD = document.getElementById("dobDay");
+      const inpM = document.getElementById("dobMonth");
+      const inpY = document.getElementById("dobYear");
+      const vaultMsg = document.getElementById("vaultMsg");
+
+      function digitsOnly(el, maxLen, nextEl) {
+        el.addEventListener("input", () => {
+          el.value = el.value.replace(/\D/g, "").slice(0, maxLen);
+          SoundFX.tick();
+          if (el.value.length === maxLen && nextEl) {
+            nextEl.focus();
+            nextEl.select();
+          }
+        });
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            tryUnlock();
+          }
+        });
+      }
+
+      digitsOnly(inpD, 2, inpM);
+      digitsOnly(inpM, 2, inpY);
+      digitsOnly(inpY, 4, null);
+
+      stageEl.querySelectorAll(".dob-step-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          SoundFX.tick();
+          const field = btn.getAttribute("data-field");
+          const step = parseInt(btn.getAttribute("data-step"), 10);
+          if (field === "d") {
+            const cur = parseInt(inpD.value, 10);
+            const next = isNaN(cur) ? (step > 0 ? 1 : 31) : (((cur - 1 + step + 31) % 31) + 1);
+            inpD.value = pad2(next);
+          } else if (field === "m") {
+            const cur = parseInt(inpM.value, 10);
+            const next = isNaN(cur) ? (step > 0 ? 1 : 12) : (((cur - 1 + step + 12) % 12) + 1);
+            inpM.value = pad2(next);
+          } else {
+            const cur = parseInt(inpY.value, 10);
+            let next = isNaN(cur) ? 2000 + step : cur + step;
+            if (next < 1970) next = 2010;
+            if (next > 2010) next = 1970;
+            inpY.value = String(next);
+          }
+        });
+      });
+
+      function tryUnlock() {
+        const d = parseInt(inpD.value, 10);
+        const m = parseInt(inpM.value, 10);
+        const y = parseInt(inpY.value, 10);
+
+        const yearMatches = (y === GIFT_CONFIG.birthYearFull) || (y === GIFT_CONFIG.birthYearShort);
+        if (d === GIFT_CONFIG.birthDay && m === GIFT_CONFIG.birthMonth && yearMatches) {
+          inpD.value = pad2(GIFT_CONFIG.birthDay);
+          inpM.value = pad2(GIFT_CONFIG.birthMonth);
+          inpY.value = String(GIFT_CONFIG.birthYearFull);
+          vaultMsg.style.color = "#9ef0cb";
+          vaultMsg.textContent = "✓ Xác thực chính chủ 01/01/1999! Đang tháo dải ruy-băng mở quà...";
+          SoundFX.merryXmasMelody();
+          if (typeof window.triggerStarCelebration === "function") window.triggerStarCelebration();
+          setTimeout(() => mountStage(() => renderFinaleUnlocked(false)), 650);
+        } else {
+          tries++;
+          SoundFX.miss();
+          vaultMsg.style.color = "#f6ad7b";
+          vaultMsg.textContent = tries >= 2
+            ? "Gợi ý mật mã chính chủ: Ngày đầu tiên của năm mới — 01 / 01 / 1999!"
+            : "Ngày sinh chưa khớp với chủ nhân hộp quà! Bạn kiểm tra lại Ngày · Tháng · Năm sinh nhé.";
+        }
+      }
+
+      document.getElementById("btnUnlockGift").addEventListener("click", tryUnlock);
+      setTimeout(() => inpD.focus(), 120);
+    }
+
+    /* =========================================================================
+     * FINALE STEP 2: UNLOCKED REWARD — VOUCHER GRAB + 2-SIDED CARD (01/01 SURPRISE)
+     * ========================================================================= */
+    function renderFinaleUnlocked(showBirthdaySide = false) {
+      setKeyEarned(1); setKeyEarned(2); setKeyEarned(3);
+
+      if (!showBirthdaySide) {
+        const hasLink = Boolean(GIFT_CONFIG.voucherUrl && /^https?:\/\//i.test(GIFT_CONFIG.voucherUrl));
+
+        stageEl.innerHTML = `
+          <div class="letter-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="wax-seal" style="margin-bottom:0;">🎄 ĐÃ MỞ KHÓA · MERRY CHRISTMAS</span>
+              <span style="font-family:var(--font-mono);font-size:11px;color:#7a6f5d;">CHỦ NHÂN: 01.01.1999</span>
+            </div>
+
+            <h2>Chúc mừng Gia Khanh nhận quà Giáng Sinh!</h2>
+            <div class="letter-body">${escapeHtml(GIFT_CONFIG.cardMessage)}</div>
+
+            <!-- VOUCHER GRAB REWARD TICKET -->
+            <div class="grab-voucher-card">
+              <div class="grab-voucher-header">
+                <span class="grab-brand-pill">
+                  <span>🎁</span>
+                  <span>GRABGIFT VOUCHER</span>
+                </span>
+                <span style="font-family:var(--font-mono);font-size:11px;opacity:0.92;">01 PHẦN QUÀ DUY NHẤT</span>
+              </div>
+              <div class="grab-voucher-body">
+                <div class="voucher-title">${escapeHtml(GIFT_CONFIG.giftTitle)}</div>
+                <div style="font-size:13px;color:var(--ink-paper-muted);line-height:1.5;">
+                  ${escapeHtml(GIFT_CONFIG.claimInstruction)}
+                </div>
+
+                <div class="voucher-code-row">
+                  <div>
+                    <div style="font-size:10px;font-family:var(--font-mono);color:#526075;text-transform:uppercase;">Mã nhận quà / Voucher</div>
+                    <div id="voucherCodeText" class="voucher-code">${escapeHtml(GIFT_CONFIG.claimCode)}</div>
+                  </div>
+                  <button id="btnCopyVoucher" type="button" class="btn-copy-code">Sao chép mã</button>
+                </div>
+
+                ${hasLink ? `
+                  <a href="${escapeHtml(GIFT_CONFIG.voucherUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:#00b14f;color:#fff;margin-bottom:10px;box-shadow:none;">
+                    <span>Mở Link Nhận Voucher Grab Ngay</span>
+                    <span>↗</span>
+                  </a>
+                ` : ""}
+
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#4f5d73;margin-top:4px;">
+                  <span>Dành riêng: <strong>Ninh Gia Khanh</strong></span>
+                  <span style="font-weight:700;color:#00883d;">Từ: ${escapeHtml(GIFT_CONFIG.senderName)}</span>
+                </div>
+              </div>
+            </div>
+
+            <button id="btnFlipToBday" type="button" class="btn-primary" style="background:#1a2333;color:#e4b666;">
+              <span>✦ Khoan đã! Mật mã 01/01 vừa kích hoạt mặt sau thiệp</span>
+              <span>↻</span>
+            </button>
+          </div>
+        `;
+
+        const copyBtn = document.getElementById("btnCopyVoucher");
+        copyBtn.addEventListener("click", async () => {
+          SoundFX.ok();
+          try {
+            await navigator.clipboard.writeText(GIFT_CONFIG.claimCode);
+            copyBtn.textContent = "Đã chép ✓";
+            setTimeout(() => { copyBtn.textContent = "Sao chép mã"; }, 1800);
+          } catch (_) {
+            prompt("Sao chép mã Voucher Grab của bạn:", GIFT_CONFIG.claimCode);
+          }
+        });
+
+        document.getElementById("btnFlipToBday").addEventListener("click", () => {
+          SoundFX.happyBirthdayMelody();
+          if (typeof window.triggerStarCelebration === "function") window.triggerStarCelebration();
+          mountStage(() => renderFinaleUnlocked(true));
+        });
+      } else {
+        let blown = false;
+        stageEl.innerHTML = `
+          <div class="letter-card birthday-side">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <span class="wax-seal" style="background:var(--accent-pine);margin-bottom:0;">🎂 MẶT SAU · EARLY 01.01 SURPRISE</span>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--accent-gold);">♑ CAPRICORN '99</span>
+            </div>
+
+            <h2 style="color:var(--ink-light);">Chúc Mừng Sinh Nhật Sớm (01.01)!</h2>
+            <div class="letter-body" style="color:var(--ink-muted);">${escapeHtml(GIFT_CONFIG.birthdayMessage)}</div>
+
+            <div class="candle-stage">
+              <svg id="cakeSvg" width="120" height="115" viewBox="0 0 120 115" fill="none" style="margin:0 auto;display:block;cursor:pointer;">
+                <ellipse cx="60" cy="102" rx="46" ry="7" fill="rgba(228,182,102,0.2)"/>
+                <rect x="28" y="66" width="64" height="34" rx="6" fill="#F6F1E7" stroke="#E4B666" stroke-width="2"/>
+                <path d="M28 76 Q36 83 44 76 T60 76 T76 76 T92 76" stroke="#BE4B56" stroke-width="3" fill="none"/>
+                <text x="60" y="93" text-anchor="middle" fill="#1A2333" font-family="monospace" font-size="11" font-weight="700">01 · 01</text>
+                <rect x="56" y="40" width="8" height="26" rx="2" fill="#BE4B56"/>
+                <line x1="60" y1="36" x2="60" y2="40" stroke="#eff3f9" stroke-width="2"/>
+                <g id="candleFlame" class="flame-anim">
+                  <circle cx="60" cy="28" r="14" fill="rgba(228,182,102,0.24)"/>
+                  <path d="M60 16 C54 25 55 34 60 35 C65 34 66 25 60 16 Z" fill="#FFD166"/>
+                  <path d="M60 22 C57 27 58 33 60 34 C62 33 63 27 60 22 Z" fill="#FFF7DF"/>
+                </g>
+              </svg>
+              <div id="candleHint" style="font-family:var(--font-mono);font-size:12px;color:var(--accent-gold);margin-top:8px;">
+                [ Ước 1 điều cho tuổi mới rồi chạm vào ngọn nến để thổi nhé! ]
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+              <button id="btnBackFront" type="button" class="btn-primary" style="flex:1;">
+                ↺ Quay lại Vé Voucher Grab
+              </button>
+              <button id="btnReplayAll" type="button" class="btn-secondary">
+                Chơi lại từ đầu
+              </button>
+            </div>
+          </div>
+        `;
+
+        const blowAction = () => {
+          if (blown) return;
+          blown = true;
+          SoundFX.keyUnlock();
+          if (typeof window.triggerStarCelebration === "function") window.triggerStarCelebration();
+          const flame = document.getElementById("candleFlame");
+          if (flame) flame.style.display = "none";
+          document.getElementById("candleHint").innerHTML = "✨ <strong>Phùùù!</strong> Điều ước tuổi mới 01/01 của Gia Khanh đã được gửi lên bầu trời sao!";
+        };
+
+        document.getElementById("cakeSvg").addEventListener("click", blowAction);
+        document.getElementById("candleHint").addEventListener("click", blowAction);
+
+        document.getElementById("btnBackFront").addEventListener("click", () => {
+          SoundFX.click();
+          mountStage(() => renderFinaleUnlocked(false));
+        });
+        document.getElementById("btnReplayAll").addEventListener("click", () => {
+          SoundFX.click();
+          ["keyPill1", "keyPill2", "keyPill3"].forEach(id => document.getElementById(id)?.classList.remove("earned"));
+          mountStage(renderIntro);
+        });
+      }
+    }
+
+    // Boot
+    mountStage(renderIntro);
+  </script>
+</body>
+</html>
