@@ -641,22 +641,111 @@
       touch-action: manipulation;
     }
 
-    /* BACK SIDE: EARLY 01.01 BIRTHDAY CAKE CARD */
-    .cake-paper-box {
-      background: var(--paper-warm);
-      border-radius: 14px;
-      padding: 16px 12px;
-      text-align: center;
-      margin: 12px 0;
+    /* CLAW MACHINE ARCADE CONTROLS & CANDLE MIC METER */
+    .claw-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
     }
 
-    .flame-anim {
-      transform-origin: 60px 34px;
-      animation: candleFlicker 0.9s ease-in-out infinite alternate;
+    .xmas-game-root .btn-StepMove {
+      width: 52px;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-paper);
+      background: var(--paper-inset);
+      color: var(--ink-main);
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 #d5cbb9;
+      touch-action: none;
+      user-select: none;
     }
-    @keyframes candleFlicker {
-      0% { transform: scale(0.93) rotate(-2deg); }
-      100% { transform: scale(1.06) rotate(2deg); }
+    .xmas-game-root .btn-StepMove:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #d5cbb9;
+      background: #e6dccb;
+    }
+    .xmas-game-root .btn-StepMove:disabled,
+    .xmas-game-root .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* EARLY 01.01 BIRTHDAY CAKE & REAL MIC WIND METER */
+    .cake-paper-box {
+      background: var(--paper-warm);
+      border: 1.5px solid #eadbc5;
+      border-radius: 14px;
+      padding: 10px 10px 12px;
+      text-align: center;
+      margin: 10px 0 12px;
+    }
+
+    .cake-paper-box canvas {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .wind-meter-wrap {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: var(--paper-card);
+      border: 1px solid #e5d7c3;
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    .wind-meter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wind-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--paper-inset);
+      overflow: hidden;
+    }
+
+    .wind-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, var(--berry), var(--pine));
+      transition: width 0.08s linear;
+    }
+
+    .mic-live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--berry);
+      margin-right: 5px;
+      animation: micPulse 1s ease-in-out infinite alternate;
+    }
+    @keyframes micPulse {
+      from { opacity: 0.35; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1.15); }
     }
 
     /* Sender ?setup=1 Panel */
@@ -753,16 +842,17 @@
       <input id="inpClaimNote" type="text" />
       <label for="inpSender">Ký tên người tặng</label>
       <input id="inpSender" type="text" />
-      <label for="inpWish">Lời chúc mặt trước (Giáng Sinh)</label>
+      <label for="inpWish">Lời chúc khi mở quà Voucher Grab (Giáng Sinh)</label>
       <textarea id="inpWish" rows="3"></textarea>
-      <label for="inpBdayWish">Lời chúc mặt sau (Sinh Nhật sớm 01/01)</label>
+      <label for="inpBdayWish">Lời nhắn màn Thổi Nến (Sinh Nhật sớm 01/01)</label>
       <textarea id="inpBdayWish" rows="3"></textarea>
       <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;">
         <button id="btnCopyLink" type="button" class="btn-primary" style="flex:1 1 100%;">Sao chép Link gửi Khanh</button>
         <button id="btnPreviewG1" type="button" class="btn-outline">Màn 1</button>
         <button id="btnPreviewCap" type="button" class="btn-outline">Màn 2</button>
-        <button id="btnPreviewG3" type="button" class="btn-outline">Màn 3 (Cào nhũ)</button>
+        <button id="btnPreviewG3" type="button" class="btn-outline">Màn 3 (Gắp quà)</button>
         <button id="btnPreviewVault" type="button" class="btn-outline">Khóa NS</button>
+        <button id="btnPreviewCandle" type="button" class="btn-outline">Thổi nến Mic</button>
         <button id="btnPreviewFinale" type="button" class="btn-outline">Vé Grab</button>
       </div>
       <div id="copyFeedback" style="font-size:12.5px;color:var(--pine);font-weight:600;margin-top:8px;" class="hidden"></div>
@@ -1010,12 +1100,15 @@
 
         document.getElementById("btnPreviewG1").addEventListener("click", () => { syncCfg(); mountStage(renderChapter1Lanterns); });
         document.getElementById("btnPreviewCap").addEventListener("click", () => { syncCfg(); mountStage(renderChapter2Capricorn); });
-        document.getElementById("btnPreviewG3").addEventListener("click", () => { syncCfg(); mountStage(renderChapter3ScratchPostcard); });
+        document.getElementById("btnPreviewG3").addEventListener("click", () => { syncCfg(); mountStage(renderChapter3ClawMachine); });
         document.getElementById("btnPreviewVault").addEventListener("click", () => {
           syncCfg(); setStampEarned(1); setStampEarned(2); setStampEarned(3); mountStage(renderBirthdayVault);
         });
+        document.getElementById("btnPreviewCandle").addEventListener("click", () => {
+          syncCfg(); setStampEarned(1); setStampEarned(2); setStampEarned(3); mountStage(renderCandleBlowStage);
+        });
         document.getElementById("btnPreviewFinale").addEventListener("click", () => {
-          syncCfg(); mountStage(() => renderFinaleUnlocked(false));
+          syncCfg(); setStampEarned(1); setStampEarned(2); setStampEarned(3); mountStage(renderGrabGiftStage);
         });
       }
     })();
@@ -1087,8 +1180,8 @@
           </li>
           <li class="itinerary-item">
             <span class="itinerary-num">03</span>
-            <span class="itinerary-title">Thẻ cào nhũ tuyết</span>
-            <span class="itinerary-tag">Lấy tay cào thẻ</span>
+            <span class="itinerary-title">Tủ gắp quà mùa đông</span>
+            <span class="itinerary-tag">Canh nhịp thả càng</span>
           </li>
         </ul>
 
@@ -1567,7 +1660,7 @@
           document.getElementById("btnToChap3").addEventListener("click", () => {
             hapticTap(12);
             SoundFX.click();
-            mountStage(renderChapter3ScratchPostcard);
+            mountStage(renderChapter3ClawMachine);
           });
         }
       }
@@ -1807,274 +1900,481 @@
     }
 
     /* =========================================================================
-     * GAME 3 (BRAND NEW!): CÀO LỚP NHŨ TUYẾT BƯU THIẾP (FOIL SCRATCH-OFF CARD!)
-     * - Real tactile silver-champagne foil layer erased smoothly by finger rub!
-     * - 6 hidden postage cells (3 Lucky Holiday Stamps + 3 cute winter sketches)
-     * - Foil shavings & stamp pop animation as each Lucky Stamp is uncovered!
+     * GAME 3 (V7 PHYSICS CLAW MACHINE!): MÁY GẮP QUÀ MÙA ĐÔNG (KOREAN PASTEL ARCADE)
+     * - Swinging pendulum 2-prong claw with real inertia & dashed aiming sightline
+     * - Drag directly on cabinet glass OR use ◀ / ▶ + chunky "THẢ CÀNG GẮP ↓" button
+     * - Grab 3 holiday plushies/gifts and deliver them into the left [ỐNG NHẬN] chute!
      * ========================================================================= */
-    function renderChapter3ScratchPostcard() {
-      const CW = 460, CH = 300;
+    function renderChapter3ClawMachine() {
+      const CW = 460, CH = 308;
+      const CHUTE_X = 56;
+      const WALL_X = 102;
+      const FLOOR_Y = 290;
 
-      // Shuffle 3 winning stamps + 3 cozy winter doodles into a 3x2 postcard grid
-      const pool = [
-        { lucky: true,  kind: "cup",   title: "Trà ấm chiều đông", color: "#d6404b" },
-        { lucky: true,  kind: "car",   title: "Chuyến xe êm ru",   color: "#1e7350" },
-        { lucky: true,  kind: "bell",  title: "Chuông ngọc lành",  color: "#c98a2c" },
-        { lucky: false, kind: "flake", title: "Hoa tuyết đầu mùa", color: "#7f8c9f" },
-        { lucky: false, kind: "mitt",  title: "Găng len ấm tay",   color: "#7f8c9f" },
-        { lucky: false, kind: "pine",  title: "Nhành thông nhỏ",   color: "#7f8c9f" }
-      ].sort(() => Math.random() - 0.5);
-
-      const cells = [];
-      const padX = 16, padY = 16, gap = 12;
-      const cellW = (CW - padX * 2 - gap * 2) / 3; // ~134.6
-      const cellH = (CH - padY * 2 - gap) / 2;     // 128
-
-      pool.forEach((item, idx) => {
-        const col = idx % 3;
-        const row = Math.floor(idx / 3);
-        cells.push({
-          ...item,
-          idx,
-          x: padX + col * (cellW + gap),
-          y: padY + row * (cellH + gap),
-          w: cellW,
-          h: cellH,
-          revealed: false
-        });
-      });
+      // 5 colorful holiday plushies/gifts + 2 bouncy snow-puff balls arranged in 2 cozy layers
+      const items = [
+        { id: 0, lucky: true,  kind: "grab",  title: "Túi Lộc Grab",      color: "#00b14f", x: 152, y: 266, vx: 0, vy: 0, r: 23, collected: false },
+        { id: 1, lucky: true,  kind: "bear",  title: "Gấu Kem Khăn Đỏ",   color: "#d49563", x: 244, y: 265, vx: 0, vy: 0, r: 24, collected: false },
+        { id: 2, lucky: true,  kind: "cocoa", title: "Ly Cacao Kem Ấm",   color: "#d6404b", x: 334, y: 267, vx: 0, vy: 0, r: 22, collected: false },
+        { id: 3, lucky: true,  kind: "cat",   title: "Mèo Tuyết Mũ Len",  color: "#5c76c9", x: 408, y: 266, vx: 0, vy: 0, r: 23, collected: false },
+        { id: 4, lucky: true,  kind: "bell",  title: "Hộp Quà Chuông Ngọc",color:"#c98a2c", x: 288, y: 220, vx: 0, vy: 0, r: 22, collected: false },
+        { id: 5, lucky: false, kind: "puff",  title: "Quả Cầu Tuyết Xốp", color: "#97a6b8", x: 196, y: 226, vx: 0, vy: 0, r: 15.5, collected: false },
+        { id: 6, lucky: false, kind: "puff",  title: "Quả Cầu Tuyết Xốp", color: "#97a6b8", x: 372, y: 226, vx: 0, vy: 0, r: 15.5, collected: false }
+      ];
 
       stageEl.innerHTML = `
         <span class="step-kicker">TEM 03 / 03</span>
-        <h2>Cào nhũ tuyết tìm 3 tem lộc</h2>
+        <h2>Máy gắp quà mùa đông</h2>
         <p class="lead">
-          Dùng ngón tay <strong>chà trực tiếp lên lớp nhũ bạc</strong> bên dưới như cào thẻ thật để tìm đủ <strong>03 con tem màu may mắn</strong> ẩn dưới lớp tuyết nhé!
+          Kéo ngang trên tủ kính (hoặc bấm <strong>◀ / ▶</strong>) để ngắm càng gắp đang đung đưa, rồi nhấn <strong>Thả càng gắp</strong> kẹp đủ <strong>03 món quà màu</strong> đưa về ống nhận nhé!
         </p>
 
         <div class="scratch-bar">
-          <strong id="scratchCountText" style="color:var(--berry);font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0;">Tem lộc: 0 / 3</strong>
-          <span id="scratchHintText" style="color:var(--ink-muted);font-size:12.5px;text-align:right;">Chà ngón tay lên ô nhũ bạc</span>
+          <strong id="clawScoreText" style="color:var(--berry);font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0;">Quà gắp trúng: 0 / 3</strong>
+          <span id="clawStatusText" style="color:var(--ink-muted);font-size:12.5px;text-align:right;">Kéo ngắm tia chấm rồi thả càng</span>
         </div>
 
-        <div class="window-frame light-frame" style="cursor:grab;">
-          <canvas id="scratchCardCanvas"></canvas>
+        <div class="window-frame light-frame" style="border-color:var(--ink-main);background:#fff9f0;">
+          <canvas id="clawMachineCanvas"></canvas>
+        </div>
+
+        <div id="clawControlBar" class="claw-controls">
+          <button id="btnClawLeft" type="button" class="btn-StepMove" aria-label="Qua trái">◀</button>
+          <button id="btnClawDrop" type="button" class="btn-primary">
+            <span>Thả càng gắp ↓</span>
+          </button>
+          <button id="btnClawRight" type="button" class="btn-StepMove" aria-label="Qua phải">▶</button>
         </div>
 
         <div id="c3UnlockArea"></div>
       `;
 
-      const mainCvs = document.getElementById("scratchCardCanvas");
-      const { ctx } = setupHiDPICanvas(mainCvs, CW, CH);
-      const countEl = document.getElementById("scratchCountText");
-      const hintEl = document.getElementById("scratchHintText");
-
-      // Offscreen foil layer at 1x logical resolution (460x300) for fast pixel alpha checks + crisp compositing
-      const foilCvs = document.createElement("canvas");
-      foilCvs.width = CW;
-      foilCvs.height = CH;
-      const fCtx = foilCvs.getContext("2d", { willReadFrequently: true });
-
-      // Paint rich metallic silver-champagne scratch foil
-      function initFoilLayer() {
-        const g = fCtx.createLinearGradient(0, 0, CW, CH);
-        g.addColorStop(0,   "#d7d4cc");
-        g.addColorStop(0.28,"#ebe8e0");
-        g.addColorStop(0.5, "#c9c5bc");
-        g.addColorStop(0.75,"#e6e3db");
-        g.addColorStop(1,   "#cbc6bc");
-        fCtx.fillStyle = g;
-        fCtx.fillRect(0, 0, CW, CH);
-
-        // Diagonal metallic sheen bands
-        fCtx.fillStyle = "rgba(255, 255, 255, 0.28)";
-        for (let sx = -200; sx < CW + 200; sx += 64) {
-          fCtx.beginPath();
-          fCtx.moveTo(sx, 0);
-          fCtx.lineTo(sx + 24, 0);
-          fCtx.lineTo(sx - 96, CH);
-          fCtx.lineTo(sx - 120, CH);
-          fCtx.closePath();
-          fCtx.fill();
-        }
-
-        // Fine foil grain specks
-        for (let i = 0; i < 650; i++) {
-          fCtx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.35)" : "rgba(120,116,106,0.18)";
-          fCtx.fillRect((i * 73) % CW, (i * 41) % CH, 2, 2);
-        }
-
-        // Dashed 6-box guides printed right on top of foil so she sees the 6 scratch zones!
-        fCtx.strokeStyle = "rgba(80, 78, 72, 0.32)";
-        fCtx.lineWidth = 1.5;
-        fCtx.setLineDash([5, 5]);
-        for (const c of cells) {
-          fCtx.strokeRect(c.x + 4, c.y + 4, c.w - 8, c.h - 8);
-          fCtx.fillStyle = "rgba(90, 86, 78, 0.56)";
-          fCtx.font = "700 11px 'Plus Jakarta Sans', sans-serif";
-          fCtx.textAlign = "center";
-          fCtx.textBaseline = "middle";
-          fCtx.fillText("✦ CÀO Ô NÀY", c.x + c.w / 2, c.y + c.h / 2);
-        }
-        fCtx.setLineDash([]);
-      }
-
-      initFoilLayer();
+      const cvs = document.getElementById("clawMachineCanvas");
+      const { ctx } = setupHiDPICanvas(cvs, CW, CH);
+      const scoreEl = document.getElementById("clawScoreText");
+      const statusEl = document.getElementById("clawStatusText");
+      const btnLeft = document.getElementById("btnClawLeft");
+      const btnRight = document.getElementById("btnClawRight");
+      const btnDrop = document.getElementById("btnClawDrop");
 
       let running = true;
-      let isScratching = false;
-      let lastPt = null;
-      let foundLucky = 0;
       let completed = false;
-      let foilFadeAlpha = 1;
-      const shavings = [];
-      let strokeMoves = 0;
+      let caughtCount = 0;
+      let tickCount = 0;
 
-      // Hand-drawn vector illustrations inside each hidden stamp compartment (NO generic OS emojis!)
-      function drawStampArt(c) {
-        const cx = c.x + c.w / 2;
-        const cy = c.y + c.h / 2 - 11;
+      // Claw state machine: AIMING -> DESCENDING -> CLOSING -> ASCENDING -> TO_CHUTE -> RELEASE_CHUTE -> RESETTING
+      let state = "AIMING";
+      let carriageX = 248;
+      let targetCarriageX = 248;
+      let ropeLen = 34;
+      let swingAngle = 0;
+      let swingVel = 0.012;
+      let prongAngle = 0.52; // radians: 0.56 = open, 0.16 = closed
+      let stateTicks = 0;
+      let grabbedItem = null;
+      let willSlip = false;
+      let holdDir = 0; // -1 left, +1 right
+      let isDraggingGlass = false;
 
-        ctx.save();
-        // Stamp card background
-        ctx.fillStyle = c.lucky ? (c.revealed ? "#fffdf9" : "#fcf8f0") : "#f5efe4";
-        ctx.strokeStyle = c.lucky && c.revealed ? c.color : "#dfd5c5";
-        ctx.lineWidth = c.lucky && c.revealed ? 2.2 : 1.4;
-        ctx.beginPath();
-        ctx.roundRect(c.x, c.y, c.w, c.h, 10);
-        ctx.fill();
-        ctx.stroke();
+      const confettiSparks = [];
+      const chuteStackColors = [];
 
-        ctx.translate(cx, cy);
-        if (c.kind === "cup") {
-          // Warm Holiday Cup + Steam
-          ctx.strokeStyle = "#d6404b"; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(-5, -22); ctx.quadraticCurveTo(-8, -27, -4, -31); ctx.moveTo(5, -22); ctx.quadraticCurveTo(2, -27, 6, -31); ctx.stroke();
-          ctx.fillStyle = "#d6404b";
-          ctx.beginPath(); ctx.roundRect(-14, -15, 28, 30, [3, 3, 10, 10]); ctx.fill();
-          ctx.strokeStyle = "#d6404b"; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.arc(14, -1, 7, -1.3, 1.3); ctx.stroke();
-          ctx.fillStyle = "#fffdf9"; ctx.fillRect(-14, -6, 28, 7);
-        } else if (c.kind === "car") {
-          // Cute Mint-Pine Postcard Car with Gift on Roof
-          ctx.fillStyle = "#d6404b"; ctx.fillRect(-6, -24, 12, 9);
-          ctx.fillStyle = "#f7cf7d"; ctx.fillRect(-1.5, -24, 3, 9);
-          ctx.fillStyle = "#1e7350";
-          ctx.beginPath(); ctx.roundRect(-22, -8, 44, 16, 6); ctx.fill();
-          ctx.beginPath(); ctx.roundRect(-14, -16, 28, 12, 5); ctx.fill();
-          ctx.fillStyle = "#e5f4ec"; ctx.fillRect(-10, -14, 9, 7); ctx.fillRect(1, -14, 9, 7);
-          ctx.fillStyle = "#1f2430";
-          ctx.beginPath(); ctx.arc(-13, 9, 5, 0, 6.28); ctx.arc(13, 9, 5, 0, 6.28); ctx.fill();
-        } else if (c.kind === "bell") {
-          // Golden Jade Bell & Berry Bow
-          ctx.fillStyle = "#e6ad45";
-          ctx.beginPath();
-          ctx.moveTo(-16, 10); ctx.quadraticCurveTo(-14, -16, 0, -16);
-          ctx.quadraticCurveTo(14, -16, 16, 10); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = "#b87919"; ctx.beginPath(); ctx.arc(0, 13, 4.5, 0, 6.28); ctx.fill();
-          ctx.fillStyle = "#d6404b";
-          ctx.beginPath(); ctx.arc(-6, -17, 5, 0, 6.28); ctx.arc(6, -17, 5, 0, 6.28); ctx.fill();
-        } else if (c.kind === "flake") {
-          ctx.strokeStyle = "#95a1b2"; ctx.lineWidth = 2.2;
-          for (let k = 0; k < 3; k++) {
-            ctx.save(); ctx.rotate((k * Math.PI) / 3);
-            ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(0, 16); ctx.stroke();
-            ctx.restore();
+      function setControlsDisabled(disabled) {
+        btnDrop.disabled = disabled;
+        btnLeft.disabled = disabled;
+        btnRight.disabled = disabled;
+      }
+
+      function triggerDrop() {
+        if (state !== "AIMING" || completed) return;
+        hapticTap(14);
+        SoundFX.click();
+        state = "DESCENDING";
+        prongAngle = 0.56;
+        grabbedItem = null;
+        willSlip = false;
+        holdDir = 0;
+        isDraggingGlass = false;
+        setControlsDisabled(true);
+        statusEl.textContent = "Đang hạ càng gắp...";
+      }
+
+      // Direct horizontal drag on cabinet glass!
+      function toCanvasX(ev) {
+        const r = cvs.getBoundingClientRect();
+        return (ev.clientX - r.left) * (CW / r.width);
+      }
+
+      cvs.addEventListener("pointerdown", (ev) => {
+        if (state !== "AIMING" || completed) return;
+        ev.preventDefault();
+        try { cvs.setPointerCapture(ev.pointerId); } catch (_) {}
+        isDraggingGlass = true;
+        targetCarriageX = Math.max(126, Math.min(426, toCanvasX(ev)));
+      });
+
+      cvs.addEventListener("pointermove", (ev) => {
+        if (!isDraggingGlass || state !== "AIMING" || completed) return;
+        ev.preventDefault();
+        targetCarriageX = Math.max(126, Math.min(426, toCanvasX(ev)));
+      });
+
+      const endGlassDrag = () => { isDraggingGlass = false; };
+      cvs.addEventListener("pointerup", endGlassDrag);
+      cvs.addEventListener("pointercancel", endGlassDrag);
+
+      // Left / Right tactile buttons (both hold & tap nudge)
+      function bindMoveBtn(btn, dir) {
+        btn.addEventListener("pointerdown", (ev) => {
+          if (state !== "AIMING" || completed) return;
+          ev.preventDefault();
+          hapticTap(8);
+          SoundFX.tick();
+          holdDir = dir;
+          targetCarriageX = Math.max(126, Math.min(426, targetCarriageX + dir * 16));
+        });
+        const stopHold = () => { if (holdDir === dir) holdDir = 0; };
+        btn.addEventListener("pointerup", stopHold);
+        btn.addEventListener("pointerleave", stopHold);
+        btn.addEventListener("pointercancel", stopHold);
+      }
+      bindMoveBtn(btnLeft, -1);
+      bindMoveBtn(btnRight, 1);
+      btnDrop.addEventListener("click", triggerDrop);
+
+      // Settle items in pit with soft circle collisions
+      function stepPitPhysics() {
+        for (const it of items) {
+          if (it.collected || it === grabbedItem) continue;
+          it.vy += 0.38;
+          it.x += it.vx;
+          it.y += it.vy;
+          it.vx *= 0.90;
+
+          const minX = WALL_X + 6 + it.r;
+          const maxX = CW - 14 - it.r;
+          if (it.x < minX) { it.x = minX; it.vx = Math.abs(it.vx) * 0.4; }
+          if (it.x > maxX) { it.x = maxX; it.vx = -Math.abs(it.vx) * 0.4; }
+          if (it.y > FLOOR_Y - it.r) {
+            it.y = FLOOR_Y - it.r;
+            it.vy = Math.abs(it.vy) > 1.8 ? -it.vy * 0.28 : 0;
           }
-        } else if (c.kind === "mitt") {
-          ctx.fillStyle = "#9aa6b8";
-          ctx.beginPath(); ctx.roundRect(-11, -14, 22, 26, [11, 11, 4, 4]); ctx.fill();
-          ctx.beginPath(); ctx.arc(-13, 0, 5.5, 0, 6.28); ctx.fill();
+        }
+
+        // Pairwise circle separation (2 relaxation passes for stable stacking)
+        for (let pass = 0; pass < 2; pass++) {
+          for (let i = 0; i < items.length; i++) {
+            const A = items[i];
+            if (A.collected || A === grabbedItem) continue;
+            for (let j = i + 1; j < items.length; j++) {
+              const B = items[j];
+              if (B.collected || B === grabbedItem) continue;
+              const dx = B.x - A.x;
+              const dy = B.y - A.y;
+              const dist = Math.hypot(dx, dy) || 0.01;
+              const minDist = A.r + B.r + 1.5;
+              if (dist < minDist) {
+                const overlap = (minDist - dist) * 0.5;
+                const nx = dx / dist;
+                const ny = dy / dist;
+                A.x -= nx * overlap; A.y -= ny * overlap;
+                B.x += nx * overlap; B.y += ny * overlap;
+                A.vx -= nx * 0.12; B.vx += nx * 0.12;
+                if (A.y > FLOOR_Y - A.r) A.y = FLOOR_Y - A.r;
+                if (B.y > FLOOR_Y - B.r) B.y = FLOOR_Y - B.r;
+              }
+            }
+          }
+        }
+      }
+
+      function spawnBurst(x, y, color, count = 14) {
+        for (let i = 0; i < count; i++) {
+          const ang = (i / count) * 6.28 + Math.random() * 0.3;
+          const spd = 1.4 + Math.random() * 2.4;
+          confettiSparks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.8, color, life: 1 });
+        }
+      }
+
+      // Draw custom hand-crafted plushies & capsules (NO generic OS emojis!)
+      function drawPrizeItem(it) {
+        ctx.save();
+        ctx.translate(it.x, it.y);
+
+        if (it.kind === "grab") {
+          // Cute Mint-Green Grab Gift Tote with Gold Ribbon
+          ctx.fillStyle = "#00b14f";
+          ctx.strokeStyle = "#1f2430";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(-19, -15, 38, 34, 8);
+          ctx.fill(); ctx.stroke();
+          // Bag handles
+          ctx.beginPath();
+          ctx.arc(0, -15, 8, Math.PI, 0);
+          ctx.stroke();
+          // White label & ribbon bow
+          ctx.fillStyle = "#fffdf9";
+          ctx.beginPath(); ctx.roundRect(-13, -5, 26, 14, 4); ctx.fill();
+          ctx.fillStyle = "#00853b";
+          ctx.font = "800 8.5px 'Plus Jakarta Sans', sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("GRAB", 0, 2.5);
+          ctx.fillStyle = "#ffd166";
+          ctx.beginPath(); ctx.arc(-5, -15, 4, 0, 6.28); ctx.arc(5, -15, 4, 0, 6.28); ctx.fill();
+        } else if (it.kind === "bear") {
+          // Cozy Caramel Bear Plush with Berry Scarf
+          ctx.fillStyle = "#d49563";
+          ctx.strokeStyle = "#1f2430";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(-13, -14, 7.5, 0, 6.28); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(13, -14, 7.5, 0, 6.28); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, 1, 20, 0, 6.28); ctx.fill(); ctx.stroke();
+          // Snout & eyes
+          ctx.fillStyle = "#fff3df";
+          ctx.beginPath(); ctx.ellipse(0, 4, 8, 6, 0, 0, 6.28); ctx.fill();
+          ctx.fillStyle = "#1f2430";
+          ctx.beginPath(); ctx.arc(-7, -3, 2.1, 0, 6.28); ctx.arc(7, -3, 2.1, 0, 6.28); ctx.arc(0, 2.5, 2.4, 0, 6.28); ctx.fill();
+          // Berry winter scarf
+          ctx.fillStyle = "#d6404b";
+          ctx.beginPath(); ctx.roundRect(-15, 11, 30, 7, 3.5); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(4, 14, 7, 10, 2.5); ctx.fill();
+        } else if (it.kind === "cocoa") {
+          // Holiday Berry Cocoa Capsule with Whipped Cream
+          ctx.fillStyle = "#fffdf9";
+          ctx.strokeStyle = "#1f2430";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(0, -9, 13, Math.PI, 0); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#d6404b";
+          ctx.beginPath(); ctx.roundRect(-16, -9, 32, 27, [4, 4, 12, 12]); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#fdecee";
+          ctx.beginPath(); ctx.arc(0, 4, 6, 0, 6.28); ctx.fill();
+          ctx.fillStyle = "#d6404b";
+          ctx.beginPath(); ctx.arc(0, -16, 3.5, 0, 6.28); ctx.fill();
+        } else if (it.kind === "cat") {
+          // Snow Cat Plush with Pine-Green Beanie
+          ctx.fillStyle = "#fffdf9";
+          ctx.strokeStyle = "#1f2430";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(-15, -6); ctx.lineTo(-17, -20); ctx.lineTo(-5, -13);
+          ctx.moveTo(15, -6);  ctx.lineTo(17, -20);  ctx.lineTo(5, -13);
+          ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, 3, 19, 0, 6.28); ctx.fill(); ctx.stroke();
+          // Pine beanie
+          ctx.fillStyle = "#1e7350";
+          ctx.beginPath(); ctx.arc(0, -6, 15, Math.PI, 0); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#d6404b";
+          ctx.beginPath(); ctx.arc(0, -21, 4, 0, 6.28); ctx.fill();
+          // Cute cat eyes & blush
+          ctx.fillStyle = "#1f2430";
+          ctx.beginPath(); ctx.arc(-6.5, 3, 2, 0, 6.28); ctx.arc(6.5, 3, 2, 0, 6.28); ctx.fill();
+          ctx.fillStyle = "rgba(214,64,75,0.35)";
+          ctx.beginPath(); ctx.arc(-11, 7, 3, 0, 6.28); ctx.arc(11, 7, 3, 0, 6.28); ctx.fill();
+        } else if (it.kind === "bell") {
+          // Golden Gift Box with Pine & Berry Bow
+          ctx.fillStyle = "#f4be59";
+          ctx.strokeStyle = "#1f2430";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.roundRect(-17, -15, 34, 32, 7); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#d6404b";
+          ctx.fillRect(-3.5, -15, 7, 32);
+          ctx.fillRect(-17, -3, 34, 6.5);
+          ctx.beginPath(); ctx.arc(-6, -17, 5, 0, 6.28); ctx.arc(6, -17, 5, 0, 6.28); ctx.fill(); ctx.stroke();
         } else {
-          ctx.fillStyle = "#8ca496";
-          ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(-14, 8); ctx.lineTo(14, 8); ctx.closePath(); ctx.fill();
+          // Soft Bouncy Snowball Puff (Decoy)
+          ctx.fillStyle = "#eef3f9";
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(0, 0, it.r, 0, 6.28); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(-5, 0); ctx.lineTo(5, 0);
+          ctx.moveTo(0, -5); ctx.lineTo(0, 5);
+          ctx.stroke();
         }
         ctx.restore();
-
-        // Title & lucky tag
-        ctx.font = "700 11.5px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillStyle = c.lucky ? c.color : "#7a8496";
-        ctx.textAlign = "center";
-        ctx.fillText(c.title, cx, c.y + c.h - 24);
-
-        ctx.font = "700 9.5px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillStyle = c.lucky ? c.color : "#9da6b5";
-        ctx.fillText(c.lucky ? "★ TEM LỘC" : "TUYẾT ĐÔNG", cx, c.y + c.h - 10);
       }
 
-      function toCoords(ev) {
-        const r = mainCvs.getBoundingClientRect();
-        return {
-          x: (ev.clientX - r.left) * (CW / r.width),
-          y: (ev.clientY - r.top) * (CH / r.height)
-        };
-      }
+      function tickClaw() {
+        if (!running) return;
+        tickCount++;
 
-      function scratchSegment(p1, p2) {
-        fCtx.save();
-        fCtx.globalCompositeOperation = "destination-out";
-        fCtx.strokeStyle = "#000000";
-        fCtx.fillStyle = "#000000";
-        fCtx.lineCap = "round";
-        fCtx.lineJoin = "round";
-        fCtx.lineWidth = 38;
-        fCtx.beginPath();
-        fCtx.moveTo(p1.x, p1.y);
-        fCtx.lineTo(p2.x, p2.y);
-        fCtx.stroke();
-        fCtx.restore();
+        // 1. Update Claw State Machine
+        if (state === "AIMING") {
+          if (holdDir !== 0) {
+            targetCarriageX = Math.max(126, Math.min(426, targetCarriageX + holdDir * 3.8));
+          }
+          const prevX = carriageX;
+          carriageX += (targetCarriageX - carriageX) * 0.24;
+          const vx = carriageX - prevX;
 
-        SoundFX.scratchRustle();
-        for (let i = 0; i < 3; i++) {
-          shavings.push({
-            x: p2.x + (Math.random() - 0.5) * 20,
-            y: p2.y + (Math.random() - 0.5) * 20,
-            vx: (Math.random() - 0.5) * 2.2,
-            vy: 0.8 + Math.random() * 1.8,
-            life: 0.9
-          });
-        }
-      }
+          // Real pendulum motion driven by carriage acceleration + gentle idle sway
+          swingVel += -vx * 0.0042 + Math.sin(tickCount * 0.045) * 0.00055;
+          swingVel -= Math.sin(swingAngle) * 0.022;
+          swingVel *= 0.93;
+          swingAngle = Math.max(-0.32, Math.min(0.32, swingAngle + swingVel));
+          prongAngle += (0.54 - prongAngle) * 0.2;
+        } else if (state === "DESCENDING") {
+          ropeLen += 4.8;
+          swingAngle *= 0.96;
 
-      function checkRevealedCells() {
-        if (completed) return;
-        for (const c of cells) {
-          if (c.revealed) continue;
-          // Sample inner box alpha to see how much foil has been scratched off
-          const sx = Math.round(c.x + 14);
-          const sy = Math.round(c.y + 14);
-          const sw = Math.round(c.w - 28);
-          const sh = Math.round(c.h - 28);
-          const img = fCtx.getImageData(sx, sy, sw, sh).data;
-          let cleared = 0;
-          let total = 0;
-          for (let i = 3; i < img.length; i += 16) {
-            total++;
-            if (img[i] < 90) cleared++;
+          const hubX = carriageX + Math.sin(swingAngle) * ropeLen;
+          const hubY = 38 + Math.cos(swingAngle) * ropeLen;
+          const pocketX = hubX + Math.sin(swingAngle) * 18;
+          const pocketY = hubY + Math.cos(swingAngle) * 18;
+
+          // Stop descending as soon as open claw drapes right over a prize or reaches pit bottom
+          let hitPrize = false;
+          for (const it of items) {
+            if (it.collected) continue;
+            if (Math.abs(pocketX - it.x) <= it.r + 5 && pocketY >= it.y - 5) {
+              hitPrize = true;
+              break;
+            }
           }
 
-          if (cleared / total >= 0.45) {
-            c.revealed = true;
-            // Cleanly clear 100% of this cell's foil rectangle!
-            fCtx.clearRect(c.x - 2, c.y - 2, c.w + 4, c.h + 4);
+          if (hitPrize || pocketY >= FLOOR_Y - 16) {
+            state = "CLOSING";
+            stateTicks = 0;
+            hapticTap(10);
+            SoundFX.tick();
+          }
+        } else if (state === "CLOSING") {
+          stateTicks++;
+          prongAngle += (0.24 - prongAngle) * 0.26;
 
-            if (c.lucky) {
-              foundLucky++;
-              hapticTap(18);
-              SoundFX.noteAt(foundLucky + 2);
-              countEl.textContent = `Tem lộc: ${foundLucky} / 3`;
-              hintEl.textContent = `Vừa mở trúng: ${c.title}!`;
+          if (stateTicks >= 16) {
+            const hubX = carriageX + Math.sin(swingAngle) * ropeLen;
+            const hubY = 38 + Math.cos(swingAngle) * ropeLen;
+            const pocketX = hubX + Math.sin(swingAngle) * 18;
+            const pocketY = hubY + Math.cos(swingAngle) * 18;
 
-              if (foundLucky >= 3 && !completed) {
+            // Find closest item in claw jaws
+            let best = null;
+            let bestDist = 999;
+            for (const it of items) {
+              if (it.collected) continue;
+              const d = Math.hypot(pocketX - it.x, pocketY - it.y);
+              if (d < bestDist) { bestDist = d; best = it; }
+            }
+
+            if (best && bestDist <= best.r + 21) {
+              grabbedItem = best;
+              grabbedItem.vx = 0;
+              grabbedItem.vy = 0;
+              // Solid center grab (generous sweet spot!) vs grazing far rim slip
+              willSlip = bestDist > best.r + 14.5;
+              statusEl.textContent = `Đang kẹp "${best.title}" lên...`;
+            } else {
+              statusEl.textContent = "Càng gắp hụt khoảng trống rồi — kéo ngắm lại nhé!";
+            }
+            state = "ASCENDING";
+            stateTicks = 0;
+          }
+        } else if (state === "ASCENDING") {
+          stateTicks++;
+          ropeLen = Math.max(34, ropeLen - 4.4);
+          swingAngle *= 0.94;
+
+          const hubX = carriageX + Math.sin(swingAngle) * ropeLen;
+          const hubY = 38 + Math.cos(swingAngle) * ropeLen;
+          const pocketX = hubX + Math.sin(swingAngle) * 18;
+          const pocketY = hubY + Math.cos(swingAngle) * 18;
+
+          if (grabbedItem) {
+            grabbedItem.x = pocketX + (willSlip ? Math.sin(stateTicks * 0.8) * 3.5 : 0);
+            grabbedItem.y = pocketY + 5;
+
+            if (willSlip && stateTicks === 15) {
+              // Dramatic near-miss slip back into the pit!
+              hapticTap(10);
+              SoundFX.miss();
+              grabbedItem.vx = (Math.random() - 0.5) * 2;
+              grabbedItem.vy = 1.2;
+              statusEl.textContent = "Á! Kẹp trúng mép ngoài nên tuột mất — ngắm giữa món quà hơn nhé!";
+              grabbedItem = null;
+              willSlip = false;
+              prongAngle = 0.45;
+            }
+          }
+
+          if (ropeLen <= 34.5) {
+            ropeLen = 34;
+            if (!grabbedItem) {
+              state = "AIMING";
+              setControlsDisabled(false);
+            } else if (!grabbedItem.lucky) {
+              // Snowball puff bursts into snow sparkles right at the top so zero travel time is wasted!
+              spawnBurst(grabbedItem.x, grabbedItem.y, "#94a3b8", 12);
+              grabbedItem.collected = true;
+              grabbedItem = null;
+              hapticTap(10);
+              SoundFX.miss();
+              statusEl.textContent = "Bụp! Cầu tuyết xốp tan rồi — ngắm thú bông / túi quà màu nhé!";
+              state = "AIMING";
+              setControlsDisabled(false);
+            } else {
+              state = "TO_CHUTE";
+              statusEl.textContent = `Đang đưa "${grabbedItem.title}" về ống nhận...`;
+            }
+          }
+        } else if (state === "TO_CHUTE") {
+          const dx = CHUTE_X - carriageX;
+          const step = Math.sign(dx) * Math.min(Math.abs(dx), 5.0);
+          carriageX += step;
+          swingVel += -step * 0.0022 - Math.sin(swingAngle) * 0.03;
+          swingVel *= 0.90;
+          swingAngle += swingVel;
+
+          const hubX = carriageX + Math.sin(swingAngle) * ropeLen;
+          const hubY = 38 + Math.cos(swingAngle) * ropeLen;
+          if (grabbedItem) {
+            grabbedItem.x = hubX + Math.sin(swingAngle) * 18;
+            grabbedItem.y = hubY + Math.cos(swingAngle) * 18 + 5;
+          }
+
+          if (Math.abs(dx) <= 2.5) {
+            carriageX = CHUTE_X;
+            state = "RELEASE_CHUTE";
+            stateTicks = 0;
+            hapticTap(12);
+            SoundFX.tick();
+          }
+        } else if (state === "RELEASE_CHUTE") {
+          stateTicks++;
+          prongAngle += (0.58 - prongAngle) * 0.3;
+          swingAngle *= 0.88;
+
+          if (grabbedItem) {
+            grabbedItem.y += 6.2;
+            grabbedItem.x += (CHUTE_X - grabbedItem.x) * 0.25;
+
+            if (grabbedItem.y >= 242) {
+              const wonItem = grabbedItem;
+              wonItem.collected = true;
+              grabbedItem = null;
+              caughtCount++;
+              chuteStackColors.push(wonItem.color);
+              spawnBurst(CHUTE_X, 206, wonItem.color, 18);
+              hapticTap(24);
+              SoundFX.noteAt(caughtCount + 3);
+
+              scoreEl.textContent = `Quà gắp trúng: ${caughtCount} / 3`;
+              statusEl.textContent = `Tuyệt! Đã gắp trúng "${wonItem.title}"!`;
+
+              if (caughtCount >= 3 && !completed) {
                 completed = true;
-                hapticTap(28);
                 setStampEarned(3);
                 SoundFX.keyUnlock();
-                hintEl.textContent = "Đã lộ diện đủ 3 tem lộc!";
-
+                statusEl.textContent = "Đã gắp đủ 03 món quà mùa đông!";
+                document.getElementById("clawControlBar").classList.add("hidden");
                 document.getElementById("c3UnlockArea").innerHTML = `
                   <div class="stage-done-panel">
                     <div style="font-weight:700;color:var(--pine);margin-bottom:8px;">Đã gom đủ 03/03 con dấu bưu thiếp của Gia Khanh!</div>
-                    <button id="btnGoVault" type="button" class="btn-primary">Điền ngày sinh mở quà ngay →</button>
+                    <button id="btnGoVault" type="button" class="btn-primary">Điền ngày sinh mở khóa quà →</button>
                   </div>
                 `;
                 document.getElementById("btnGoVault").addEventListener("click", () => {
@@ -2082,81 +2382,207 @@
                   SoundFX.click();
                   mountStage(renderBirthdayVault);
                 });
+                state = "RESETTING";
+              } else {
+                state = "RESETTING";
               }
-            } else {
-              hapticTap(8);
-              SoundFX.tick();
-              hintEl.textContent = `Ô "${c.title}" — cào tiếp các ô bên cạnh nhé!`;
             }
           }
+        } else if (state === "RESETTING") {
+          const homeTarget = completed ? 250 : 244;
+          carriageX += (homeTarget - carriageX) * 0.16;
+          swingAngle *= 0.90;
+          if (!completed && Math.abs(carriageX - homeTarget) < 3) {
+            targetCarriageX = carriageX;
+            state = "AIMING";
+            setControlsDisabled(false);
+          }
         }
-      }
 
-      mainCvs.addEventListener("pointerdown", (ev) => {
-        if (completed) return;
-        ev.preventDefault();
-        try { mainCvs.setPointerCapture(ev.pointerId); } catch (_) {}
-        isScratching = true;
-        const pt = toCoords(ev);
-        lastPt = pt;
-        scratchSegment(pt, { x: pt.x + 0.5, y: pt.y + 0.5 });
-        checkRevealedCells();
-      });
+        stepPitPhysics();
 
-      mainCvs.addEventListener("pointermove", (ev) => {
-        if (!isScratching || completed) return;
-        ev.preventDefault();
-        const pt = toCoords(ev);
-        scratchSegment(lastPt || pt, pt);
-        lastPt = pt;
-        strokeMoves++;
-        if (strokeMoves % 4 === 0) checkRevealedCells();
-      });
-
-      function stopScratch() {
-        if (!isScratching) return;
-        isScratching = false;
-        lastPt = null;
-        checkRevealedCells();
-      }
-      mainCvs.addEventListener("pointerup", stopScratch);
-      mainCvs.addEventListener("pointercancel", stopScratch);
-
-      function renderScratchFrame() {
-        if (!running) return;
-        ctx.fillStyle = "#faeedc";
+        // 2. Render Pastel Korean Claw Machine Cabinet
+        ctx.fillStyle = "#fff9f0";
         ctx.fillRect(0, 0, CW, CH);
 
-        for (const c of cells) drawStampArt(c);
-
-        if (completed && foilFadeAlpha > 0) {
-          foilFadeAlpha = Math.max(0, foilFadeAlpha - 0.04);
+        // Soft warm dot pattern on cabinet back wall
+        ctx.fillStyle = "rgba(214, 198, 174, 0.35)";
+        for (let gx = 24; gx < CW; gx += 32) {
+          for (let gy = 52; gy < CH - 24; gy += 32) {
+            ctx.beginPath(); ctx.arc(gx, gy, 1.5, 0, 6.28); ctx.fill();
+          }
         }
 
-        if (foilFadeAlpha > 0) {
+        // Overhead metal track rail
+        ctx.fillStyle = "#e6dccb";
+        ctx.fillRect(28, 30, CW - 56, 6);
+        ctx.strokeStyle = "#bfb39f";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(28, 30, CW - 56, 6);
+
+        // Aiming dashed sightline when player is aiming!
+        if (state === "AIMING" && !completed) {
+          const aimX = carriageX + Math.sin(swingAngle) * 215;
+          const aimY = 38 + Math.cos(swingAngle) * 215;
           ctx.save();
-          ctx.globalAlpha = foilFadeAlpha;
-          ctx.drawImage(foilCvs, 0, 0, CW, CH);
+          ctx.setLineDash([4, 5]);
+          ctx.strokeStyle = "rgba(214, 64, 75, 0.42)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(carriageX, 54);
+          ctx.lineTo(aimX, aimY);
+          ctx.stroke();
           ctx.restore();
         }
 
-        for (let i = shavings.length - 1; i >= 0; i--) {
-          const sh = shavings[i];
-          sh.x += sh.vx; sh.y += sh.vy; sh.life -= 0.05;
-          if (sh.life <= 0) { shavings.splice(i, 1); continue; }
-          ctx.globalAlpha = sh.life;
-          ctx.fillStyle = "#d8d3c8";
-          ctx.fillRect(sh.x, sh.y, 3.5, 3.5);
+        // Left Delivery Chute Back Box
+        ctx.fillStyle = "#e5f4ec";
+        ctx.strokeStyle = "#1e7350";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(14, 198, 84, 96, [8, 8, 6, 6]);
+        ctx.fill();
+        ctx.stroke();
+
+        // Collected mini capsules visible inside the chute window!
+        chuteStackColors.forEach((col, idx) => {
+          ctx.fillStyle = col;
+          ctx.strokeStyle = "#1f2430";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(34 + idx * 22, 266, 10, 0, 6.28);
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        // Pit Floor
+        ctx.fillStyle = "#efe5d4";
+        ctx.fillRect(WALL_X, FLOOR_Y, CW - WALL_X - 8, CH - FLOOR_Y);
+        ctx.strokeStyle = "#1f2430";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(WALL_X, FLOOR_Y);
+        ctx.lineTo(CW - 8, FLOOR_Y);
+        ctx.stroke();
+
+        // Divider wall between Chute and Pit
+        ctx.fillStyle = "#1e7350";
+        ctx.beginPath();
+        ctx.roundRect(96, 188, 8, 108, 4);
+        ctx.fill();
+
+        // Chute Front Rim Banner
+        ctx.fillStyle = "#1e7350";
+        ctx.beginPath();
+        ctx.roundRect(14, 196, 84, 22, [7, 7, 0, 0]);
+        ctx.fill();
+        ctx.fillStyle = "#fffdf9";
+        ctx.font = "700 9.5px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("ỐNG NHẬN", 56, 207);
+
+        // Draw Pit Items (non-grabbed first, grabbed item inside claw jaws!)
+        for (const it of items) {
+          if (it.collected || it === grabbedItem) continue;
+          drawPrizeItem(it);
+        }
+
+        // Draw Claw Carriage, Cable & Articulated 2-Prong Jaws
+        ctx.save();
+        // Top motor carriage
+        ctx.fillStyle = "#d6404b";
+        ctx.strokeStyle = "#1f2430";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(carriageX - 18, 24, 36, 16, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#ffd166";
+        ctx.beginPath(); ctx.arc(carriageX, 32, 3.5, 0, 6.28); ctx.fill();
+
+        // Cable
+        const hubX = carriageX + Math.sin(swingAngle) * ropeLen;
+        const hubY = 38 + Math.cos(swingAngle) * ropeLen;
+        ctx.strokeStyle = "#1f2430";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(carriageX, 39);
+        ctx.lineTo(hubX, hubY);
+        ctx.stroke();
+
+        // Grabbed item sits snugly between prongs!
+        if (grabbedItem) {
+          drawPrizeItem(grabbedItem);
+        }
+
+        // Claw Head & Curved Prongs
+        ctx.translate(hubX, hubY);
+        ctx.rotate(-swingAngle);
+
+        // Left & Right Curved Metal Prongs
+        ctx.strokeStyle = "#374151";
+        ctx.lineWidth = 3.6;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        for (const side of [-1, 1]) {
+          ctx.save();
+          ctx.rotate(side * prongAngle);
+          ctx.beginPath();
+          ctx.moveTo(side * 5, 2);
+          ctx.lineTo(side * 22, 16);
+          ctx.lineTo(side * 14, 34);
+          ctx.stroke();
+          // Soft rubber gripper tip
+          ctx.fillStyle = "#d6404b";
+          ctx.beginPath();
+          ctx.arc(side * 14, 34, 3.3, 0, 6.28);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Center Brass/Berry Claw Hub
+        ctx.fillStyle = "#f4be59";
+        ctx.strokeStyle = "#1f2430";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(-10, -5, 20, 12, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Top Scalloped Arcade Canopy Awning
+        for (let ax = 0; ax < CW; ax += 28) {
+          ctx.fillStyle = (ax / 28) % 2 === 0 ? "#d6404b" : "#fffdf9";
+          ctx.beginPath();
+          ctx.rect(ax, 0, 28, 16);
+          ctx.arc(ax + 14, 16, 14, 0, Math.PI);
+          ctx.fill();
+        }
+        ctx.strokeStyle = "rgba(31,36,48,0.16)";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, 16); ctx.lineTo(CW, 16); ctx.stroke();
+
+        // Confetti sparks
+        for (let i = confettiSparks.length - 1; i >= 0; i--) {
+          const sp = confettiSparks[i];
+          sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.1; sp.life -= 0.035;
+          if (sp.life <= 0) { confettiSparks.splice(i, 1); continue; }
+          ctx.globalAlpha = sp.life;
+          ctx.fillStyle = sp.color;
+          ctx.beginPath(); ctx.arc(sp.x, sp.y, 3.2, 0, 6.28); ctx.fill();
           ctx.globalAlpha = 1;
         }
       }
 
-      const sTimer = setInterval(renderScratchFrame, 1000 / 60);
-      return () => { running = false; clearInterval(sTimer); };
+      const cTimer = setInterval(tickClaw, 1000 / 60);
+      return () => { running = false; clearInterval(cTimer); };
     }
 
     /* =========================================================================
-     * FINALE STEP 1 (AFTER GAME): BỘ CÔNG CỤ ĐIỀN NGÀY SINH MỞ PHONG THƯ
+     * FINALE STEP 1: BỘ CÔNG CỤ ĐIỀN NGÀY SINH CHỦ NHÂN (01 / 01 / 1999)
+     * -> Mở ra màn Thổi Nến Sinh Nhật Sớm 01/01 trước, thổi tắt nến mới lộ mã Grab!
      * ========================================================================= */
     function renderBirthdayVault() {
       setStampEarned(1); setStampEarned(2); setStampEarned(3);
@@ -2166,7 +2592,7 @@
         <span class="step-kicker">ĐÃ ĐỦ 03 / 03 TEM BƯU THIẾP</span>
         <h2>Xác thực ngày sinh chủ nhân</h2>
         <p class="lead">
-          Phong thư quà của <strong>${escapeHtml(GIFT_CONFIG.fullName)}</strong> đã sẵn sàng! Bạn <strong>gõ số trực tiếp</strong> (hoặc bấm <strong>▲ / ▼</strong>) đúng <strong>Ngày · Tháng · Năm sinh</strong> của mình để bóc tem mở quà nhé:
+          Phong thư của <strong>${escapeHtml(GIFT_CONFIG.fullName)}</strong> đã sẵn sàng! Bạn <strong>gõ số trực tiếp</strong> (hoặc bấm <strong>▲ / ▼</strong>) đúng <strong>Ngày · Tháng · Năm sinh</strong> để mở phong thư nhé:
         </p>
 
         <div class="dob-box">
@@ -2201,12 +2627,12 @@
           </div>
 
           <div id="vaultMsg" style="font-size:12.5px;color:var(--ink-body);min-height:18px;margin-top:6px;">
-            Điền Ngày · Tháng · Năm sinh rồi bấm nút mở phong thư bên dưới nhé.
+            Điền Ngày · Tháng · Năm sinh rồi bấm nút bóc phong thư bên dưới nhé.
           </div>
         </div>
 
         <button id="btnUnlockGift" type="button" class="btn-primary">
-          <span>Bóc tem & Mở quà ngay</span>
+          <span>Xác nhận mật mã & Bóc phong thư</span>
         </button>
       `;
 
@@ -2270,11 +2696,11 @@
           inpY.value = String(GIFT_CONFIG.birthYearFull);
           vaultMsg.style.color = "var(--pine)";
           vaultMsg.style.fontWeight = "700";
-          vaultMsg.textContent = "Chính xác 01/01/1999! Đang mở phong thư của Gia Khanh...";
+          vaultMsg.textContent = "Chính xác 01/01/1999! Có một bất ngờ nhỏ trước khi lộ diện món quà...";
           hapticTap(25);
-          SoundFX.merryXmasMelody();
+          SoundFX.keyUnlock();
           if (typeof window.triggerPaperConfetti === "function") window.triggerPaperConfetti();
-          setTimeout(() => mountStage(() => renderFinaleUnlocked(false)), 620);
+          setTimeout(() => mountStage(renderCandleBlowStage), 600);
         } else {
           tries++;
           hapticTap(15);
@@ -2290,153 +2716,556 @@
     }
 
     /* =========================================================================
-     * FINALE STEP 2: UNLOCKED VOUCHER GRAB + REVERSIBLE 01/01 POSTCARD
+     * FINALE STEP 2 (NEW!): THỔI NẾN SINH NHẬT SỚM 01.01 THỰC TẾ QUA MICROPHONE
+     * - Disables echoCancellation, noiseSuppression & autoGainControl so iOS Safari
+     *   & Android Chrome capture raw wind/breath turbulence (<350Hz + RMS)
+     * - Interactive Canvas flame bends, flickers, shrinks & releases smoke when blown out
+     * - ONLY after blowing out the candle does the Grab Voucher code unlock!
      * ========================================================================= */
-    function renderFinaleUnlocked(showBirthdaySide = false) {
+    function renderCandleBlowStage() {
       setStampEarned(1); setStampEarned(2); setStampEarned(3);
+      const CW = 400, CH = 196;
 
-      if (!showBirthdaySide) {
-        const hasLink = Boolean(GIFT_CONFIG.voucherUrl && /^https?:\/\//i.test(GIFT_CONFIG.voucherUrl));
+      stageEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <span class="step-kicker" style="background:var(--berry-soft);color:var(--berry);margin-bottom:0;">BẤT NGỜ 01.01 · THỔI NẾN MỞ QUÀ</span>
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.03em;color:var(--ink-muted);">MA KẾT '99</span>
+        </div>
 
-        stageEl.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-            <span class="step-kicker" style="margin-bottom:0;">MẶT TRƯỚC · MERRY CHRISTMAS</span>
-            <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">01.01.1999</span>
+        <h2>Chúc mừng sinh nhật sớm (01.01)!</h2>
+        <div class="letter-text" style="margin:6px 0 10px;font-size:13.8px;line-height:1.56;">${escapeHtml(GIFT_CONFIG.birthdayMessage)}</div>
+
+        <div class="cake-paper-box">
+          <canvas id="candleBlowCanvas"></canvas>
+
+          <div id="candlePromptText" style="font-size:13px;font-weight:700;color:var(--berry);margin-top:4px;">
+            Ước 1 điều tuổi mới rồi thổi tắt ngọn nến để mở mã quà bên trong nhé!
           </div>
 
-          <h2>Gửi tặng Gia Khanh mùa Giáng Sinh!</h2>
-          <div class="letter-text">${escapeHtml(GIFT_CONFIG.cardMessage)}</div>
-
-          <div class="grab-ticket">
-            <div class="grab-badge-top">
-              <span class="grab-pill">GRABGIFTS</span>
-              <span style="font-family:var(--font-body);font-size:11px;letter-spacing:0.04em;color:var(--pine);font-weight:700;">01 PHẦN QUÀ</span>
+          <div id="windMeterBox" class="wind-meter-wrap hidden">
+            <div class="wind-meter-top">
+              <span><span class="mic-live-dot"></span>Đang lắng nghe hơi thổi qua Mic...</span>
+              <span id="windPctText">0%</span>
             </div>
-
-            <div style="font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--ink-main);margin-bottom:4px;">
-              ${escapeHtml(GIFT_CONFIG.giftTitle)}
+            <div class="wind-track">
+              <div id="windFillBar" class="wind-fill"></div>
             </div>
-            <div style="font-size:13px;color:var(--ink-body);line-height:1.5;">
-              ${escapeHtml(GIFT_CONFIG.claimInstruction)}
-            </div>
-
-            <div class="voucher-code-box">
-              <div>
-                <div style="font-size:10px;font-weight:700;letter-spacing:0.04em;color:var(--ink-muted);">MÃ VOUCHER</div>
-                <div id="voucherCodeText" class="voucher-code">${escapeHtml(GIFT_CONFIG.claimCode)}</div>
-              </div>
-              <button id="btnCopyVoucher" type="button" class="btn-copy-code">Sao chép mã</button>
-            </div>
-
-            ${hasLink ? `
-              <a href="${escapeHtml(GIFT_CONFIG.voucherUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary pine-btn" style="margin-bottom:10px;">
-                <span>Mở link nhận Voucher Grab</span>
-                <span>↗</span>
-              </a>
-            ` : ""}
-
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-body);margin-top:4px;flex-wrap:wrap;gap:4px;">
-              <span>Người nhận: <strong>Ninh Gia Khanh</strong></span>
-              <span style="font-weight:700;color:var(--pine);">Từ: ${escapeHtml(GIFT_CONFIG.senderName)}</span>
+            <div style="font-size:11.5px;color:var(--ink-muted);margin-top:5px;">
+              Đưa miệng gần mic cạnh dưới điện thoại và thổi một hơi dài: <strong>"Phùùù..."</strong>
             </div>
           </div>
+        </div>
 
-          <button id="btnFlipToBday" type="button" class="btn-primary pine-btn">
-            <span>Lật mặt sau bưu thiếp (Bất ngờ 01/01)</span>
-            <span>↻</span>
-          </button>
-        `;
-
-        const copyBtn = document.getElementById("btnCopyVoucher");
-        copyBtn.addEventListener("click", async () => {
-          hapticTap(12);
-          SoundFX.ok();
-          try {
-            await navigator.clipboard.writeText(GIFT_CONFIG.claimCode);
-            copyBtn.textContent = "Đã chép ✓";
-            setTimeout(() => { copyBtn.textContent = "Sao chép mã"; }, 1800);
-          } catch (_) {
-            prompt("Sao chép mã Voucher Grab của bạn:", GIFT_CONFIG.claimCode);
-          }
-        });
-
-        document.getElementById("btnFlipToBday").addEventListener("click", () => {
-          hapticTap(15);
-          SoundFX.happyBirthdayMelody();
-          if (typeof window.triggerPaperConfetti === "function") window.triggerPaperConfetti();
-          mountStage(() => renderFinaleUnlocked(true));
-        });
-      } else {
-        let blown = false;
-        stageEl.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-            <span class="step-kicker" style="background:var(--berry-soft);color:var(--berry);margin-bottom:0;">MẶT SAU · EARLY 01.01 SURPRISE</span>
-            <span style="font-size:11px;font-weight:700;letter-spacing:0.03em;color:var(--ink-muted);">MA KẾT '99</span>
-          </div>
-
-          <h2>Chúc mừng sinh nhật sớm (01.01)!</h2>
-          <div class="letter-text">${escapeHtml(GIFT_CONFIG.birthdayMessage)}</div>
-
-          <div class="cake-paper-box">
-            <svg id="cakeSvg" width="124" height="116" viewBox="0 0 120 115" fill="none" style="margin:0 auto;display:block;cursor:pointer;">
-              <ellipse cx="60" cy="102" rx="46" ry="7" fill="rgba(31,36,48,0.08)"/>
-              <rect x="26" y="64" width="68" height="36" rx="8" fill="#FFFDF9" stroke="#1F2430" stroke-width="2"/>
-              <path d="M26 75 Q35 82 43 75 T60 75 T77 75 T94 75" stroke="#D6404B" stroke-width="3" fill="none"/>
-              <text x="60" y="93" text-anchor="middle" fill="#1F2430" font-family="monospace" font-size="11" font-weight="700">01 · 01</text>
-              <rect x="56" y="38" width="8" height="26" rx="2" fill="#D6404B" stroke="#1F2430" stroke-width="1.5"/>
-              <line x1="60" y1="33" x2="60" y2="38" stroke="#1F2430" stroke-width="2"/>
-              <g id="candleFlame" class="flame-anim">
-                <circle cx="60" cy="25" r="12" fill="rgba(230,173,69,0.28)"/>
-                <path d="M60 13 C54 22 55 31 60 32 C65 31 66 22 60 13 Z" fill="#F59E0B"/>
-                <path d="M60 19 C57 24 58 30 60 31 C62 30 63 24 60 19 Z" fill="#FEF3C7"/>
-              </g>
+        <div id="candleActionGroup">
+          <button id="btnEnableMicBlow" type="button" class="btn-primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
             </svg>
-            <div id="candleHint" style="font-size:13px;font-weight:600;color:var(--berry);margin-top:8px;cursor:pointer;">
-              Ước 1 điều cho tuổi mới rồi chạm vào ngọn nến để thổi nhé!
-            </div>
-          </div>
+            <span>Bật Mic & Thổi nến thật mở quà</span>
+          </button>
 
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <button id="btnBackFront" type="button" class="btn-primary" style="flex:1;">
-              ↺ Xem lại Vé Voucher Grab
-            </button>
-            <button id="btnReplayAll" type="button" class="btn-outline">
-              Chơi lại
+          <button id="btnHoldFallbackBlow" type="button" class="btn-outline" style="width:100%;margin-top:8px;font-size:12.5px;color:var(--ink-body);">
+            Nhấn giữ nút này để thổi gió (không cần Mic)
+          </button>
+        </div>
+
+        <div id="candleUnlockedGiftArea"></div>
+      `;
+
+      const cvs = document.getElementById("candleBlowCanvas");
+      const { ctx } = setupHiDPICanvas(cvs, CW, CH);
+      const promptEl = document.getElementById("candlePromptText");
+      const meterBox = document.getElementById("windMeterBox");
+      const pctEl = document.getElementById("windPctText");
+      const fillEl = document.getElementById("windFillBar");
+      const btnMic = document.getElementById("btnEnableMicBlow");
+      const btnHold = document.getElementById("btnHoldFallbackBlow");
+
+      let running = true;
+      let blownOut = false;
+      let tick = 0;
+      let blowProgress = 0;
+      let windLevel = 0;
+      let manualHolding = false;
+      let simGust = 0;
+
+      // Web Audio Microphone resources
+      let micStream = null;
+      let micAudioCtx = null;
+      let analyser = null;
+      let freqBuf = null;
+      let timeBuf = null;
+      let calibFrames = 0;
+      let baseLow = 28;
+      let baseRms = 4;
+
+      const flameSparks = [];
+      const smokePuffs = [];
+
+      function stopMicResources() {
+        if (micStream) {
+          try { micStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+          micStream = null;
+        }
+        if (micAudioCtx) {
+          try { micAudioCtx.close(); } catch (_) {}
+          micAudioCtx = null;
+        }
+        analyser = null;
+        if (navigator.audioSession) {
+          try { navigator.audioSession.type = "playback"; } catch (_) {}
+        }
+      }
+
+      async function startRealMicListener() {
+        if (blownOut || analyser) return;
+        hapticTap(12);
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          promptEl.style.color = "var(--berry)";
+          promptEl.textContent = "Trình duyệt này không hỗ trợ mở Mic trực tiếp — bạn nhấn giữ nút thổi gió bên dưới nhé!";
+          meterBox.classList.remove("hidden");
+          return;
+        }
+
+        btnMic.disabled = true;
+        btnMic.querySelector("span").textContent = "Đang kết nối Mic...";
+
+        try {
+          if (navigator.audioSession) {
+            try { navigator.audioSession.type = "play-and-record"; } catch (_) {}
+          }
+
+          // Crucial for iOS Safari & Android Chrome: disable voice noise suppression so wind/breath isn't filtered out!
+          let stream;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              audio: {
+                echoCancellation: false,
+                noiseSuppression: false,
+                autoGainControl: false
+              }
+            });
+          } catch (_) {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          }
+
+          if (!running || blownOut) {
+            stream.getTracks().forEach(t => t.stop());
+            return;
+          }
+
+          micStream = stream;
+          const AC = window.AudioContext || window.webkitAudioContext;
+          micAudioCtx = new AC();
+          if (micAudioCtx.state === "suspended") {
+            await micAudioCtx.resume();
+          }
+
+          const src = micAudioCtx.createMediaStreamSource(stream);
+          analyser = micAudioCtx.createAnalyser();
+          analyser.fftSize = 512;
+          analyser.smoothingTimeConstant = 0.25;
+          // Do NOT connect to destination — prevents speaker feedback!
+          src.connect(analyser);
+
+          freqBuf = new Uint8Array(analyser.frequencyBinCount);
+          timeBuf = new Uint8Array(analyser.fftSize);
+          calibFrames = 0;
+          baseLow = 0;
+          baseRms = 0;
+
+          btnMic.classList.add("hidden");
+          meterBox.classList.remove("hidden");
+          promptEl.style.color = "var(--pine)";
+          promptEl.textContent = "Mic đã bật! Hít một hơi và thổi vào điện thoại để dập tắt ngọn nến nhé!";
+        } catch (_) {
+          btnMic.disabled = false;
+          btnMic.querySelector("span").textContent = "Thử bật lại Mic";
+          meterBox.classList.remove("hidden");
+          promptEl.style.color = "var(--berry)";
+          promptEl.textContent = "Chưa cấp quyền Mic — bạn có thể nhấn giữ nút bên dưới để thổi tắt nến nhé!";
+        }
+      }
+
+      btnMic.addEventListener("click", startRealMicListener);
+
+      // Press-and-hold tactile wind fallback (also activates meter!)
+      const startHoldBlow = (ev) => {
+        if (blownOut) return;
+        ev.preventDefault();
+        hapticTap(10);
+        manualHolding = true;
+        meterBox.classList.remove("hidden");
+      };
+      const stopHoldBlow = () => { manualHolding = false; };
+      btnHold.addEventListener("pointerdown", startHoldBlow);
+      btnHold.addEventListener("pointerup", stopHoldBlow);
+      btnHold.addEventListener("pointerleave", stopHoldBlow);
+      btnHold.addEventListener("pointercancel", stopHoldBlow);
+
+      function extinguishCandle() {
+        if (blownOut) return;
+        blownOut = true;
+        manualHolding = false;
+        stopMicResources();
+
+        hapticTap(30);
+        SoundFX.happyBirthdayMelody();
+        if (typeof window.triggerPaperConfetti === "function") window.triggerPaperConfetti();
+
+        // Spawn curling smoke trail from wick tip (200, 74)
+        for (let i = 0; i < 16; i++) {
+          smokePuffs.push({
+            x: 200 + (Math.random() - 0.5) * 6,
+            y: 73 - i * 2.5,
+            vx: 0.35 + (Math.random() - 0.3) * 0.45,
+            vy: -(0.55 + Math.random() * 0.55),
+            r: 4 + i * 0.55,
+            alpha: 0.65,
+            phase: Math.random() * 6.28
+          });
+        }
+
+        fillEl.style.width = "100%";
+        pctEl.textContent = "100%";
+        document.getElementById("candleActionGroup").classList.add("hidden");
+        meterBox.classList.add("hidden");
+
+        promptEl.style.color = "var(--pine)";
+        promptEl.textContent = "Phùùù! Ngọn nến 01/01 đã tắt — điều ước tuổi mới của Gia Khanh đã bay lên!";
+
+        document.getElementById("candleUnlockedGiftArea").innerHTML = `
+          <div class="stage-done-panel" style="margin-top:8px;">
+            <div style="font-weight:700;color:var(--pine);margin-bottom:8px;">Phong ấn quà Giáng Sinh đã mở khoá!</div>
+            <button id="btnRevealGrabGift" type="button" class="btn-primary pine-btn">
+              <span>Nhận quà Voucher Grab ngay →</span>
             </button>
           </div>
         `;
-
-        const blowAction = () => {
-          if (blown) return;
-          blown = true;
-          hapticTap(20);
-          SoundFX.keyUnlock();
+        document.getElementById("btnRevealGrabGift").addEventListener("click", () => {
+          hapticTap(14);
+          SoundFX.merryXmasMelody();
           if (typeof window.triggerPaperConfetti === "function") window.triggerPaperConfetti();
-          const flame = document.getElementById("candleFlame");
-          if (flame) flame.style.display = "none";
-          const hint = document.getElementById("candleHint");
-          hint.style.color = "var(--pine)";
-          hint.textContent = "Phùùù! Điều ước tuổi mới 01/01 của Gia Khanh đã được gửi đi!";
-        };
-
-        document.getElementById("cakeSvg").addEventListener("click", blowAction);
-        document.getElementById("candleHint").addEventListener("click", blowAction);
-
-        document.getElementById("btnBackFront").addEventListener("click", () => {
-          hapticTap(10);
-          SoundFX.click();
-          mountStage(() => renderFinaleUnlocked(false));
-        });
-        document.getElementById("btnReplayAll").addEventListener("click", () => {
-          hapticTap(10);
-          SoundFX.click();
-          [1, 2, 3].forEach(n => {
-            const el = document.getElementById(`stamp${n}`);
-            if (el) { el.classList.remove("stamped"); el.textContent = `0${n}`; }
-          });
-          mountStage(renderIntro);
+          mountStage(renderGrabGiftStage);
         });
       }
+
+      // Hook for automated mobile verification of wind physics
+      window.__setCandleTestWind = (g) => {
+        if (blownOut) return;
+        simGust = g;
+        meterBox.classList.remove("hidden");
+      };
+
+      function sampleMicGust() {
+        if (!analyser || !freqBuf || !timeBuf) return 0;
+        analyser.getByteFrequencyData(freqBuf);
+        analyser.getByteTimeDomainData(timeBuf);
+
+        // Low-frequency wind turbulence (< ~950 Hz, first 12 FFT bins)
+        let lowSum = 0;
+        const lowBins = 12;
+        for (let i = 0; i < lowBins; i++) lowSum += freqBuf[i];
+        const lowAvg = lowSum / lowBins;
+
+        // Time-domain air pressure RMS
+        let sq = 0;
+        for (let i = 0; i < timeBuf.length; i++) {
+          const d = timeBuf[i] - 128;
+          sq += d * d;
+        }
+        const rms = Math.sqrt(sq / timeBuf.length);
+
+        // Quick 14-frame ambient calibration (clamped so immediate blowing still registers)
+        if (calibFrames < 14) {
+          calibFrames++;
+          baseLow += Math.min(lowAvg, 58) / 14;
+          baseRms += Math.min(rms, 11) / 14;
+          return 0;
+        }
+
+        const gLow = (lowAvg - baseLow) / 36;
+        const gRms = (rms - baseRms) / 14;
+        return Math.max(0, Math.min(1.4, Math.max(gLow, gRms)));
+      }
+
+      function loopCandle() {
+        if (!running) return;
+        tick++;
+
+        if (!blownOut) {
+          const micG = sampleMicGust();
+          const targetG = Math.max(micG, manualHolding ? 0.92 : 0, simGust);
+          windLevel += (targetG - windLevel) * 0.28;
+
+          if (windLevel > 0.18) {
+            blowProgress = Math.min(1, blowProgress + 0.013 + windLevel * 0.019);
+            SoundFX.scratchRustle();
+            if (tick % 2 === 0) {
+              flameSparks.push({
+                x: 200 + windLevel * 14,
+                y: 64 + (Math.random() - 0.5) * 8,
+                vx: 1.8 + windLevel * 2.8 + Math.random(),
+                vy: -(0.6 + Math.random() * 1.2),
+                life: 0.85
+              });
+            }
+          } else {
+            blowProgress = Math.max(0, blowProgress - 0.003);
+          }
+
+          const pct = Math.round(blowProgress * 100);
+          fillEl.style.width = `${pct}%`;
+          pctEl.textContent = `${pct}%`;
+
+          if (blowProgress >= 1) {
+            extinguishCandle();
+          }
+        } else {
+          // Spawn gentle lingering wisp of smoke for ~2.5s after blow-out
+          if (smokePuffs.length < 24 && tick % 6 === 0 && smokePuffs.some(p => p.alpha > 0.15)) {
+            smokePuffs.push({
+              x: 200 + (Math.random() - 0.5) * 3,
+              y: 73,
+              vx: 0.25 + (Math.random() - 0.3) * 0.3,
+              vy: -0.65,
+              r: 3.5,
+              alpha: 0.42,
+              phase: Math.random() * 6.28
+            });
+          }
+        }
+
+        // Draw Cake & Realistic Physics Flame / Smoke
+        ctx.clearRect(0, 0, CW, CH);
+
+        // Soft shadow & dessert plate
+        ctx.fillStyle = "rgba(31, 36, 48, 0.08)";
+        ctx.beginPath(); ctx.ellipse(200, 178, 86, 10, 0, 0, 6.28); ctx.fill();
+        ctx.fillStyle = "#efe2ce";
+        ctx.strokeStyle = "#1f2430";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.ellipse(200, 173, 78, 9, 0, 0, 6.28); ctx.fill(); ctx.stroke();
+
+        // Two-tier Korean Strawberry Cream Cake ("01 · 01")
+        ctx.fillStyle = "#fffdf9";
+        ctx.beginPath(); ctx.roundRect(142, 116, 116, 56, 12); ctx.fill(); ctx.stroke();
+
+        // Scalloped berry cream drip
+        ctx.strokeStyle = "#d6404b";
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(144, 132);
+        ctx.quadraticCurveTo(158, 141, 171, 132);
+        ctx.quadraticCurveTo(185, 124, 200, 132);
+        ctx.quadraticCurveTo(215, 141, 229, 132);
+        ctx.quadraticCurveTo(243, 124, 256, 132);
+        ctx.stroke();
+
+        // Cute strawberries on top of cake
+        for (const sx of [162, 238]) {
+          ctx.fillStyle = "#d6404b";
+          ctx.beginPath(); ctx.arc(sx, 113, 6.5, 0, 6.28); ctx.fill();
+          ctx.fillStyle = "#1e7350";
+          ctx.fillRect(sx - 3, 105, 6, 2.5);
+        }
+
+        // "01 · 01" piped lettering
+        ctx.fillStyle = "#1f2430";
+        ctx.font = "700 13px 'Space Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("01 · 01", 200, 156);
+
+        // Striped Birthday Candle & Wick
+        ctx.fillStyle = "#d6404b";
+        ctx.strokeStyle = "#1f2430";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.roundRect(194, 80, 12, 36, 3); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = "#fffdf9";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(195, 92); ctx.lineTo(205, 87);
+        ctx.moveTo(195, 105); ctx.lineTo(205, 100);
+        ctx.stroke();
+
+        // Wick
+        ctx.strokeStyle = "#1f2430";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(200, 80);
+        ctx.lineTo(200, 73);
+        ctx.stroke();
+
+        if (!blownOut) {
+          // Physically simulated Bezier Flame bending with real windLevel!
+          const flutter = Math.sin(tick * 0.42) * (1.5 + windLevel * 8) + Math.cos(tick * 0.9) * windLevel * 5;
+          const bendX = windLevel * 30 + flutter;
+          const shrink = 1 - blowProgress * 0.28;
+          const flameH = (34 - windLevel * 8) * shrink;
+          const tipX = 200 + bendX;
+          const tipY = 73 - flameH;
+
+          // Warm ambient glow around candle
+          const glowR = (38 + Math.sin(tick * 0.2) * 3) * shrink;
+          const glow = ctx.createRadialGradient(200 + bendX * 0.35, 62, 3, 200 + bendX * 0.35, 62, glowR);
+          glow.addColorStop(0, "rgba(245, 158, 11, 0.34)");
+          glow.addColorStop(1, "rgba(245, 158, 11, 0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(200 + bendX * 0.35, 62, glowR, 0, 6.28); ctx.fill();
+
+          // Outer orange-amber teardrop
+          ctx.fillStyle = "#f59e0b";
+          ctx.beginPath();
+          ctx.moveTo(200, 74);
+          ctx.quadraticCurveTo(186 + bendX * 0.25, 66 - flameH * 0.35, tipX, tipY);
+          ctx.quadraticCurveTo(214 + bendX * 0.55, 66 - flameH * 0.35, 200, 74);
+          ctx.fill();
+
+          // Inner cream-gold hot core
+          ctx.fillStyle = "#fef3c7";
+          ctx.beginPath();
+          ctx.moveTo(200, 73);
+          ctx.quadraticCurveTo(193 + bendX * 0.25, 69 - flameH * 0.25, 200 + bendX * 0.68, 73 - flameH * 0.65);
+          ctx.quadraticCurveTo(207 + bendX * 0.45, 69 - flameH * 0.25, 200, 73);
+          ctx.fill();
+
+          // Tiny blue oxygen base at wick
+          ctx.fillStyle = "rgba(96, 165, 250, 0.65)";
+          ctx.beginPath(); ctx.arc(200, 72.5, 3, 0, 6.28); ctx.fill();
+        } else {
+          // Hot glowing orange wick ember after blow-out
+          ctx.fillStyle = "#ef4444";
+          ctx.beginPath(); ctx.arc(200, 73, 2.2, 0, 6.28); ctx.fill();
+        }
+
+        // Wind-blown flame sparks
+        for (let i = flameSparks.length - 1; i >= 0; i--) {
+          const sp = flameSparks[i];
+          sp.x += sp.vx; sp.y += sp.vy; sp.life -= 0.06;
+          if (sp.life <= 0) { flameSparks.splice(i, 1); continue; }
+          ctx.globalAlpha = sp.life;
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath(); ctx.arc(sp.x, sp.y, 2.2, 0, 6.28); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        // Curling white-grey smoke ribbon rising after candle goes out!
+        for (let i = smokePuffs.length - 1; i >= 0; i--) {
+          const p = smokePuffs[i];
+          p.phase += 0.08;
+          p.x += p.vx + Math.sin(p.phase) * 0.45;
+          p.y += p.vy;
+          p.r += 0.14;
+          p.alpha -= 0.008;
+          if (p.alpha <= 0) { smokePuffs.splice(i, 1); continue; }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = "#94a3b8";
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      const candleTimer = setInterval(loopCandle, 1000 / 60);
+      return () => {
+        running = false;
+        clearInterval(candleTimer);
+        stopMicResources();
+        delete window.__setCandleTestWind;
+      };
+    }
+
+    /* =========================================================================
+     * FINALE STEP 3 (AFTER BLOWING OUT CANDLE!): MỞ KHOÁ MÃ VOUCHER GRAB
+     * ========================================================================= */
+    function renderGrabGiftStage() {
+      setStampEarned(1); setStampEarned(2); setStampEarned(3);
+      const hasLink = Boolean(GIFT_CONFIG.voucherUrl && /^https?:\/\//i.test(GIFT_CONFIG.voucherUrl));
+
+      stageEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <span class="step-kicker" style="margin-bottom:0;">QUÀ ĐÃ MỞ KHOÁ · MERRY CHRISTMAS</span>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">01.01.1999</span>
+        </div>
+
+        <h2>Gửi tặng Gia Khanh mùa Giáng Sinh!</h2>
+        <div class="letter-text">${escapeHtml(GIFT_CONFIG.cardMessage)}</div>
+
+        <div class="grab-ticket">
+          <div class="grab-badge-top">
+            <span class="grab-pill">GRABGIFTS</span>
+            <span style="font-family:var(--font-body);font-size:11px;letter-spacing:0.04em;color:var(--pine);font-weight:700;">01 PHẦN QUÀ</span>
+          </div>
+
+          <div style="font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--ink-main);margin-bottom:4px;">
+            ${escapeHtml(GIFT_CONFIG.giftTitle)}
+          </div>
+          <div style="font-size:13px;color:var(--ink-body);line-height:1.5;">
+            ${escapeHtml(GIFT_CONFIG.claimInstruction)}
+          </div>
+
+          <div class="voucher-code-box">
+            <div>
+              <div style="font-size:10px;font-weight:700;letter-spacing:0.04em;color:var(--ink-muted);">MÃ VOUCHER</div>
+              <div id="voucherCodeText" class="voucher-code">${escapeHtml(GIFT_CONFIG.claimCode)}</div>
+            </div>
+            <button id="btnCopyVoucher" type="button" class="btn-copy-code">Sao chép mã</button>
+          </div>
+
+          ${hasLink ? `
+            <a href="${escapeHtml(GIFT_CONFIG.voucherUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary pine-btn" style="margin-bottom:10px;">
+              <span>Mở link nhận Voucher Grab</span>
+              <span>↗</span>
+            </a>
+          ` : ""}
+
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-body);margin-top:4px;flex-wrap:wrap;gap:4px;">
+            <span>Người nhận: <strong>Ninh Gia Khanh</strong></span>
+            <span style="font-weight:700;color:var(--pine);">Từ: ${escapeHtml(GIFT_CONFIG.senderName)}</span>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnRelightCandle" type="button" class="btn-outline" style="flex:1;">
+            ↺ Thắp lại nến Sinh Nhật 01/01
+          </button>
+          <button id="btnReplayAll" type="button" class="btn-outline">
+            Chơi lại từ đầu
+          </button>
+        </div>
+      `;
+
+      const copyBtn = document.getElementById("btnCopyVoucher");
+      copyBtn.addEventListener("click", async () => {
+        hapticTap(12);
+        SoundFX.ok();
+        try {
+          await navigator.clipboard.writeText(GIFT_CONFIG.claimCode);
+          copyBtn.textContent = "Đã chép ✓";
+          setTimeout(() => { copyBtn.textContent = "Sao chép mã"; }, 1800);
+        } catch (_) {
+          prompt("Sao chép mã Voucher Grab của bạn:", GIFT_CONFIG.claimCode);
+        }
+      });
+
+      document.getElementById("btnRelightCandle").addEventListener("click", () => {
+        hapticTap(10);
+        SoundFX.click();
+        mountStage(renderCandleBlowStage);
+      });
+
+      document.getElementById("btnReplayAll").addEventListener("click", () => {
+        hapticTap(10);
+        SoundFX.click();
+        [1, 2, 3].forEach(n => {
+          const el = document.getElementById(`stamp${n}`);
+          if (el) { el.classList.remove("stamped"); el.textContent = `0${n}`; }
+        });
+        mountStage(renderIntro);
+      });
     }
 
     // Boot
